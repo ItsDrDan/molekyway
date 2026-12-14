@@ -2,7 +2,9 @@
 
 Arcade review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/molekyway/
 
-Current version: 1.0
+Current version: 1.0.1
+
+- v1.0.1: the first-time tour no longer opens over a mission started by a deep link (`?planet=`, `?boss=1`, `?school=1`); bank questions that point at Sticky Molecules' particle box ("what will the box show") are skipped, since that box is not on this page.
 
 - `index.html`: the whole game (standalone). Built from `Study Games/game-template.html`; loads the shared `chemparse.v2.js`, `tour.v2.js`, `questionbank/qb.js`, `games/track.js`, `present.js`, `icons.js`, `embed.js` (Canvas height + `ddView`) and `party.v1.js`.
 - Story: Lord Entropy scrambled the chemistry of 14 planets. Fly the S.S. Avogadro (a flask-shaped rocket) and free them.

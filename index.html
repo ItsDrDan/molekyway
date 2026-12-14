@@ -267,7 +267,7 @@ function award(assisted){const before=rankOf();if(assisted)J.xp+=2;else{J.xp+=10
  if(rankOf()!==before)toast('Promoted to '+rankOf()+'!');checkBadges()}
 
 /* ---------- questions from the shared bank ---------- */
-const NEEDS_VISUAL=/((in|from|use|using) the (table|graph|figure|diagram|image)\b|schematic graph|the (table|graph|figure|diagram|image) (shows|below|above)|shown (above|below))/i;
+const NEEDS_VISUAL=/((in|from|use|using) the (table|graph|figure|diagram|image)\b|schematic graph|the (table|graph|figure|diagram|image) (shows|below|above)|shown (above|below)|\bthe box\b)/i;   /* "the box" = Sticky Molecules' particle box, which this game does not show */
 function usable(q){const p=String((q.html&&q.html.prompt)||q.prompt||'');if(!p.trim())return false;if(NEEDS_VISUAL.test(p)&&!/<(table|svg|img)/i.test(p))return false;
  if(q.type==='mc')return Array.isArray(q.choices)&&q.choices.length>=2&&q.choices.length<=5&&q.choices.indexOf(q.answer)>=0;return q.type==='number'||q.type==='text'}
 const timeout=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
@@ -503,7 +503,7 @@ sky.addEventListener('click',e=>{if(!state.q||state.done||state.q.type!=='mc')re
 toggles();renderJ();buildMap();video();
 {const dp=+params.get('planet')||+params.get('ch'),go=()=>{if(dp&&planet(dp))startMission('planet',dp);else if(params.get('boss')==='1')startMission('boss',0);else if(params.get('school')==='1')startMission('school',0)};if(dp||params.get('boss')||params.get('school'))addEventListener('load',go)}
 /* First-time tour (tour.v2.js): runs once for a new student, never in a small frame; 🧭 Tour replays it. */
-if(window.ddTour)ddTour.init({id:'molekyway',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.xp&&!J.correct&&!S.school});
+if(window.ddTour)ddTour.init({id:'molekyway',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.xp&&!J.correct&&!S.school&&!params.get('planet')&&!params.get('ch')&&!params.get('boss')&&!params.get('school')});   /* never over a deep link: the mission is already running */
 /* 📺 Present to class (present.js): ?present or Shift+P sends multiple-choice questions to the Final Boss Class Game (c[0] is the right answer, x[i] says why c[i] is wrong). */
 function cgpMake(n){const all=[].concat.apply([],Object.keys(POOLS).map(k=>POOLS[k])).concat((window.BANK_SNAPSHOT&&BANK_SNAPSHOT.items)||[]),seen=new Set(),out=[];
  for(const q of shuf(all)){if(out.length>=n)break;if(q.type!=='mc'||q.choices.length<4||seen.has(q.id))continue;seen.add(q.id);const H=q.html||{},ix=q.choices.map((c,i)=>i).filter(i=>q.choices[i]!==q.answer),w3=shuf(ix).slice(0,3),k=q.choices.indexOf(q.answer),C=i=>(H.choices&&H.choices[i])||q.choices[i],W=i=>(H.why&&H.why[i])||(q.why&&q.why[i])||'';
