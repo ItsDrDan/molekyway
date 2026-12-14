@@ -1,0 +1,88 @@
+# Art brief: "Mole-ky Way!" (CHEM 3A space review game)
+
+Paste this whole file into ChatGPT. Make **one image per request**, so each one comes out clean. Start with Image 1 (the logo). Once you like it, say "same style as the logo" on every later request so the set matches.
+
+## The game
+
+Mole-ky Way! is a free study game for an introductory college chemistry class. It is a friendly space arcade game:
+
+- The villain, **Lord Entropy**, has scrambled the chemistry of 14 planets. Each planet is one chapter of the course.
+- The student flies the **S.S. Avogadro**, a small rocket shaped like a **chemistry flask** (an Erlenmeyer flask: narrow neck on top, wide flat bottom).
+- Little aliens called **Scramblers** fly down carrying answers. The student shoots the one with the right answer.
+- Free all 14 planets, then beat Lord Entropy.
+
+It is original. Do **not** copy the look, characters or logo of any existing game, film or show.
+
+## The three characters (draw them the same way every time)
+
+- **S.S. Avogadro (the ship):** a clear glass Erlenmeyer flask pointing up like a rocket. It is half full of **teal liquid with a few bubbles**. It has a **pale blue glass outline**, two small **coral-red fins** at the bottom corners, and an **orange and yellow flame** coming out of the flat bottom. No face.
+- **Scramblers (the aliens):** small, round, cute blob aliens, each a single bright color (coral red, sky blue, teal, golden yellow or purple). **One big white eye** with a dark pupil, two short antennae with yellow tips, three little wiggly legs, a small smile. Mischievous, never scary.
+- **Lord Entropy (the boss):** a big **purple spiky cloud creature**, wider than tall, with a jagged starburst edge. **Three yellow eyes** (two big, one smaller above and between them), dark angry eyebrows, and a white **zigzag mouth**. Grumpy cartoon villain, not frightening. No weapons, no blood.
+
+## Style (match the other ItsDrDan games)
+
+- A round badge: a circle with a **soft gold ring border**. The background outside the circle must be **transparent**.
+- Flat, friendly cartoon illustration with **clean, dark outlines** and soft pastel colors. No photorealism and no 3-D rendering. Simple white shine dots are fine.
+- Inside the circle: a **deep navy-to-indigo night sky** with a few small white and pale yellow stars. (The other games use a pale daytime sky. This one is in space, so the sky is dark, but the ring, outlines and pastel colors stay the same.)
+- **No words, letters or numbers anywhere in the image.**
+- Square image. It will be shown small (about 100 px), so keep it simple and readable at that size.
+- Export as a PNG with a transparent background, at least 1024 × 1024.
+
+## Image 1: the logo (most important)
+
+The **S.S. Avogadro** flask rocket flying up and to the right, tilted about 20 degrees, with its orange flame trailing behind. Behind it, a **curved band of pale stars** sweeps across the navy sky like the Milky Way. One small **ringed pastel planet** sits in the lower left, and one tiny **coral-red Scrambler** peeks over the planet's edge. Gold ring border, transparent outside.
+
+File name: `logo.png`
+
+## Images 2–3: the two special map tiles (same badge style)
+
+2. **Flight School:** the flask rocket parked upright on a small launch pad with a striped windsock beside it. A calm teal-green tint to the sky instead of navy, so it feels safe and friendly. File: `mode-school.png`
+3. **Lord Entropy:** a head-and-shoulders portrait of Lord Entropy as described above, filling the circle, with a darker purple sky and a few broken, scattered atom symbols (small rings with a dot) drifting around him. File: `mode-boss.png`
+
+## Images 4–17: the 14 planets
+
+These are **not** badges. Each is **one round cartoon planet on a transparent background**: no gold ring, no sky, no stars, nothing outside the planet except its own ring or moon where the notes say so. Same dark outlines and pastel colors. Light comes from the upper left, with a soft shadow on the lower right. Each planet fills about 80% of the square. No words, letters or numbers. No faces.
+
+| File | Planet | Chapter topic | Main colors | Picture idea |
+|---|---|---|---|---|
+| `planet-1.png` | Metrica | Measurement | sky blue | a smooth blue planet with tidy evenly spaced lines around it like the marks on a ruler, and one small moon |
+| `planet-2.png` | Nucleon | Atomic structure | coral and salmon | a coral planet that looks like an atom: two thin oval orbit rings crossing around it, each with one small ball on it |
+| `planet-3.png` | Photonia | Light and electrons | golden yellow | a glowing yellow planet with a rainbow-colored ring around it |
+| `planet-4.png` | Ionia | Compounds and bonds | lavender and purple | a purple planet with a pattern of big and small crystal cubes on its surface, like salt crystals |
+| `planet-5.png` | Avogadro Prime | The mole | teal and mint | a teal planet covered in many tiny round dots, like a huge crowd of particles |
+| `planet-6.png` | Vespera | Molecule shapes | pink and magenta | a pink planet with a ring, and a few simple ball-and-stick molecule shapes as its continents |
+| `planet-7.png` | Glacia | Solids, liquids, phase changes | icy pale blue and white | an ice planet with white snowflake-shaped ice caps, one blue ocean and a little steam cloud |
+| `planet-8.png` | Nimbus | Gases | soft gray and pale blue | a puffy gas-giant planet with swirling cloud bands and a ring |
+| `planet-9.png` | Aquaria | Solutions in water | ocean blue and aqua | a water planet with gentle waves and a few big bubbles |
+| `planet-10.png` | Combustia | Chemical reactions | orange and warm red | a volcano planet with glowing orange cracks and one small friendly flame on top |
+| `planet-11.png` | Stoichion | Stoichiometry | fresh green | a green planet with a neat patchwork of fields and a tiny balance scale shape as a continent |
+| `planet-12.png` | Acidia | Acids and bases | rose red blending to blue | a planet that is rose red on one half and blue on the other, blending through purple in the middle, with a ring |
+| `planet-13.png` | Equilibra | Equilibrium | periwinkle blue | a blue planet with two matching moons, one on each side, perfectly balanced |
+| `planet-14.png` | Isotopia | Radioactivity | lime green and yellow | a softly glowing lime-green planet with a ring and three wavy rays coming off it |
+
+## Images 18–29: achievement badges (optional, smaller and simpler, badge style with the gold ring)
+
+| File | Achievement | Picture idea |
+|---|---|---|
+| `ach-first.png` | First Hit | a small green sprout growing on a tiny planet |
+| `ach-ten.png` | Ten Hits | a neat row of small pastel stars |
+| `ach-fifty.png` | Fifty Hits | a gold medal on a ribbon with a star on the medal |
+| `ach-s5.png` | Hot Streak (5 in a row) | the flask rocket with an extra-large flame |
+| `ach-s10.png` | On Fire (10 in a row) | the flask rocket with a lightning bolt behind it |
+| `ach-school.png` | Flight School | a graduation cap sitting on the flask rocket |
+| `ach-p1.png` | Liberator (free a planet) | one pastel planet with a small flag planted on top |
+| `ach-p7.png` | Halfway There (7 planets) | a shooting star crossing a half-lit planet |
+| `ach-p14.png` | Galaxy Freed (all 14) | a spiral galaxy made of many pastel dots |
+| `ach-ace.png` | Ace Pilot (3 stars) | three gold stars in an arc over the flask rocket |
+| `ach-boss.png` | Entropy Reversed (beat the boss) | a gold crown with a small tidy atom symbol on it |
+| `ach-guardian.png` | Galaxy Guardian (top rank) | a shield with a star in the center and small wings |
+
+## Image 30 (optional): share picture
+
+A wide **1200 × 630** picture (not a badge, no gold ring, no transparency): the flask rocket in the lower center flying up, five different colored Scramblers in a row across the top, Lord Entropy large and faint in the background sky, and a curve of pastel planets along the bottom. Leave the **left third** fairly empty so a title can be added later. No words in the image.
+
+File name: `share.png`
+
+## When you're done
+
+Put the PNG files in a folder (for example `Desktop/Mole-ky Way art/`) and tell Claude where they are. Claude will crop them, convert them to small `.webp` files, add them to the game and the Study Hub, and check how they look on a phone. A partial set is fine: the game keeps its drawn icons for any picture that is missing.
