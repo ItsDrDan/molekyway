@@ -1,0 +1,37 @@
+#!/usr/bin/env node
+/* Mole-ky Way! static check (no browser, no network).  Usage: ~/.local/node/bin/node tools/check.js
+   Checks: the page's scripts parse; 14 planets, one per CHEM 3A chapter, in order; the offline snapshot has at least
+   5 good multiple-choice items and a video for every chapter; the tour is wired the way catalog/tools/check-tours.js
+   wants; every tour target exists; the page never calls scrollIntoView (ddView only) and uses no regex lookbehind (old iOS). */
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..'), file = fs.readdirSync(ROOT).filter(f => /^(index|molekyway-game-v\d+)\.html$/.test(f)).sort().pop();
+const html = fs.readFileSync(path.join(ROOT, file), 'utf8'); let bad = 0;
+const ok = (c, m) => { if (!c) { bad++; console.log('FAIL  ' + m); } };
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+ok(scripts.length === 2, 'expected 2 inline scripts, found ' + scripts.length);
+scripts.forEach((s, i) => { try { new Function(s); } catch (e) { ok(false, 'script ' + i + ' does not parse: ' + e.message); } });
+const win = {}; try { new Function('window', scripts[0])(win); } catch (e) { ok(false, 'snapshot script throws: ' + e.message); }
+const snap = win.BANK_SNAPSHOT || { items: [], videos: {} };
+const planets = [...html.matchAll(/\{ch:(\d+),name:'([^']+)',title:'([^']+)'/g)].map(m => ({ ch: +m[1], name: m[2] }));
+ok(planets.length === 14 && planets.every((p, i) => p.ch === i + 1), 'PLANETS must list chapters 1 to 14 in order (found ' + planets.map(p => p.ch).join(',') + ')');
+ok(new Set(planets.map(p => p.name)).size === 14, 'planet names must be different');
+for (let ch = 1; ch <= 14; ch++) {
+  const it = snap.items.filter(q => q.chapters.includes('3A-' + ch));
+  ok(it.length >= 5, 'snapshot: chapter ' + ch + ' has ' + it.length + ' items (need 5)');
+  ok(snap.videos[ch] && /^[\w-]{11}$/.test(snap.videos[ch][0]), 'snapshot: chapter ' + ch + ' has no video');
+}
+for (const q of snap.items) {
+  ok(q.type === 'mc' && q.choices.length === 4 && new Set(q.choices).size === 4 && q.choices.includes(q.answer), q.id + ': choices/answer');
+  ok(q.hint && q.explain && Array.isArray(q.why) && q.why.length === 4 && q.why[q.choices.indexOf(q.answer)] === '' && q.why.filter(Boolean).length === 3, q.id + ': hint, explanation and a reason for each wrong choice');
+  if (q.html && q.html.choices) ok(q.html.choices.length === 4 && q.html.why.length === 4, q.id + ': html choices line up');
+}
+ok(/<script[^>]+src="[^"]*tour\.v2\.js"/.test(html), 'loads tour.v2.js');
+ok(/ddTour\.init\(\s*\{\s*id\s*:\s*'molekyway'\s*,\s*button\s*:\s*'#tourSlot'\s*,\s*steps\s*:/.test(html) && /id="tourSlot"/.test(html), 'ddTour.init({id:\'molekyway\', button:\'#tourSlot\', steps})');
+ok(/html\s*\{[^}]*touch-action\s*:\s*manipulation/.test(html), 'CSS has html{touch-action:manipulation}');
+const steps = (html.match(/const TOUR_STEPS=\[([\s\S]*?)\];/) || [])[1] || '';
+for (const m of steps.matchAll(/\['#([\w-]+)'/g)) ok(html.includes('id="' + m[1] + '"') || /^p-(school|boss|\d+)$/.test(m[1]), 'tour target #' + m[1] + ' is not in the page');
+ok(!/scrollIntoView/.test(scripts[1] || ''), 'never call scrollIntoView (use ddView)');
+ok(!/\(\?<[=!]/.test(scripts[1] || ''), 'no regex lookbehind (old iOS Safari)');
+ok(/questionbank\/qb\.js/.test(html), 'loads the shared question bank (qb.js)');
+console.log(bad ? `${bad} problem(s) in ${file}` : `OK · ${file}: 14 planets, ${snap.items.length} snapshot items, ${Object.keys(snap.videos).length} videos, tour wired`);
+process.exit(bad ? 1 : 0);
