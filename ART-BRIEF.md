@@ -77,6 +77,17 @@ These are **not** badges. Each is **one round cartoon planet on a transparent ba
 | `ach-boss.png` | Entropy Reversed (beat the boss) | a gold crown with a small tidy atom symbol on it |
 | `ach-guardian.png` | Galaxy Guardian (top rank) | a shield with a star in the center and small wings |
 
+## Images 31–34: four more badges (added for v1.3, same badge style with the gold ring)
+
+Say "same style as the other Mole-ky Way badges" and attach one finished badge (for example `ach-s5.png`) so these match.
+
+| File | Achievement | Picture idea |
+|---|---|---|
+| `ach-d3.png` | 3-Day Streak | the flask rocket flying past three small glowing moons in a row |
+| `ach-d7.png` | 7-Day Streak | the flask rocket circling a planet, leaving a ring-shaped trail made of seven small stars |
+| `ach-d14.png` | 14-Day Streak | a gold trophy cup with the flask rocket engraved on it, a comet arcing behind |
+| `ach-hunter.png` | Bounty Hunter (catch 10 rogue Scramblers) | a round target with a small coral-red Scrambler caught in the bullseye, looking surprised, and a star on each side |
+
 ## Image 30 (optional): share picture
 
 A wide **1200 × 630** picture (not a badge, no gold ring, no transparency): the flask rocket in the lower center flying up, five different colored Scramblers in a row across the top, Lord Entropy large and faint in the background sky, and a curve of pastel planets along the bottom. Leave the **left third** fairly empty so a title can be added later. No words in the image.
