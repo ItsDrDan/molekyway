@@ -27,6 +27,16 @@
 body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.45;min-height:100vh;
  background:radial-gradient(circle at 8% -5%,#dff0ff 0,transparent 38%),radial-gradient(circle at 95% 5%,#ffe6df 0,transparent 34%),linear-gradient(120deg,#f3faff,#fffaf2 50%,#fff3f1);background-attachment:fixed}
 button,input,select{font:inherit;color:inherit}.hidden{display:none!important}
+.purow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.purow button{flex:1 1 150px;min-height:44px;font-size:14px}
+.capt{display:inline-block;background:#fff3d6;border:2px solid #e0a21c;color:#6b4a00;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;margin-bottom:6px}
+.waves i.cap{box-shadow:0 0 0 2px #e0a21c}
+#p-exam{grid-column:1/-1}.exampick{grid-column:1/-1;background:#fff;border:2px solid #d9c9f0;border-radius:16px;padding:12px;font-weight:700}.exampick .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.exampick .chip{min-width:58px;min-height:44px;border-radius:12px;border:2px solid #cfd6e4;background:#fff;font:inherit;font-weight:800;cursor:pointer;color:#26304f}.exampick .chip[aria-pressed="true"]{background:#4750c9;border-color:#4750c9;color:#fff}
+.side h4{margin:16px 0 6px;font-size:15px}.hangar{display:flex;flex-wrap:wrap;gap:8px}
+.paint{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border-radius:12px;border:2px solid #d5dce2;background:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer;color:#26304f}.paint i{width:22px;height:22px;border-radius:50%;background:linear-gradient(160deg,var(--c1),var(--c2));border:2px solid #7fb9de;flex:none}
+.paint[aria-pressed="true"]{border-color:#4750c9;box-shadow:0 0 0 3px #4750c933}.paint:disabled{opacity:.55;cursor:default}
+.rep{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(60px,1fr) auto;gap:4px 8px;align-items:center;font-size:13px;font-weight:700}.rep .bar{height:10px;border-radius:99px;background:#e6e1d5;overflow:hidden}.rep .bar u{display:block;height:100%;border-radius:99px}
+.weak{margin:6px 0 0;padding-left:18px;font-size:13.5px;font-weight:600}.weak li{margin:5px 0}.weak a{font-weight:800}
 html{touch-action:manipulation}   /* required: stops iOS Safari zooming when a student double-taps a button */
 button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #nextBottom{width:100%;margin-top:10px}
@@ -153,8 +163,12 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
  <li>Free a planet to open the next one. Free all 14 to reach <b>Lord Entropy</b>.</li>
  <li>The <b>Daily Mission</b> is 5 questions from planets you have freed. Do it every day to build a 🔥 streak.</li>
  <li>Questions you miss go to <b>🎯 Rogue Scramblers</b>. Hit one on the first try to clear it.</li>
- <li>Leave a freed planet alone for a week and the <b>Scramblers come back</b>. A quick 4-question defense wins it back.</li></ul></details></div>
-<div class="ctl"><button type="button" class="dd-btn-quiet" id="soundBtn" aria-pressed="true">🔊 Sound on</button><button type="button" class="dd-btn-quiet" id="calmBtn" aria-pressed="false">⏱ Timer on</button></div>
+ <li>Leave a freed planet alone for a week and the <b>Scramblers come back</b>. A quick 4-question defense wins it back.</li>
+ <li>The last Scrambler on a planet is its <b>👑 Captain</b>: a tougher question worth double points.</li>
+ <li><b>Power-ups:</b> 3 hits in a row earns a ❄️ Freeze (stops the timer for one question). 6 in a row earns a 🔍 Scan (removes one wrong answer). You can hold 2 of each.</li>
+ <li><b>📝 Exam Prep Battle:</b> pick the chapters on your next exam and battle General Disorder. No planets needed.</li>
+ <li>The <b>🧭 Flight Log</b> has a skill report (your first-try score for each chapter, and what to practice next) and new ship paint as you earn XP.</li></ul></details></div>
+<div class="ctl"><button type="button" class="dd-btn-quiet" id="soundBtn" aria-pressed="true">🔊 Sound on</button><button type="button" class="dd-btn-quiet" id="musicBtn" aria-pressed="true">🎵 Music on</button><button type="button" class="dd-btn-quiet" id="calmBtn" aria-pressed="false">⏱ Timer on</button></div>
 <div class="main">
 <div class="left">
 <section class="card" id="mapCard">
@@ -171,6 +185,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
  <div id="qArea"></div>
  <!-- one filled button at a time: Fire! while answering; after it this row hides and Next shows under the explanation -->
  <div class="btnrow dd-answer" id="btnRow"><button class="btn dd-btn" id="checkBtn">🚀 Fire!</button><button class="btn dd-btn-soft dd-hint" id="hintBtn">💡 Hint</button><button class="btn dd-btn-soft dd-show" id="showBtn">👀 Show answer</button></div>
+ <div class="purow hidden" id="puRow"><button type="button" class="dd-btn-quiet" id="fzBtn">❄️ Freeze</button><button type="button" class="dd-btn-quiet" id="scBtn">🔍 Scan</button></div>
  <div class="hintbox" id="hintBox"></div><div class="fb" id="fb" role="status" aria-live="polite"></div>
  <button class="btn dd-btn dd-wide hidden" id="nextBottom">Next wave →</button>
 </section>
@@ -178,7 +193,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 <details class="card side" id="refPanel"><summary>🧠 Reference</summary><div class="body" id="refBody"></div></details>
 <details class="card side" id="journey"><summary>🧭 Flight Log <span class="badge" id="jChip" style="margin-left:auto;margin-right:6px">Cadet</span></summary><div class="body">
  <div class="xprow"><span id="lvl">Level 1</span><div class="track"><div class="fill" id="xpFill"></div></div><span id="xpTxt">0 / 100 XP</span></div>
- <div class="badges" id="badges"></div><button class="btn" id="resetBtn" style="margin-top:10px;font-size:14px;min-height:44px;background:#fff;border:2px solid #d5dce2">Reset progress</button></div></details>
+ <h4>🚀 Hangar: ship paint</h4><div class="hangar" id="hangar"></div><h4>📊 Skill report</h4><div id="report"></div><h4>🏅 Badges</h4><div class="badges" id="badges"></div><button class="btn" id="resetBtn" style="margin-top:10px;font-size:14px;min-height:44px;background:#fff;border:2px solid #d5dce2">Reset progress</button></div></details>
 <details class="card side" id="videoPanel"><summary>🎥 Learn with Dr. Dan</summary><div class="body"><div class="vidcard" id="vidCard"></div><div class="vwrap"><iframe id="player" title="Dr. Dan video" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div></details>
 </div></div>
 <script>
@@ -210,8 +225,8 @@ const PLANETS=[
  {ch:12,name:'Acidia',title:'Acids and Bases',c1:'#ff9f9f',c2:'#cf4f6a',mb:'#ffe9ec',ma:'#e39aa8',ring:1},
  {ch:13,name:'Equilibra',title:'Chemical Equilibrium',c1:'#9db8ff',c2:'#4a63c9',mb:'#e9eeff',ma:'#96a8e3',ring:0},
  {ch:14,name:'Isotopia',title:'Radioactivity and Nuclear Chemistry',c1:'#c9f27a',c2:'#6f9c1c',mb:'#f2fadf',ma:'#a9c96a',ring:1}];
-const WAVES=8, SCHOOL_WAVES=5, BOSS_HP=24;
-const SHIELDS={school:99,planet:5,boss:6,daily:3,defend:3,rogue:99};
+const WAVES=8, SCHOOL_WAVES=5, BOSS_HP=24, EXAM_HP=14, PU_MAX=2;
+const SHIELDS={school:99,planet:5,boss:6,daily:3,defend:3,rogue:99,exam:6};
 const REFERENCE=[
  ['How to fly','Tap an answer (or a Scrambler) to aim. Tap it again, or tap <b>🚀 Fire!</b>, to shoot. Keys: 1–5 aim, Enter fires.'],
  ['Typing numbers','Scientific notation: type <b>6.02E23</b> or 2.5E-3.'],
@@ -220,13 +235,15 @@ const REFERENCE=[
 const TOUR_STEPS=[
  ['#modes','This is the galaxy. Each planet is one CHEM 3A chapter. Free a planet to open the next one.'],
  ['#p-school','New pilot? Start at Flight School. Tap an answer to aim, then tap it again (or 🚀 Fire!) to shoot. No timer and no damage here.'],
- ['#p-1','On a planet you face 8 Scramblers. A wrong shot costs a shield. 💡 Hint and 👀 Show answer are always there.'],
+ ['#p-1','On a planet you face 8 Scramblers. A wrong shot costs a shield. 💡 Hint and 👀 Show answer are always there. Hit 3 in a row to earn a ❄️ Freeze and 6 in a row for a 🔍 Scan. The last Scrambler is the 👑 Captain, worth double points.'],
  ['#p-daily','Come back each day for the Daily Mission: 5 Scramblers from planets you have freed. Finish it to build a streak. Questions you miss wait in Rogue Scramblers, and Scramblers return to a planet you have not visited for a week.'],
  ['#p-boss','Free all 14 planets to battle Lord Entropy with questions from the whole course.'],
+ ['#p-exam','Exam coming up? Tap here, pick the chapters on your exam, and battle General Disorder. No planets needed.'],
  ['#openAll','Reviewing for an exam? Open every planet and the boss right away.'],
  ['#calmBtn','Want more time to think? Turn the timer off. Scramblers then wait for you.'],
  ['#soundBtn','Turn the sound effects on or off.'],
- ['#journey','Your rank, XP and badges.']];
+ ['#musicBtn','Turn the music on or off.'],
+ ['#journey','Your Flight Log: rank, XP, ship paint you have unlocked, a skill report for each chapter, and badges.']];
 
 /* ============================ ENGINE ============================ */
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -236,7 +253,7 @@ const CP=window.ChemParse||null;
 const fmt=(x,s=3)=>CP&&Number.isFinite(x)?CP.fmt(x,s):String(Number(Number(x).toPrecision(s)));
 const strip=h=>String(h==null?'':h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 /* saved game */
-const SK=GAME_KEY+'-save',sBlank=()=>({stars:{},best:{},school:0,bossWins:0,bossBest:0,open:false,sound:true,calm:false,seen:{},miss:{},last:{},caught:0,daily:{last:'',streak:0,best:0}});
+const SK=GAME_KEY+'-save',sBlank=()=>({stars:{},best:{},school:0,bossWins:0,bossBest:0,open:false,sound:true,calm:false,seen:{},miss:{},last:{},caught:0,daily:{last:'',streak:0,best:0},music:true,pu:{fz:0,sc:0},ship:'teal',sk:{},cs:{},exam:[],examWins:0,caps:0});
 let S=sBlank();try{S=Object.assign(sBlank(),JSON.parse(localStorage.getItem(SK)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
 const freed=()=>PLANETS.filter(p=>S.stars[p.ch]>0).length;
@@ -261,6 +278,21 @@ let AC=null;
 function tone(f0,f1,dur,type,vol,delay){try{if(!S.sound)return;AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
  const t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
  g.gain.setValueAtTime(vol||.05,t);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.02)}catch(e){}}
+/* soft background music, made in code (no audio files). Plays only during a mission. 🎵 turns it off; 🔊 off mutes it too. */
+const MUSIC={t:null,kind:'',step:0,next:0,
+ want(){return !!(S.sound&&S.music&&view==='mission'&&M&&M.phase==='play'&&!document.hidden)},
+ sync(){const w=this.want(),k=w?(isBoss()?'boss':'fly'):'';if(k===this.kind)return;this.stop();if(!w)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}
+  this.kind=k;this.step=0;this.next=AC.currentTime+.12;this.t=setInterval(()=>this.tick(),60)},
+ stop(){clearInterval(this.t);this.t=null;this.kind=''},
+ tick(){if(!this.want()||!AC)return this.stop();if(AC.state!=='running'){this.next=AC.currentTime+.12;return}const spb=this.kind==='boss'?.25:.31;let g=0;while(this.next<AC.currentTime+.25&&g++<8){this.note(this.step,Math.max(this.next,AC.currentTime+.01));this.step=(this.step+1)%32;this.next+=spb}},
+ play(fr,dur,type,vol,t){const o=AC.createOscillator(),g=AC.createGain();g.gain.value=.0001;o.type=type;o.frequency.setValueAtTime(fr,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.04)},
+ note(i,t){const f=n=>440*Math.pow(2,(n-69)/12),c=Math.floor(i/8);
+  if(this.kind==='fly'){const ch=[[50,53,57],[46,50,53],[53,57,60],[48,52,55]][c];   /* Dm B♭ F C */
+   if(i%8===0)this.play(f(ch[0]-12),1.9,'sine',.05,t);if(i%8===4)this.play(f(ch[2]-12),.9,'sine',.03,t);
+   this.play(f(ch[[0,2,1,2,0,1,2,1][i%8]]+12),.34,'triangle',.022,t);if(i%16===14)this.play(f(ch[1]+24),.5,'sine',.012,t)}
+  else{const ch=[[52,55,59],[48,52,55],[50,54,57],[47,51,54]][c];   /* Em C D B */
+   if(i%2===0)this.play(f(ch[0]-(i%4===0?24:12)),.2,'triangle',.06,t);if(i%8===0)this.play(f(ch[2]+12),1.5,'triangle',.03,t);if(i%8===5)this.play(f(ch[1]+12),.6,'triangle',.022,t);if(i%4===3)this.play(f(ch[0]+24),.09,'sine',.012,t)}}};
+document.addEventListener('visibilitychange',()=>MUSIC.sync());
 const SFX={laser(){tone(900,220,.16,'sawtooth',.045)},boom(){tone(220,40,.32,'square',.06);tone(90,30,.4,'triangle',.08,.03)},bad(){tone(180,90,.28,'sawtooth',.05)},
  land(){tone(120,50,.4,'square',.06)},pick(){tone(520,620,.05,'triangle',.03)},
  win(){[523,659,784,1047].forEach((f,i)=>tone(f,f,.16,'triangle',.06,i*.13))},lose(){[392,330,262,196].forEach((f,i)=>tone(f,f*.97,.2,'sawtooth',.045,i*.16))},warp(){tone(160,900,.7,'sine',.04)}};
@@ -272,14 +304,27 @@ const BADGES=[['first','🌱 First Hit','Answer a question',j=>j.correct>=1],['t
  ['s5','🔥 Hot Streak','5 in a row',j=>j.best>=5],['s10','⚡ On Fire','10 in a row',j=>j.best>=10],['school','🎓 Flight School','Finish training',()=>S.school>0],
  ['p1','🪐 Liberator','Free a planet',()=>freed()>=1],['p7','🌠 Halfway There','Free 7 planets',()=>freed()>=7],['p14','🌌 Galaxy Freed','Free all 14',()=>freed()>=14],
  ['ace','⭐ Ace Pilot','3 stars on a planet',()=>PLANETS.some(p=>S.stars[p.ch]>=3)],['boss','👑 Entropy Reversed','Beat Lord Entropy',()=>S.bossWins>0],
- ['d3','☄️ 3-Day Streak','Daily Mission 3 days running',()=>S.daily.best>=3],['d7','📅 7-Day Streak','Daily Mission 7 days running',()=>S.daily.best>=7],['d14','🏆 14-Day Streak','Daily Mission 14 days running',()=>S.daily.best>=14],['hunter','🎯 Bounty Hunter','Catch 10 rogue Scramblers',()=>S.caught>=10]];
+ ['d3','☄️ 3-Day Streak','Daily Mission 3 days running',()=>S.daily.best>=3],['d7','📅 7-Day Streak','Daily Mission 7 days running',()=>S.daily.best>=7],['d14','🏆 14-Day Streak','Daily Mission 14 days running',()=>S.daily.best>=14],['hunter','🎯 Bounty Hunter','Catch 10 rogue Scramblers',()=>S.caught>=10],['caps','👑 Captain Catcher','Beat 7 captains on the first try',()=>S.caps>=7],['exam','📝 Exam Ready','Win an Exam Prep Battle',()=>S.examWins>0]];
 const BADGE_ART='first ten fifty s5 s10 school p1 p7 p14 ace boss'.split(' ');   /* badges that have a painted picture in assets/ */
+/* ship paint: unlocked by total XP (XP is never spent) */
+const PAINTS=[['teal','Classic teal',0,'#6fdccb','#2a8f80','#d9fff7'],['sun','Sunset',150,'#ffc46b','#e2622f','#fff1c9'],['violet','Nebula violet',400,'#c9a2f5','#6b3fb0','#f1e4ff'],['pink','Coral pink',800,'#ff9db0','#d1466a','#ffe3ea'],['gold','Liquid gold',1500,'#ffe58a','#c8930f','#fff7cf']];
+const paint=()=>PAINTS.find(p=>p[0]===S.ship&&J.xp>=p[2])||PAINTS[0];
+/* skill names and the game that practices each one come from the shared skill map, loaded when the Flight Log opens */
+let SKMAP=null,skAsked=false;
+function loadSkills(){if(skAsked)return;skAsked=true;fetch('https://itsdrdan.github.io/questionbank/skills.json').then(x=>x.json()).then(d=>{const m={};(d.skills||[]).forEach(e=>{if(e.game==='molekyway'||e.game==='finalexam'||!e.url)return;(e.bankSkills||[]).forEach(k=>{if(!m[k]||((e.courses||[]).indexOf(COURSE)>=0&&(m[k].courses||[]).indexOf(COURSE)<0))m[k]=e})});SKMAP=m;renderJ()}).catch(()=>{})}
+function renderReport(){const chs=PLANETS.filter(p=>S.cs[p.ch]&&S.cs[p.ch][0]);if(!chs.length)return '<p style="margin:0;font-size:13.5px;font-weight:600">Fly a mission to see your first-try score for each chapter.</p>';
+ let h='<div class="rep">'+chs.map(p=>{const c=S.cs[p.ch],pc=Math.round(c[1]/c[0]*100);return `<span>Ch ${p.ch} · ${esc(p.name)}</span><span class="bar"><u style="width:${pc}%;background:${pc>=80?'#4fa36a':pc>=60?'#e0a21c':'#d9665c'}"></u></span><span>${c[1]} of ${c[0]} (${pc}%)</span>`}).join('')+'</div>';
+ const weak=Object.keys(S.sk).map(k=>({k,n:S.sk[k][0],pc:S.sk[k][1]/S.sk[k][0]})).filter(x=>x.n>=3&&x.pc<.7).sort((a,b)=>a.pc-b.pc||b.n-a.n).slice(0,3);
+ if(weak.length)h+='<p style="margin:10px 0 0;font-size:13.5px;font-weight:800">Practice these next</p><ul class="weak">'+weak.map(x=>{const e=SKMAP&&SKMAP[x.k];return `<li>${e?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(x.k.replace(/[.\-]/g,' '))}: ${S.sk[x.k][1]} of ${x.n} on the first try</li>`}).join('')+'</ul>';
+ else h+='<p style="margin:10px 0 0;font-size:13px;font-weight:600">First-try answers only. A skill shows up here to practice after 3 tries under 70%.</p>';return h}
 const rankOf=()=>S.bossWins?'Galaxy Guardian':RANKS[Math.min(RANKS.length-1,Math.floor(J.xp/300))];
 function renderJ(){const l=Math.floor(J.xp/100)+1,i=J.xp%100;$('jChip').textContent=`${rankOf()} • ${J.xp} XP`;$('lvl').textContent='Level '+l;$('xpFill').style.width=i+'%';$('xpTxt').textContent=i+' / 100 XP';
+ $('hangar').innerHTML=PAINTS.map(p=>{const ok=J.xp>=p[2];return `<button type="button" class="paint" data-id="${p[0]}" style="--c1:${p[3]};--c2:${p[4]}" aria-pressed="${paint()===p}"${ok?'':' disabled'}><i></i>${p[1]}${ok?'':' · '+p[2]+' XP'}</button>`}).join('');
+ $('hangar').querySelectorAll('.paint').forEach(b=>b.onclick=()=>{S.ship=b.dataset.id;save();renderJ()});$('report').innerHTML=renderReport();
  $('badges').innerHTML=BADGES.map(([id,t,d])=>{const e=t.split(' ')[0],n=t.slice(e.length+1);return BADGE_ART.indexOf(id)<0?`<div class="bdg ${J.badges[id]?'got':''}"><span class="e">${e}</span><span><b>${n}</b>${d}</span></div>`:`<div class="bdg ${J.badges[id]?'got':''}"><img src="assets/ach-${id}.webp" alt="" width="44" height="44" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'e',textContent:'${e}'}))"><span><b>${n}</b>${d}</span></div>`}).join('')}
 function checkBadges(){BADGES.forEach(([id,t,,ok])=>{if(!J.badges[id]&&ok(J)){J.badges[id]=1;toast('Badge earned: '+t)}});try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}renderJ()}
-function award(assisted){const before=rankOf();if(assisted)J.xp+=2;else{J.xp+=10+Math.min(M.streak,5)*2;J.correct++;J.best=Math.max(J.best,M.streak);J.modes[M.kind]=(J.modes[M.kind]||0)+1}
- if(rankOf()!==before)toast('Promoted to '+rankOf()+'!');checkBadges()}
+function award(assisted){const before=rankOf(),xp0=J.xp;if(assisted)J.xp+=2;else{J.xp+=10+Math.min(M.streak,5)*2;J.correct++;J.best=Math.max(J.best,M.streak);J.modes[M.kind]=(J.modes[M.kind]||0)+1}
+ if(rankOf()!==before)toast('Promoted to '+rankOf()+'!');else PAINTS.forEach(p=>{if(p[2]>xp0&&p[2]<=J.xp)toast('New ship paint: '+p[1]+'. See the Flight Log.')});checkBadges()}
 
 /* ---------- questions from the shared bank ---------- */
 const NEEDS_VISUAL=/((in|from|use|using) the (table|graph|figure|diagram|image)\b|schematic graph|the (table|graph|figure|diagram|image) (shows|below|above)|shown (above|below)|\bthe box\b)/i;   /* "the box" = Sticky Molecules' particle box, which this game does not show */
@@ -315,7 +360,10 @@ const state={q:null,sel:null,done:false,missed:false,firstPick:null,p:0,dur:70,h
 const planet=ch=>PLANETS.find(p=>p.ch===+ch);
 const unlocked=ch=>S.open||ch===1||S.stars[ch-1]>0||S.stars[ch]>0||+params.get('planet')===ch;
 const bossOpen=()=>S.open||freed()>=PLANETS.length||params.get('boss')==='1';
-const KIND={school:'Flight School',planet:'Planet mission',boss:'Boss battle',daily:'Daily mission',defend:'Planet defense',rogue:'Rogue rematch'};
+const KIND={school:'Flight School',planet:'Planet mission',boss:'Boss battle',daily:'Daily mission',defend:'Planet defense',rogue:'Rogue rematch',exam:'Exam battle'};
+const isBoss=()=>!!M&&(M.kind==='boss'||M.kind==='exam'),bossName=()=>M&&M.kind==='exam'?'General Disorder':'Lord Entropy';
+/* 5,6,7,8,10 -> "5–8, 10" */
+function chList(a){const s=a.slice().sort((x,y)=>x-y),out=[];for(let i=0;i<s.length;i++){let j=i;while(s[j+1]===s[j]+1)j++;out.push(j>i?s[i]+'–'+s[j]:''+s[i]);i=j}return out.join(', ')}
 const safe=()=>M.kind==='school'||M.kind==='rogue';   /* no timer and no damage */
 function planetSVG(p,locked){const id='pg'+p.ch;return `<svg viewBox="0 0 52 52" aria-hidden="true"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${p.c1}"/><stop offset="1" stop-color="${p.c2}"/></radialGradient><clipPath id="${id}c"><circle cx="26" cy="26" r="17"/></clipPath></defs>
  ${p.ring?`<ellipse cx="26" cy="26" rx="25" ry="7" fill="none" stroke="${p.c2}" stroke-width="3" opacity=".55" transform="rotate(-20 26 26)"/>`:''}<circle cx="26" cy="26" r="18.6" fill="none" stroke="${p.c1}" stroke-width="1.6" opacity=".45"/><circle cx="26" cy="26" r="17" fill="url(#${id})"/>
@@ -328,38 +376,46 @@ const icon=(key,src,svg,locked)=>{FB[key]=svg;return `<img src="assets/${src}.we
 const art=(src,emoji)=>`<img class="art" src="assets/${src}.webp" alt="" width="112" height="112" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'big',textContent:'${emoji}'}))">`;
 const PIMG={};function pimg(src){if(!PIMG[src]){const i=new Image();i.src='assets/'+src+'.webp';PIMG[src]=i}return PIMG[src]}
 const starStr=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
+let examOpen=false;
 function buildMap(){const fresh=!J.xp&&!J.correct&&!S.school,nextUp=PLANETS.find(p=>unlocked(p.ch)&&!S.stars[p.ch]),f=freed(),inv=invaded(),ds=dStreak(),dd=dailyDone(),rn=rogueN();
  let h=`<h3 class="dd-group"><i>1</i>Learn</h3><button type="button" class="mode" id="p-school" data-k="school" style="--mb:#e7f6e9;--ma:#7caf86"><span class="ic">${icon('school','mode-school',SCHOOL_SVG)}</span><b>Flight School${fresh?'<span class="dd-start">Start here</span>':''}</b><small>${SCHOOL_WAVES} easy targets. No timer, no damage.</small>${S.school?'<span class="st">✓ Done</span>':''}</button>`;
  h+=`<h3 class="dd-group"><i>2</i>Practice · ${f} of ${PLANETS.length} planets freed</h3><button type="button" class="mode" id="p-daily" data-k="daily" style="--mb:#fff3d6;--ma:#e0a21c"><span class="ic">${icon('daily','ach-s5','<span class="em">🔥</span>')}</span><b>Daily Mission${dd||fresh?'':'<span class="dd-start">Today</span>'}</b><small>${DAILY_N} Scramblers from your planets. ${ds?'🔥 '+ds+'-day streak.':'Start a streak.'}</small>${dd?'<span class="st">✓ Done today</span>':''}</button>`+(rn?`<button type="button" class="mode" id="p-rogue" data-k="rogue" style="--mb:#ffe9ec;--ma:#cf4f6a"><span class="ic"><span class="em">🎯</span></span><b>Rogue Scramblers</b><small>${rn} question${rn===1?'':'s'} you missed. No timer, no damage.</small></button>`:'')+PLANETS.map(p=>{const ok=unlocked(p.ch),st=S.stars[p.ch]||0,back=inv.indexOf(p.ch)>=0;
   return `<button type="button" class="mode ${ok?'':'locked'} ${nextUp===p&&!fresh?'here':''}" id="p-${p.ch}" data-k="planet" data-ch="${p.ch}" style="--mb:${p.mb};--ma:${p.ma}" aria-label="Planet ${esc(p.name)}, Chapter ${p.ch}: ${esc(p.title)}${ok?(st?', '+st+' of 3 stars':''):', locked'}${back?', the Scramblers are back':''}" data-inv="${back?1:''}"><span class="ic">${icon('p'+p.ch,'planet-'+p.ch,planetSVG(p,!ok),!ok)}</span><b>${p.name}${back?'<span class="dd-start inv">Under attack!</span>':nextUp===p&&!fresh?'<span class="dd-start">Next stop</span>':''}</b><small>Ch ${p.ch} · ${back?'The Scramblers are back. Quick defense: '+DEFEND_N+' questions.':esc(p.title)}</small>${st?`<span class="st">${starStr(st)}</span>`:''}</button>`}).join('');
  h+=`<h3 class="dd-group"><i>3</i>Test yourself</h3><button type="button" class="mode boss ${bossOpen()?'':'locked'}" id="p-boss" data-k="boss"><span class="ic">${icon('boss','mode-boss',BOSS_SVG)}</span><b>Lord Entropy${bossOpen()?'':' 🔒'}</b><small>${bossOpen()?'Final boss. Questions from all 14 chapters.':'Free all 14 planets to reach the final boss.'}</small>${S.bossWins?`<span class="st">👑 Beaten ${S.bossWins}× · best ${S.bossBest}</span>`:''}</button>`;
- $('modes').innerHTML=h;$('modes').querySelectorAll('img[data-fb]').forEach(im=>im.onerror=()=>{im.parentNode.innerHTML=FB[im.dataset.fb]});$('openAll').setAttribute('aria-pressed',!!S.open);$('openAll').textContent=S.open?'🔒 Lock planets again':'🔓 Open all planets';
+ h+=`<button type="button" class="mode" id="p-exam" data-k="exam" style="--mb:#efe9ff;--ma:#7a5fd0" aria-expanded="${examOpen}"><span class="ic"><span class="em">📝</span></span><b>Exam Prep Battle</b><small>Pick the chapters on your exam and battle General Disorder. No planets needed.</small>${S.examWins?`<span class="st">Won ${S.examWins}×</span>`:''}</button>`
+  +`<div class="exampick ${examOpen?'':'hidden'}" id="examPick"><div>Which chapters are on your exam?</div><div class="chips">${PLANETS.map(p=>`<button type="button" class="chip" data-ch="${p.ch}" aria-pressed="${S.exam.indexOf(p.ch)>=0}" aria-label="Chapter ${p.ch}: ${esc(p.title)}">Ch ${p.ch}</button>`).join('')}</div><button type="button" class="btn dd-btn" id="examGo">Start the battle →</button></div>`;
+ $('modes').innerHTML=h;
+ $('modes').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const ch=+c.dataset.ch,i=S.exam.indexOf(ch);if(i>=0)S.exam.splice(i,1);else S.exam.push(ch);save();c.setAttribute('aria-pressed',i<0)});
+ $('examGo').onclick=()=>{if(!S.exam.length)return toast('Tap the chapters on your exam first.');examOpen=false;startMission('exam',0)};$('modes').querySelectorAll('img[data-fb]').forEach(im=>im.onerror=()=>{im.parentNode.innerHTML=FB[im.dataset.fb]});$('openAll').setAttribute('aria-pressed',!!S.open);$('openAll').textContent=S.open?'🔒 Lock planets again':'🔓 Open all planets';
  $('mapNote').textContent=inv.length?'Scramblers are back on '+inv.length+' of your planets. Defend '+(inv.length===1?'it':'them')+'!':f>=PLANETS.length?(S.bossWins?'The galaxy is safe. Replay any planet for more stars.':'All planets are free. Lord Entropy is waiting!'):'Lord Entropy scrambled the chemistry of 14 planets. Free them all!';
  $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{const k=b.dataset.k,ch=+b.dataset.ch;
   if(k==='planet'&&!unlocked(ch))return toast('Free '+planet(ch-1).name+' first (or tap Open all planets).');
   if(k==='boss'&&!bossOpen())return toast('Free all 14 planets first (or tap Open all planets).');
+  if(k==='exam'){examOpen=!examOpen;$('examPick').classList.toggle('hidden',!examOpen);b.setAttribute('aria-expanded',examOpen);if(examOpen&&window.ddView)ddView.reveal($('examPick'));return}
   startMission(k==='planet'&&b.dataset.inv?'defend':k,ch||0)})}
 function showView(v){view=v;$('mapCard').classList.toggle('hidden',v!=='map');$('practice').classList.toggle('hidden',v!=='mission');if(v==='mission'){size();if(!raf)raf=requestAnimationFrame(frame)}else{buildMap();video()}}
 function goTop(){if(window.ddView){const el=view==='map'?$('mapCard'):$('practice');ddView.toQuestion(el,{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion(el,{behavior:'auto'}),250)}}
 function stats(){[['nShield',safe()?'∞':M.shields],['nStreak',M.streak],['nScore',M.score]].forEach(([id,v])=>{const e=$(id);if(e.textContent!==String(v)){e.textContent=v;const p=e.parentElement;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}});
- if(M.kind==='boss')$('waves').innerHTML=`<span>👾 Lord Entropy</span><div class="hp"><u style="width:${Math.max(0,M.hp)/BOSS_HP*100}%"></u></div><span>${Math.max(0,M.hp)} / ${BOSS_HP}</span>`;
- else $('waves').innerHTML=M.qs.map((q,i)=>`<i class="${i<M.i||(i===M.i&&state.done)?(M.res[i]===2?'ok':'meh'):i===M.i?'now':''}"></i>`).join('')}
+ if(isBoss())$('waves').innerHTML=`<span>👾 ${bossName()}</span><div class="hp"><u style="width:${Math.max(0,M.hp)/M.maxHp*100}%"></u></div><span>${Math.max(0,M.hp)} / ${M.maxHp}</span>`;
+ else $('waves').innerHTML=M.qs.map((q,i)=>`<i class="${i<M.i||(i===M.i&&state.done)?(M.res[i]===2?'ok':'meh'):i===M.i?'now':''}${q.cap?' cap':''}"></i>`).join('');puShow()}
 function fb(k,h){$('fb').className='fb bank '+k;$('fb').innerHTML=h}
 
 async function startMission(kind,ch){const my=++token,p=planet(ch);
- M={kind,ch,p,qs:[],i:0,res:[],shields:SHIELDS[kind],streak:0,score:0,first:0,hp:BOSS_HP,phase:'warp',pool:null,row:0};
+ M={kind,ch,p,qs:[],i:0,res:[],shields:SHIELDS[kind],streak:0,score:0,first:0,hp:kind==='exam'?EXAM_HP:BOSS_HP,maxHp:kind==='exam'?EXAM_HP:BOSS_HP,phase:'warp',pool:null,row:0};
  state.q=null;state.done=true;G.al=[];G.beam=null;G.parts=[];G.pops=[];G.warp=1;G.bossHit=0;G.bossDead=0;
- $('modeTitle').innerHTML=kind==='school'?'Flight School<small>Training run</small>':kind==='daily'?'Daily Mission<small>'+DAILY_N+' Scramblers from your planets</small>':kind==='rogue'?'Rogue Scramblers<small>Questions you missed · no timer, no damage</small>':kind==='defend'?`${esc(p.name)}<small>Defense · the Scramblers are back</small>`:kind==='boss'?'Lord Entropy<small>Final boss · all chapters</small>':`${esc(p.name)}<small>Ch ${p.ch} · ${esc(p.title)}</small>`;
- $('space').classList.toggle('tall',kind==='boss');showView('mission');
- $('qPrompt').innerHTML=`<p class="prompt">${kind==='school'?'Launching the training run…':kind==='daily'?'Scanning your planets…':kind==='rogue'?'Tracking the rogue Scramblers…':kind==='defend'?'Racing back to '+esc(p.name)+'…':kind==='boss'?'Entering the Entropy Star…':'Warping to '+esc(p.name)+'…'}</p>`;$('qArea').innerHTML='';
+ $('modeTitle').innerHTML=kind==='school'?'Flight School<small>Training run</small>':kind==='daily'?'Daily Mission<small>'+DAILY_N+' Scramblers from your planets</small>':kind==='rogue'?'Rogue Scramblers<small>Questions you missed · no timer, no damage</small>':kind==='defend'?`${esc(p.name)}<small>Defense · the Scramblers are back</small>`:kind==='exam'?'General Disorder<small>Exam battle · Ch '+chList(S.exam)+'</small>':kind==='boss'?'Lord Entropy<small>Final boss · all chapters</small>':`${esc(p.name)}<small>Ch ${p.ch} · ${esc(p.title)}</small>`;
+ $('space').classList.toggle('tall',kind==='boss'||kind==='exam');showView('mission');
+ $('qPrompt').innerHTML=`<p class="prompt">${kind==='school'?'Launching the training run…':kind==='daily'?'Scanning your planets…':kind==='rogue'?'Tracking the rogue Scramblers…':kind==='defend'?'Racing back to '+esc(p.name)+'…':kind==='exam'?'Intercepting General Disorder…':kind==='boss'?'Entering the Entropy Star…':'Warping to '+esc(p.name)+'…'}</p>`;$('qArea').innerHTML='';
  $('btnRow').classList.add('hidden');$('nextBottom').classList.add('hidden');$('hintBox').className='hintbox';fb('','');$('waves').innerHTML='';stats();goTop();SFX.warp();
- const multi=kind==='daily'||kind==='rogue',chs=kind==='daily'?dailyChs():kind==='rogue'?rogueChs():null;
+ const multi=kind==='daily'||kind==='rogue'||kind==='exam',chs=kind==='daily'?dailyChs():kind==='rogue'?rogueChs():kind==='exam'?S.exam.slice():null;
  let [items]=await Promise.all([multi?Promise.all(chs.map(pool)).then(l=>{const seen={};return [].concat.apply([],l).filter(q=>seen[q.id]?false:(seen[q.id]=1))}):pool(kind==='planet'||kind==='defend'?ch:kind),new Promise(r=>setTimeout(r,RM?0:1200))]);if(my!==token)return;
  if(kind==='rogue'){const qs=roguePick(items,chs);if(!qs.length){M.phase='over';G.warp=0;$('qPrompt').innerHTML='<p class="prompt">No rogue Scramblers to hunt right now.</p>';fb('good','Your missed-question list is clear.');$('nextBottom').textContent='↩ Back to the map';$('nextBottom').classList.remove('hidden');return}
   M.pool=items;M.qs=qs;M.phase='play';G.warp=0;return nextQ()}
- const n=kind==='school'?SCHOOL_WAVES:kind==='boss'?24:kind==='daily'?DAILY_N:kind==='defend'?DEFEND_N:WAVES;
+ const n=kind==='school'?SCHOOL_WAVES:kind==='boss'||kind==='exam'?24:kind==='daily'?DAILY_N:kind==='defend'?DEFEND_N:WAVES;
  if(!items||items.length<Math.min(n,5)){M.phase='over';G.warp=0;$('qPrompt').innerHTML='<p class="prompt">The question bank can’t be reached right now.</p>';fb('bad','Check your connection, then try again.');$('nextBottom').textContent='↩ Back to the map';$('nextBottom').classList.remove('hidden');return}
- M.pool=items;M.qs=kind==='daily'?dailyPick(items):choose(items,Math.min(n,items.length),kind==='planet'||kind==='defend'?ch:kind);M.phase='play';G.warp=0;nextQ()}
+ M.pool=items;M.qs=kind==='daily'?dailyPick(items):choose(items,Math.min(n,items.length),kind==='planet'||kind==='defend'?ch:kind);
+ if(kind==='planet'&&M.qs.length>=WAVES){let k=0,bs=-1;M.qs.forEach((q,i)=>{const sc=(q.raw.difficulty||1)*2+(q.type!=='mc'?10:0)+(q.calc?1:0);if(sc>bs){bs=sc;k=i}});const c=M.qs.splice(k,1)[0];c.cap=1;M.qs.push(c)}   /* the Captain: a typed-answer question when there is one, else the hardest */
+ M.phase='play';G.warp=0;nextQ()}
 /* Daily Mission: up to 3 chapters you have freed (the longest-ignored first, plus one with a missed question); before you free a planet, your next stop */
 function dailyChs(){let c=PLANETS.filter(p=>S.stars[p.ch]>0).map(p=>p.ch);if(!c.length)c=[(PLANETS.find(p=>unlocked(p.ch))||PLANETS[0]).ch];
  const stale=shuf(c).sort((a,b)=>daysSince(S.last[b])-daysSince(S.last[a])),mc=shuf(Object.keys(S.miss).map(k=>S.miss[k].ch).filter(x=>c.indexOf(x)>=0)).slice(0,1);
@@ -370,17 +426,17 @@ function dailyPick(items){const by={};items.forEach(q=>by[q.id]=q);const old=Obj
 const rogueIds=()=>Object.keys(S.miss).sort((a,b)=>S.miss[a].t-S.miss[b].t).slice(0,ROGUE_N);
 function rogueChs(){return rogueIds().map(id=>S.miss[id].ch).filter((x,i,a)=>a.indexOf(x)===i)}
 function roguePick(items,chs){const by={};items.forEach(q=>by[q.id]=q);const out=[];rogueIds().forEach(id=>{if(by[id])out.push(prep(by[id]));else if(POOLS[S.miss[id].ch])delete S.miss[id]});save();return out}   /* a question no longer in the live bank leaves the list */
-function nextQ(){if(M.kind==='boss'&&M.i>=M.qs.length)M.qs=M.qs.concat(choose(M.pool,Math.min(16,M.pool.length),'boss'));
- const q=M.qs[M.i];if(M.kind==='daily'||M.kind==='rogue'){M.p=planet(q.ch)||null;if(M.p)$('modeTitle').querySelector('small').textContent=(M.kind==='daily'?'Daily · ':'Rogue · ')+M.p.name+' · Ch '+M.p.ch}   /* the sky below follows the question's planet */
- Object.assign(state,{q,sel:null,done:false,missed:false,firstPick:null,p:0,hold:1.2,t0:Date.now(),tries:0,sf:null});
- state.dur=(q.type==='number'?180:q.type==='text'?100:q.calc?120:70)*(M.kind==='boss'?.85:1);
+function nextQ(){if(isBoss()&&M.i>=M.qs.length)M.qs=M.qs.concat(choose(M.pool,Math.min(16,M.pool.length),M.kind));
+ const q=M.qs[M.i];if(M.kind==='daily'||M.kind==='rogue'||M.kind==='exam'){M.p=planet(q.ch)||null;if(M.p)$('modeTitle').querySelector('small').textContent=(M.kind==='daily'?'Daily · ':M.kind==='exam'?'Exam battle · ':'Rogue · ')+M.p.name+' · Ch '+M.p.ch}   /* the sky below follows the question's planet */
+ Object.assign(state,{q,sel:null,done:false,missed:false,firstPick:null,p:0,hold:1.2,t0:Date.now(),tries:0,sf:null,frozen:false,scanned:false});
+ state.dur=(q.type==='number'?180:q.type==='text'?100:q.calc?120:70)*(isBoss()?.85:1);
  $('hintBox').className='hintbox';fb('','');$('nextBottom').classList.add('hidden');$('btnRow').classList.remove('hidden');['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=false);
- $('qPrompt').innerHTML=`<div class="prompt bank">${q.prompt}</div>`;
+ $('qPrompt').innerHTML=`${q.cap?'<span class="capt">👑 Captain Scrambler · double points</span>':''}<div class="prompt bank">${q.prompt}</div>`;
  if(q.type==='mc')$('qArea').innerHTML=`<div class="options">${q.opts.map((o,i)=>`<button type="button" class="opt" aria-pressed="false" data-i="${i}"><span class="L" style="background:${ACOL[i%5]}" aria-hidden="true">${i+1}</span><span class="bank">${o.html}</span></button>`).join('')}</div>`;
  else $('qArea').innerHTML=`<div class="numrow"><input id="ansIn" class="ansin" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="${q.type==='number'?(q.raw.sigfigs?q.raw.sigfigs+' sig figs, e.g. 2.5E-3':'e.g. 2.5E-3'):'Type your answer'}"><span class="unit bank">${q.unit}</span></div><p class="tip">Type the code to break this Scrambler’s lock.${q.type==='number'?' Scientific notation: 6.02E23.':''}${q.raw.sigfigs?` Use <b>${q.raw.sigfigs} significant figures</b>.`:''}</p>`;
  $('qArea').querySelectorAll('.opt').forEach(b=>b.onclick=()=>aim(+b.dataset.i,true));
- G.al=(q.type==='mc'?q.opts:[0]).map((o,i,a)=>({i,x:(i+.5)/a.length,st:'live',ph:Math.random()*6,col:ACOL[i%5],big:q.type!=='mc',t:0,dy:0}));G.beam=null;G.ship.tx=.5;
- video();stats()}
+ G.al=(q.type==='mc'?q.opts:[0]).map((o,i,a)=>({i,x:(i+.5)/a.length,st:'live',ph:Math.random()*6,col:ACOL[i%5],big:q.type!=='mc',cap:!!q.cap,t:0,dy:0}));G.beam=null;G.ship.tx=.5;
+ video();stats();MUSIC.sync()}
 function aim(i,tap){if(state.done||M.phase!=='play')return;const b=$('qArea').querySelector(`.opt[data-i="${i}"]`);if(!b||b.disabled)return;if(tap&&state.sel===i)return fire();state.sel=i;G.ship.tx=G.al[i].x;SFX.pick();
  $('qArea').querySelectorAll('.opt').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)})}
 /* Stats (track.js): ONE ddTrack per question, at the first miss or when the question ends. Bank multiple choice sends pick/key in the bank's stored order. */
@@ -390,6 +446,16 @@ function ddLog(ok,slip){try{const q=state.q;if(!q||q.logged)return;q.logged=1;if
 function loseShield(why){if(safe())return false;M.shields--;G.flash=1;G.pops.push({x:G.ship.x,y:.8,t:0,txt:'−1 🛡',col:'#ff9c8f'});stats();if(M.shields<=0){gameOver(why);return true}return false}
 function miss(slip,msg){if(!state.missed){state.missed=true;ddLog(false,slip);noteMiss(state.q)}M.streak=0;M.row=0;state.hold=9;state.p=Math.max(0,state.p-.3);SFX.bad();stats();
  if(loseShield('shot'))return;fb('bad',msg+(safe()?'':` <b>−1 shield.</b>`)+(state.tries>=2?' Tap <b>👀 Show answer</b> if you’re stuck.':''));revealFb()}
+/* first-try record for each chapter and bank skill (the Flight Log's skill report) */
+function noteSkill(q,ok){if(!q||q.sk||!q.ch)return;q.sk=1;const c=S.cs[q.ch]=S.cs[q.ch]||[0,0];c[0]++;if(ok)c[1]++;if(q.skill){const a=S.sk[q.skill]=S.sk[q.skill]||[0,0];a[0]++;if(ok)a[1]++}save()}
+/* power-ups: earned from streaks, never bought. Freeze stops the timer for one question; Scan removes one wrong answer. */
+function puShow(){const q=state.q,on=!!M&&M.phase==='play'&&!!q&&!state.done,fz=on&&S.pu.fz>0&&!safe()&&!S.calm&&!RM&&!state.frozen,
+ sc=on&&S.pu.sc>0&&q.type==='mc'&&!state.scanned&&scanList().length>=2;
+ $('fzBtn').classList.toggle('hidden',!fz);$('scBtn').classList.toggle('hidden',!sc);$('fzBtn').textContent='❄️ Freeze the timer ('+S.pu.fz+')';$('scBtn').textContent='🔍 Scan: remove a wrong answer ('+S.pu.sc+')';$('puRow').classList.toggle('hidden',!(fz||sc))}
+function scanList(){const q=state.q,out=[];if(!q||q.type!=='mc')return out;q.opts.forEach((o,i)=>{const b=$('qArea').querySelector('.opt[data-i="'+i+'"]');if(o.stored!==q.key&&b&&!b.disabled)out.push(i)});return out}
+function useFreeze(){if(state.done||!M||M.phase!=='play'||S.pu.fz<1||state.frozen)return;S.pu.fz--;state.frozen=true;save();G.pops.push({x:.5,y:.5,t:0,txt:'❄️ Timer frozen',col:'#bfe9ff'});SFX.pick();puShow()}
+function useScan(){if(state.done||!M||M.phase!=='play'||S.pu.sc<1||state.scanned)return;const l=scanList();if(l.length<2)return;const i=pick(l),b=$('qArea').querySelector('.opt[data-i="'+i+'"]');S.pu.sc--;state.scanned=true;save();
+ b.classList.remove('sel');b.classList.add('wrong');b.disabled=true;b.setAttribute('aria-pressed','false');if(state.sel===i)state.sel=null;if(G.al[i])G.al[i].st='flee';SFX.pick();fb('','🔍 Scan removed one wrong answer.');puShow()}
 function fire(){if(state.done||M.phase!=='play')return;const q=state.q;
  if(q.type==='mc'){if(state.sel==null)return fb('bad','Tap an answer to aim first.');const i=state.sel,o=q.opts[i],ok=o.stored===q.key;if(state.firstPick==null)state.firstPick=o.stored;state.tries++;
   G.beam={i,t:0,ok,hit:false};SFX.laser();
@@ -411,20 +477,22 @@ function whyList(q){if(q.type!=='mc')return'';const rows=q.opts.filter(o=>o.stor
 function finish(revealed){const q=state.q,firstTry=!revealed&&!state.missed;state.done=true;['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=true);
  ddLog(!revealed&&!state.missed,revealed?'shown':state.sf?'sigfigs':'');
  $('qArea').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(q.type==='mc'&&q.opts[+b.dataset.i].stored===q.key)b.classList.add('right')});const inp=$('ansIn');if(inp)inp.disabled=true;
- M.res[M.i]=firstTry?2:1;let gain=0,dmg=0,extra='';
+ M.res[M.i]=firstTry?2:1;let gain=0,dmg=0,extra='';noteSkill(q,firstTry);
  if(revealed)noteMiss(q);else if(firstTry&&S.miss[q.id]){delete S.miss[q.id];S.caught++;save();extra=' 🎯 <b>Rogue Scrambler caught:</b> you missed this one before.'}
  if(revealed){M.streak=0;M.row=0;G.al.forEach(a=>{if(a.st==='live'||a.st==='wrong')a.st='flee'});
   fb('good',`👀 Answer: <b>${answerHTML(q)}</b><br>${q.explain}${whyList(q)}<br><small>Assisted: no points this time. <button class="linkbtn" onclick="openVideo()">🎥 Review with Dr. Dan</button></small>`);award(true)}
  else{M.streak++;M.row++;if(firstTry)M.first++;gain=firstTry?100+(S.calm||safe()?0:Math.round(50*(1-state.p)))+Math.min(M.streak,5)*10:40;M.score+=gain;
-  if(M.kind==='boss'){dmg=firstTry?2:1;M.hp-=dmg;G.bossHit=1;extra=` Lord Entropy takes <b>${dmg} damage</b>${firstTry?' (first-try bonus)':''}.`}
+  if(isBoss()){dmg=firstTry?2:1;M.hp-=dmg;G.bossHit=1;extra+=` ${bossName()} takes <b>${dmg} damage</b>${firstTry?' (first-try bonus)':''}.`}
+  if(q.cap){M.score+=gain;gain*=2;J.xp+=10;if(firstTry)S.caps++;extra+=' 👑 <b>Captain down:</b> double points.'}
+  if(!safe()){if(M.streak%6===0){if(S.pu.sc<PU_MAX){S.pu.sc++;extra+=' 🔍 6 in a row: <b>Scan earned</b>.'}}else if(M.streak%3===0&&S.pu.fz<PU_MAX){S.pu.fz++;extra+=' ❄️ 3 in a row: <b>Freeze earned</b>.'}save()}
   if(M.row>=3&&!safe()&&M.shields<SHIELDS[M.kind]){M.row=0;M.shields++;extra+=' 🛡 Three in a row: <b>+1 shield</b>.'}
   const sfNote=state.sf?`<div><b>⚠️ Fix your sig figs.</b> Your math is right, but this answer needs <b>${q.raw.sigfigs}</b> significant figures: <b>${answerHTML(q)}</b>. On a Skill Check or exam this would lose points.</div>`:'';
   fb(state.sf?'warn':'good',`${sfNote}✅ ${firstTry?'Direct hit!':'Got it!'} <b>+${gain}</b>.${extra}<br>${q.explain}${whyList(q)}`);award(false);if(!RM&&firstTry)confetti()}
- stats();$('btnRow').classList.add('hidden');const last=M.kind==='boss'?M.hp<=0:M.i>=M.qs.length-1;if(M.kind==='boss'&&M.hp<=0){G.bossDead=.01;SFX.boom()}
- $('nextBottom').textContent=last?(M.kind==='boss'?'👑 Victory! See your report →':'Mission report →'):M.kind==='boss'?'Next attack →':'Next wave →';$('nextBottom').classList.remove('hidden');
+ stats();$('btnRow').classList.add('hidden');const last=isBoss()?M.hp<=0:M.i>=M.qs.length-1;if(isBoss()&&M.hp<=0){G.bossDead=.01;SFX.boom()}
+ $('nextBottom').textContent=last?(isBoss()?'👑 Victory! See your report →':'Mission report →'):isBoss()?'Next attack →':'Next wave →';$('nextBottom').classList.remove('hidden');
  const a=document.activeElement;if(!a||a===document.body||a.disabled)$('nextBottom').focus({preventScroll:true});revealFb()}
 function landed(){state.p=.12;state.hold=4;SFX.land();G.shake=.5;if(loseShield('landed'))return;fb('bad','⚠️ A Scrambler got through! <b>−1 shield.</b> Aim and fire, or turn the timer off above.')}
-function gameOver(why){const q=state.q;state.done=true;M.phase='over';noteMiss(q);['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=true);ddLog(false,'other');SFX.lose();
+function gameOver(why){const q=state.q;state.done=true;M.phase='over';noteMiss(q);noteSkill(q,false);puShow();['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=true);ddLog(false,'other');SFX.lose();
  $('qArea').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(q.type==='mc'&&q.opts[+b.dataset.i].stored===q.key)b.classList.add('right')});
  fb('bad',`💥 <b>Shields down!</b> ${why==='landed'?'The Scramblers reached your ship.':'That shot missed.'} The answer was <b>${answerHTML(q)}</b>.<br>${q.explain}${whyList(q)}<br><b>You got ${M.first} first-try hit${M.first===1?'':'s'}.</b> Repair the ship and try again with new questions.`);
  $('btnRow').classList.add('hidden');$('nextBottom').textContent='🔧 Repair ship and try again';$('nextBottom').classList.remove('hidden');revealFb()}
@@ -441,13 +509,15 @@ function debrief(){M.phase='done';state.q=null;G.al=[];SFX.win();let h='',n=M.qs
   h=`<img class="art" src="assets/planet-${M.ch}.webp" alt="" width="112" height="112" onerror="this.remove()"><div class="big">${starStr(st)}</div><h3>${esc(M.p.name)} is free!</h3><p>${M.first} of ${n} first-try hits · Score ${M.score}${st<3?' · 7 first-try hits earns 3 stars':''}</p>
   <div class="row">${all&&!was?'<button class="btn dd-btn" data-go="boss">Face Lord Entropy →</button>':nx?`<button class="btn dd-btn" data-go="planet" data-ch="${nx.ch}">Next planet: ${esc(nx.name)} →</button>`:'<button class="btn dd-btn" data-go="'+(bossOpen()?'boss':'map')+'">'+(bossOpen()?'Face Lord Entropy →':'Back to the map →')+'</button>'}</div>
   <div class="tally"><button class="dd-btn-quiet" data-go="planet" data-ch="${M.ch}">Replay ${esc(M.p.name)} ↻</button><button class="dd-btn-quiet" data-go="map">↩ Map</button></div>`}
+ else if(M.kind==='exam'){S.examWins++;const cs=chList(S.exam);h=`<div class="big">📝</div><h3>General Disorder retreats!</h3><p>Chapters ${cs} · ${M.first} first-try hits · Score ${M.score} · ${M.shields} shield${M.shields===1?'':'s'} left</p><p>Open the 🧭 Flight Log to see which chapters to practice before the exam.</p>
+  <div class="row"><button class="btn dd-btn" data-go="map">Back to the map →</button></div><div class="tally"><button class="dd-btn-quiet" data-go="exam">Battle again ↻</button>${rogueN()?'<button class="dd-btn-quiet" data-go="rogue">Hunt rogue Scramblers 🎯</button>':''}</div>`}
  else{S.bossWins++;S.bossBest=Math.max(S.bossBest,M.score);h=`${art('ach-guardian','👑')}<h3>Lord Entropy is defeated!</h3><p>Order is restored to the Mole-ky Way. ${M.first} first-try hits · Score ${M.score} · ${M.shields} shield${M.shields===1?'':'s'} left</p>
   <div class="row"><button class="btn dd-btn" data-go="map">Back to the map →</button></div><div class="tally"><button class="dd-btn-quiet" data-go="boss">Battle again ↻</button></div>`}
  save();checkBadges();$('qPrompt').innerHTML='';$('qArea').innerHTML=`<div class="debrief">${h}</div>`;$('btnRow').classList.add('hidden');$('nextBottom').classList.add('hidden');$('hintBox').className='hintbox';fb('','');stats();
  $('qArea').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='map'){showView('map');goTop()}else startMission(g,+b.dataset.ch||0)});
- if(window.ddParty&&!RM&&(M.kind==='boss'||M.first>=7))try{ddParty.big()}catch(e){}confetti();goTop();const f=$('qArea').querySelector('.dd-btn');if(f)f.focus({preventScroll:true})}
+ if(window.ddParty&&!RM&&(isBoss()||M.first>=7))try{ddParty.big()}catch(e){}confetti();goTop();const f=$('qArea').querySelector('.dd-btn');if(f)f.focus({preventScroll:true})}
 function onNext(){if(!M)return;if(M.phase==='over'){if(!M.pool){showView('map');return goTop()}return startMission(M.kind,M.ch)}
- if(M.kind==='boss'?M.hp<=0:M.i>=M.qs.length-1)return debrief();M.i++;nextQ();goTop();setTimeout(()=>{const e=$('ansIn');if(e&&!matchMedia('(max-width:700px)').matches)e.focus({preventScroll:true})},300)}
+ if(isBoss()?M.hp<=0:M.i>=M.qs.length-1)return debrief();M.i++;nextQ();goTop();setTimeout(()=>{const e=$('ansIn');if(e&&!matchMedia('(max-width:700px)').matches)e.focus({preventScroll:true})},300)}
 function hint(){if(state.done||!state.q)return;state.hold=Math.max(state.hold,6);$('hintBox').innerHTML='💡 <span class="bank">'+(state.q.hint||'Cross out the choices you know are wrong, then compare what is left.')+'</span> <button class="linkbtn" onclick="openVideo()">🎥 Watch Dr. Dan</button>';$('hintBox').className='hintbox on'}
 /* matched video: the first lesson of the planet's chapter */
 function video(){const ch=view==='mission'&&M?(state.q&&state.q.ch)||M.ch:0,v=window.BANK_SNAPSHOT&&BANK_SNAPSHOT.videos&&BANK_SNAPSHOT.videos[ch];
@@ -461,9 +531,10 @@ $('refBody').innerHTML=REFERENCE.map(([t,d])=>`<div class="refcard"><b>${esc(t)}
 function revealFb(){if(!window.ddView||!$('fb').innerHTML)return;const nb=$('nextBottom');ddView.reveal(nb.classList.contains('hidden')?$('fb'):nb,{keep:$('qPrompt').querySelector('.prompt')||$('practice')})}
 $('checkBtn').onclick=fire;$('hintBtn').onclick=hint;$('showBtn').onclick=()=>{if(!state.done&&state.q&&M.phase==='play')finish(true)};$('nextBottom').onclick=onNext;
 {let armed=0;$('mapBtn').onclick=()=>{const mid=M&&M.phase==='play'&&M.i>0;if(mid&&!armed){$('mapBtn').textContent='Tap again to leave';armed=setTimeout(()=>{armed=0;$('mapBtn').textContent='↩ Map'},3500);return}clearTimeout(armed);armed=0;$('mapBtn').textContent='↩ Map';token++;if(M)M.phase='done';showView('map');goTop()}}
-{let armed=0;$('resetBtn').onclick=()=>{if(!armed){$('resetBtn').textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;$('resetBtn').textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;J=jBlank();const keep={sound:S.sound,calm:S.calm};S=Object.assign(sBlank(),keep);save();try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}$('resetBtn').textContent='Reset progress';renderJ();if(view==='map')buildMap()}}
-function toggles(){$('soundBtn').textContent=S.sound?'🔊 Sound on':'🔇 Sound off';$('soundBtn').setAttribute('aria-pressed',!!S.sound);$('calmBtn').textContent=S.calm?'🐢 Timer off':'⏱ Timer on';$('calmBtn').setAttribute('aria-pressed',!!S.calm)}
-$('soundBtn').onclick=()=>{S.sound=!S.sound;save();toggles();if(S.sound)SFX.pick()};$('calmBtn').onclick=()=>{S.calm=!S.calm;save();toggles();toast(S.calm?'Timer off: Scramblers wait for you.':'Timer on: Scramblers fly toward your ship.')};
+{let armed=0;$('resetBtn').onclick=()=>{if(!armed){$('resetBtn').textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;$('resetBtn').textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;J=jBlank();const keep={sound:S.sound,calm:S.calm,music:S.music};S=Object.assign(sBlank(),keep);save();try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}$('resetBtn').textContent='Reset progress';renderJ();if(view==='map')buildMap()}}
+function toggles(){$('soundBtn').textContent=S.sound?'🔊 Sound on':'🔇 Sound off';$('soundBtn').setAttribute('aria-pressed',!!S.sound);$('calmBtn').textContent=S.calm?'🐢 Timer off':'⏱ Timer on';$('calmBtn').setAttribute('aria-pressed',!!S.calm);$('musicBtn').textContent=S.music?'🎵 Music on':'🎵 Music off';$('musicBtn').setAttribute('aria-pressed',!!S.music)}
+$('musicBtn').onclick=()=>{S.music=!S.music;save();toggles();MUSIC.sync();if(S.music&&!S.sound)toast('Turn the sound on to hear the music.')};$('fzBtn').onclick=useFreeze;$('scBtn').onclick=useScan;$('journey').addEventListener('toggle',()=>{if($('journey').open)loadSkills()});
+$('soundBtn').onclick=()=>{S.sound=!S.sound;save();toggles();if(S.sound)SFX.pick();MUSIC.sync()};$('calmBtn').onclick=()=>{S.calm=!S.calm;save();toggles();toast(S.calm?'Timer off: Scramblers wait for you.':'Timer on: Scramblers fly toward your ship.');puShow()};
 $('openAll').onclick=()=>{S.open=!S.open;save();buildMap()};
 if(!matchMedia('(max-width:1000px)').matches)$('journey').open=true;
 /* keyboard: 1–5 aims, Enter fires (or goes on once answered) */
@@ -481,11 +552,11 @@ for(let i=0;i<70;i++)G.stars.push({x:Math.random(),y:Math.random(),z:.3+Math.ran
 function size(){const r=sky.getBoundingClientRect();if(!r.width)return;G.dpr=Math.min(2,window.devicePixelRatio||1);G.w=r.width;G.h=r.height;sky.width=Math.round(r.width*G.dpr);sky.height=Math.round(r.height*G.dpr)}
 addEventListener('resize',()=>{if(view==='mission')size()});
 const shade=(hex,a)=>{const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,v+a));return 'rgb('+f(n>>16)+','+f(n>>8&255)+','+f(n&255)+')'};
-const shipY=()=>G.h-34,topY=()=>M&&M.kind==='boss'?G.h*.5:Math.max(G.h*.2,46),alY=()=>topY()+(shipY()-52-topY())*(state.done?Math.min(state.p,1):state.p),alS=n=>Math.max(13,Math.min(22,G.w/n*.2,G.h*.1));
+const shipY=()=>G.h-34,topY=()=>isBoss()?G.h*.5:Math.max(G.h*.2,46),alY=()=>topY()+(shipY()-52-topY())*(state.done?Math.min(state.p,1):state.p),alS=n=>Math.max(13,Math.min(22,G.w/n*.2,G.h*.1));
 function boom(x,y,col,n){if(!RM)G.rings.push({x,y,t:0,col:'#fff7c2',r:(n||18)*4},{x,y,t:-.08,col,r:(n||18)*2.6});for(let i=0;i<(RM?0:n||18);i++){const a=Math.random()*6.28,v=40+Math.random()*140;G.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,life:.5+Math.random()*.5,col:i%3?col:'#fff7c2',r:2+Math.random()*3})}}
 function step(dt){G.t+=dt;G.ship.x+=(G.ship.tx-G.ship.x)*Math.min(1,dt*12);G.flash=Math.max(0,G.flash-dt*2.2);G.shake=Math.max(0,G.shake-dt*1.6);G.bossHit=Math.max(0,G.bossHit-dt*2);
  if(G.bossDead){G.bossDead+=dt;if(G.bossDead<1.6&&Math.random()<.35)boom(G.w*(.3+Math.random()*.4),G.h*(.08+Math.random()*.3),pick(['#c98cf0','#ffe36b','#ff8a7a']),10)}
- if(M&&M.phase==='play'&&state.q&&!state.done){if(state.hold>0)state.hold-=dt;else if(!S.calm&&!RM&&!safe()&&!document.hidden){state.p+=dt/state.dur;if(state.p>=1)landed()}}
+ if(M&&M.phase==='play'&&state.q&&!state.done){if(state.hold>0)state.hold-=dt;else if(!S.calm&&!RM&&!safe()&&!state.frozen&&!document.hidden){state.p+=dt/state.dur;if(state.p>=1)landed()}}
  const b=G.beam;if(b){b.t+=dt;const a=G.al[b.i];if(!b.hit&&b.t>.12&&a){b.hit=true;const x=a.x*G.w,y=alY();
    if(b.ok){boom(x,y,a.col,a.big?34:20);SFX.boom();a.st='dead';G.al.forEach(o=>{if(o!==a&&o.st!=='dead')o.st='flee'});G.pops.push({x:a.x,y:y/G.h,t:0,txt:'💥',col:'#fff'})}
    else{a.st='wrong';a.t=0}}
@@ -503,7 +574,7 @@ const seeded=n=>{let s=n*9973+7;return()=>(s=s*16807%2147483647)/2147483647};
 const DECO=['','band','crater','glow','crystal','dots','crater','spike','cloud','wave','volcano','hill','band','wave','glow'];   /* surface of each planet, by chapter */
 const SPECIES=['blob','squid','crab','ghost','bug'];
 /* the still part of the scene (sky, nebula, far stars, the planet below) is painted once per mission and size */
-function paintBg(){const w=G.w,h=G.h,kind=M?M.kind:'',p=M&&M.p,boss=kind==='boss',key=[w,h,G.dpr,kind,p?p.ch:0].join('|');if(G.bgKey===key&&G.bg)return;G.bgKey=key;
+function paintBg(){const w=G.w,h=G.h,kind=M?M.kind:'',p=M&&M.p,boss=kind==='boss'||kind==='exam',key=[w,h,G.dpr,kind,p?p.ch:0].join('|');if(G.bgKey===key&&G.bg)return;G.bgKey=key;
  const c=G.bg||(G.bg=document.createElement('canvas'));c.width=Math.max(1,Math.round(w*G.dpr));c.height=Math.max(1,Math.round(h*G.dpr));const x=c.getContext('2d');x.setTransform(G.dpr,0,0,G.dpr,0,0);
  const r=seeded(p?p.ch:boss?31:17),tint=boss?['#b04fd0','#ff5f7a','#6a3fd0']:p?[p.c1,p.c2,'#7b6fe0']:['#5fd0c0','#6f8fe8','#8fd8c8'];
  const bg=x.createLinearGradient(0,0,0,h);bg.addColorStop(0,boss?'#14061f':'#080c26');bg.addColorStop(.6,boss?'#2a0f3c':'#141b4d');bg.addColorStop(1,boss?'#43184f':'#232c6e');x.fillStyle=bg;x.fillRect(0,0,w,h);
@@ -539,8 +610,8 @@ function drawShip(x,y,u){cx.save();cx.translate(x,y+(RM?0:Math.sin(G.t*2.4)*u*.0
  /* fins */[-1,1].forEach(k=>{const fg=cx.createLinearGradient(k*u*.5,0,k*u*1.25,u*.7);fg.addColorStop(0,'#f08a7c');fg.addColorStop(1,'#c9463f');cx.fillStyle=fg;cx.beginPath();cx.moveTo(k*u*.58,u*.02);cx.quadraticCurveTo(k*u*1.2,u*.2,k*u*1.3,u*.74);cx.lineTo(k*u*.55,u*.52);cx.closePath();cx.fill();cx.strokeStyle='#9c3830';cx.lineWidth=Math.max(1,u*.07);cx.stroke()});
  const body=()=>{cx.beginPath();cx.moveTo(-u*.24,-u*1.5);cx.lineTo(u*.24,-u*1.5);cx.lineTo(u*.24,-u*.75);cx.lineTo(u*.92,u*.35);cx.quadraticCurveTo(u*1.02,u*.6,u*.75,u*.6);cx.lineTo(-u*.75,u*.6);cx.quadraticCurveTo(-u*1.02,u*.6,-u*.92,u*.35);cx.lineTo(-u*.24,-u*.75);cx.closePath()};
  const gg=cx.createLinearGradient(-u,0,u,0);gg.addColorStop(0,'#ffffff');gg.addColorStop(.5,'#e3f3ff');gg.addColorStop(1,'#c3def3');body();cx.fillStyle=gg;cx.fill();
- cx.save();body();cx.clip();const lg=cx.createLinearGradient(0,-u*.15,0,u*.6);lg.addColorStop(0,'#6fdccb');lg.addColorStop(1,'#2a8f80');cx.fillStyle=lg;cx.beginPath();cx.moveTo(-u*1.1,u*.7);for(let i=0;i<=10;i++){const lx=-u*1.1+i*u*.22;cx.lineTo(lx,-u*.12+(RM?0:Math.sin(G.t*3+i*.9)*u*.045))}cx.lineTo(u*1.1,u*.7);cx.fill();
- cx.fillStyle='rgba(255,255,255,.55)';cx.fillRect(-u*1.1,-u*.14,u*2.2,u*.05);cx.fillStyle='#d9fff7';[[-.3,.2,.1],[.25,.34,.07],[.02,.05,.06],[.45,.12,.05]].forEach(([bx,by,br],k)=>{cx.beginPath();cx.arc(bx*u,(by-(RM?0:((G.t*.25+k*.3)%1)*.25))*u,br*u,0,7);cx.fill()});
+ cx.save();body();cx.clip();const lg=cx.createLinearGradient(0,-u*.15,0,u*.6);const pt=paint();lg.addColorStop(0,pt[3]);lg.addColorStop(1,pt[4]);cx.fillStyle=lg;cx.beginPath();cx.moveTo(-u*1.1,u*.7);for(let i=0;i<=10;i++){const lx=-u*1.1+i*u*.22;cx.lineTo(lx,-u*.12+(RM?0:Math.sin(G.t*3+i*.9)*u*.045))}cx.lineTo(u*1.1,u*.7);cx.fill();
+ cx.fillStyle='rgba(255,255,255,.55)';cx.fillRect(-u*1.1,-u*.14,u*2.2,u*.05);cx.fillStyle=pt[5];[[-.3,.2,.1],[.25,.34,.07],[.02,.05,.06],[.45,.12,.05]].forEach(([bx,by,br],k)=>{cx.beginPath();cx.arc(bx*u,(by-(RM?0:((G.t*.25+k*.3)%1)*.25))*u,br*u,0,7);cx.fill()});
  /* shade on the right side of the glass */cx.fillStyle='rgba(40,70,120,.14)';cx.beginPath();cx.moveTo(u*.1,-u*1.5);cx.lineTo(u*.3,-u*1.5);cx.lineTo(u*1.1,u*.7);cx.lineTo(u*.55,u*.7);cx.lineTo(u*.1,-u*.7);cx.fill();cx.restore();
  body();cx.lineWidth=Math.max(1.5,u*.11);cx.strokeStyle='#7fb9de';cx.stroke();
  /* shine */cx.strokeStyle='rgba(255,255,255,.85)';cx.lineWidth=Math.max(1,u*.09);cx.beginPath();cx.moveTo(-u*.11,-u*1.32);cx.lineTo(-u*.11,-u*.72);cx.lineTo(-u*.52,-u*.05);cx.stroke();
@@ -572,8 +643,9 @@ function drawAlien(a,x,y,s,sel){const t=G.t,bob=RM?0:Math.sin(t*2.2+a.ph)*s*.14;
  if(dim){cx.globalAlpha=.9;cx.strokeStyle='#ff6b5e';cx.lineWidth=s*.16;cx.beginPath();cx.moveTo(-s*.6,-s*.6);cx.lineTo(s*.6,s*.6);cx.moveTo(s*.6,-s*.6);cx.lineTo(-s*.6,s*.6);cx.stroke()}
  if(sel){cx.globalAlpha=1;cx.strokeStyle='#ffe36b';cx.lineWidth=2.5;cx.setLineDash([6,5]);cx.lineDashOffset=RM?0:-t*30;cx.beginPath();cx.arc(0,-s*.25,s*(a.big?1.6:1.8),0,7);cx.stroke();cx.setLineDash([]);
   /* crosshair ticks */cx.lineWidth=2;[0,1.571,3.142,4.712].forEach(an=>{const r1=s*(a.big?1.6:1.8);cx.beginPath();cx.moveTo(Math.cos(an)*(r1-4),-s*.25+Math.sin(an)*(r1-4));cx.lineTo(Math.cos(an)*(r1+5),-s*.25+Math.sin(an)*(r1+5));cx.stroke()})}
+ if(a.cap&&a.big&&a.st!=='flee'){const cy=-s*(a.big?1.55:1.42),cw=s*.62,chh=s*.5;cx.globalAlpha=dim?.55:1;cx.fillStyle='#ffd34d';cx.strokeStyle='#a87400';cx.lineWidth=Math.max(1,s*.07);cx.lineJoin='round';cx.beginPath();cx.moveTo(-cw,cy+chh);cx.lineTo(-cw,cy);cx.lineTo(-cw*.45,cy+chh*.5);cx.lineTo(0,cy-chh*.25);cx.lineTo(cw*.45,cy+chh*.5);cx.lineTo(cw,cy);cx.lineTo(cw,cy+chh);cx.closePath();cx.fill();cx.stroke();cx.fillStyle='#e2553f';cx.beginPath();cx.arc(0,cy+chh*.62,s*.09,0,7);cx.fill()}
  cx.restore()}
-function drawBoss(){const R=Math.min(G.w*.15,G.h*.2),x=G.w/2,y=G.h*.22+(RM?0:Math.sin(G.t*1.3)*4),hpF=Math.max(0,M.hp)/BOSS_HP,t=RM?0:G.t;if(G.bossDead>1.6)return;cx.save();cx.translate(x+(G.bossHit&&!RM?Math.sin(G.t*70)*5*G.bossHit:0),y);if(G.bossDead)cx.globalAlpha=Math.max(0,1-G.bossDead/1.6);cx.lineJoin='round';cx.lineCap='round';
+function drawBoss(){const R=Math.min(G.w*.15,G.h*.2),x=G.w/2,y=G.h*.22+(RM?0:Math.sin(G.t*1.3)*4),hpF=Math.max(0,M.hp)/M.maxHp,t=RM?0:G.t;if(G.bossDead>1.6)return;cx.save();cx.translate(x+(G.bossHit&&!RM?Math.sin(G.t*70)*5*G.bossHit:0),y);if(G.bossDead)cx.globalAlpha=Math.max(0,1-G.bossDead/1.6);cx.lineJoin='round';cx.lineCap='round';
  const c1=hpF>.66?'#8a4fc4':hpF>.33?'#b0489f':'#c9463f',c2=hpF>.66?'#3d1f6b':hpF>.33?'#5c1f5a':'#6b1f1f',ga=cx.globalAlpha;
  /* aura */const au=cx.createRadialGradient(0,0,R*.5,0,0,R*2.3);au.addColorStop(0,hexA(c1,.5));au.addColorStop(1,hexA(c1,0));cx.fillStyle=au;cx.beginPath();cx.arc(0,0,R*2.3,0,7);cx.fill();
  const spikes=(n,rot,r0,r1)=>{cx.beginPath();for(let i=0;i<n;i++){const a=i/n*6.283+rot,r=R*(i%2?r0:r1);cx.lineTo(Math.cos(a)*r*1.25,Math.sin(a)*r*.82)}cx.closePath()};
@@ -586,7 +658,7 @@ function drawBoss(){const R=Math.min(G.w*.15,G.h*.2),x=G.w/2,y=G.h*.22+(RM?0:Mat
  /* mouth */cx.fillStyle='#1c1030';cx.beginPath();for(let i=0;i<=8;i++)cx.lineTo(-R*.5+i*R*.125,R*(.38+(i%2?.14:0)));for(let i=8;i>=0;i--)cx.lineTo(-R*.5+i*R*.125,R*(.5+(i%2?.12:0)));cx.closePath();cx.fill();cx.strokeStyle='#fff';cx.lineWidth=R*.06;cx.beginPath();for(let i=0;i<=8;i++)cx.lineTo(-R*.5+i*R*.125,R*(.38+(i%2?.14:0)));cx.stroke();
  /* scrambled atoms in orbit */for(let i=0;i<5;i++){const a=t*.8+i*1.2566,ox=Math.cos(a)*R*1.95,oy=Math.sin(a)*R*.45+R*.1,front=Math.sin(a)>0;cx.globalAlpha=ga*(front?1:.4);cx.fillStyle=['#ffe36b','#8ff5e2','#ff9c8f','#b9a3e6','#9db8ff'][i];cx.beginPath();cx.arc(ox,oy,R*(front?.085:.06),0,7);cx.fill();cx.strokeStyle='rgba(255,255,255,.6)';cx.lineWidth=1;cx.beginPath();cx.ellipse(ox,oy,R*.15,R*.06,a,0,7);cx.stroke()}
  cx.restore()}
-function draw(){const w=G.w,h=G.h,boss=M&&M.kind==='boss';cx.setTransform(G.dpr,0,0,G.dpr,0,0);
+function draw(){const w=G.w,h=G.h,boss=isBoss();cx.setTransform(G.dpr,0,0,G.dpr,0,0);
  paintBg();cx.drawImage(G.bg,0,0,w,h);
  cx.save();if(G.shake>0&&!RM)cx.translate(Math.sin(G.t*80)*6*G.shake,Math.cos(G.t*70)*4*G.shake);
  const hz=G.hz,floor=M&&M.kind==='school'?h-28:h;
@@ -595,13 +667,13 @@ function draw(){const w=G.w,h=G.h,boss=M&&M.kind==='boss';cx.setTransform(G.dpr,
  if(G.shoot){const q=G.shoot,k=q.t/.7,x1=(q.x+k*.35)*w,y1=(q.y+k*.22)*h,sg=cx.createLinearGradient(x1-46,y1-29,x1,y1);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(1,'rgba(255,255,255,'+(.9*(1-k))+')');cx.strokeStyle=sg;cx.lineWidth=2;cx.lineCap='round';cx.beginPath();cx.moveTo(x1-46,y1-29);cx.lineTo(x1,y1);cx.stroke()}
  if(boss)drawBoss();
  if(G.warp){const im=M&&(boss||M.p)?pimg(boss?'mode-boss':'planet-'+M.p.ch):null,has=im&&im.complete&&im.naturalWidth>0;if(has){const sz=Math.min(h*.46,120),py=h*.44+(RM?0:Math.sin(G.t*2)*3);cx.drawImage(im,w/2-sz/2,py-sz/2,sz,sz)}cx.fillStyle='#ffffffd9';cx.font='800 16px system-ui,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('Scanning for Scramblers…',w/2,has?h*.1:h*.36)}
- /* danger line */if(M&&M.phase==='play'&&state.q&&!state.done&&!S.calm&&!safe()&&!RM){cx.strokeStyle=state.p>.75?'#ff6b5e':'#ffffff40';cx.lineWidth=1.5;cx.setLineDash([4,6]);cx.beginPath();cx.moveTo(8,shipY()-40);cx.lineTo(w-8,shipY()-40);cx.stroke();cx.setLineDash([])}
- const n=G.al.length,s=alS(n),ay=alY();G.al.forEach(a=>drawAlien(a,a.x*w,ay,a.big?s*1.5:s,state.sel===a.i&&!state.done));
+ /* danger line */if(M&&M.phase==='play'&&state.q&&!state.done&&!S.calm&&!safe()&&!state.frozen&&!RM){cx.strokeStyle=state.p>.75?'#ff6b5e':'#ffffff40';cx.lineWidth=1.5;cx.setLineDash([4,6]);cx.beginPath();cx.moveTo(8,shipY()-40);cx.lineTo(w-8,shipY()-40);cx.stroke();cx.setLineDash([])}
+ const n=G.al.length,s=alS(n),ay=alY();G.al.forEach(a=>drawAlien(a,a.x*w,ay,(a.big?s*1.5:s)*(a.cap?1.12:1),state.sel===a.i&&!state.done));
  const sx=G.ship.x*w,sy=shipY(),u=Math.min(15,h*.075);
  if(G.beam&&G.al[G.beam.i]){const a=G.al[G.beam.i],k=Math.min(1,G.beam.t/.12),col=G.beam.ok?'#8ff5e2':'#ffe36b',y0=sy-u*1.6,bx=sx+(a.x*w-sx)*k,by=y0+(ay-y0)*k;cx.lineCap='round';
   [[11,hexA(col,.28),0],[4.5,col,12],[1.6,'#ffffff',0]].forEach(([lw,c,blur])=>{cx.strokeStyle=c;cx.lineWidth=lw;cx.shadowColor=col;cx.shadowBlur=blur;cx.beginPath();cx.moveTo(sx,y0);cx.lineTo(bx,by);cx.stroke()});cx.shadowBlur=0;
   /* muzzle flash */cx.globalAlpha=Math.max(0,1-G.beam.t/.3);cx.fillStyle='#fff';cx.beginPath();cx.arc(sx,y0,4+6*(1-G.beam.t/.3),0,7);cx.fill();cx.globalAlpha=1}
- G.rings.forEach(q=>{const k=q.t/.45;cx.globalAlpha=Math.max(0,1-k);cx.strokeStyle=q.col;cx.lineWidth=3.5*(1-k)+.5;cx.beginPath();cx.arc(q.x,q.y,8+k*q.r,0,7);cx.stroke()});
+ G.rings.forEach(q=>{if(q.t<0)return;const k=q.t/.45;cx.globalAlpha=Math.max(0,1-k);cx.strokeStyle=q.col;cx.lineWidth=3.5*(1-k)+.5;cx.beginPath();cx.arc(q.x,q.y,8+k*q.r,0,7);cx.stroke()});
  G.parts.forEach(q=>{cx.globalAlpha=Math.max(0,1-q.t/q.life);cx.fillStyle=q.col;cx.beginPath();cx.arc(q.x,q.y,q.r*(q.trail?1-q.t/q.life*.6:1),0,7);cx.fill()});cx.globalAlpha=1;
  drawShip(sx,sy,u);
  G.pops.forEach(q=>{cx.globalAlpha=Math.max(0,1-q.t/1.1);cx.fillStyle=q.col;cx.font='900 18px system-ui,sans-serif';cx.textAlign='center';cx.fillText(q.txt,q.x*w,q.y*h-q.t*34)});cx.globalAlpha=1;
@@ -612,9 +684,10 @@ sky.addEventListener('click',e=>{if(!state.q||state.done||state.q.type!=='mc')re
 
 /* ---------- start ---------- */
 toggles();renderJ();buildMap();video();
-{const dp=+params.get('planet')||+params.get('ch'),go=()=>{if(dp&&planet(dp))startMission('planet',dp);else if(params.get('boss')==='1')startMission('boss',0);else if(params.get('school')==='1')startMission('school',0);else if(params.get('daily')==='1')startMission('daily',0)};if(dp||params.get('boss')||params.get('school')||params.get('daily'))addEventListener('load',go)}
+{const ex=[];String(params.get('exam')||'').split(',').forEach(t=>{const m=t.match(/^(\d+)(?:-(\d+))?$/);if(m)for(let c=+m[1];c<=+(m[2]||m[1])&&c<=99;c++)if(planet(c)&&ex.indexOf(c)<0)ex.push(c)});
+ const dp=+params.get('planet')||+params.get('ch'),go=()=>{if(dp&&planet(dp))startMission('planet',dp);else if(params.get('boss')==='1')startMission('boss',0);else if(params.get('school')==='1')startMission('school',0);else if(params.get('daily')==='1')startMission('daily',0);else if(ex.length){S.exam=ex;save();startMission('exam',0)}};if(dp||params.get('boss')||params.get('school')||params.get('daily')||ex.length)addEventListener('load',go)}
 /* First-time tour (tour.v2.js): runs once for a new student, never in a small frame; 🧭 Tour replays it. */
-if(window.ddTour)ddTour.init({id:'molekyway',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.xp&&!J.correct&&!S.school&&!params.get('planet')&&!params.get('ch')&&!params.get('boss')&&!params.get('school')&&!params.get('daily')});   /* never over a deep link: the mission is already running */
+if(window.ddTour)ddTour.init({id:'molekyway',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.xp&&!J.correct&&!S.school&&!params.get('planet')&&!params.get('ch')&&!params.get('boss')&&!params.get('school')&&!params.get('daily')&&!params.get('exam')});   /* never over a deep link: the mission is already running */
 /* 📺 Present to class (present.js): ?present or Shift+P sends multiple-choice questions to the Final Boss Class Game (c[0] is the right answer, x[i] says why c[i] is wrong). */
 function cgpMake(n){const all=[].concat.apply([],Object.keys(POOLS).map(k=>POOLS[k])).concat((window.BANK_SNAPSHOT&&BANK_SNAPSHOT.items)||[]),seen=new Set(),out=[];
  for(const q of shuf(all)){if(out.length>=n)break;if(q.type!=='mc'||q.choices.length<4||seen.has(q.id))continue;seen.add(q.id);const H=q.html||{},ix=q.choices.map((c,i)=>i).filter(i=>q.choices[i]!==q.answer),w3=shuf(ix).slice(0,3),k=q.choices.indexOf(q.answer),C=i=>(H.choices&&H.choices[i])||q.choices[i],W=i=>(H.why&&H.why[i])||(q.why&&q.why[i])||'';

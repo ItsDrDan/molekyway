@@ -2,8 +2,17 @@
 
 Arcade review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/molekyway/
 
-Current version: 1.3
+Current version: 1.4
 
+- v1.4: six more reasons to keep playing. All of it is saved on the device; nothing new is sent anywhere.
+  - 👑 **Captain Scrambler**: the last question of a planet mission is the Captain, a typed-answer question when the mission has one (else the hardest). Double points, +10 XP, a crown on the alien. Captain Catcher badge at 7 first-try wins.
+  - ❄️🔍 **Power-ups** (earned from streaks, never bought; hold up to 2 of each): 3 hits in a row earns a Freeze (stops the timer for that question), 6 in a row earns a Scan (removes one wrong choice). The two buttons only show when the student has one and it can be used. Not earned in Flight School or Rogue Scramblers.
+  - 🚀 **Ship paint** (Flight Log → Hangar): five flask colors unlocked at 0, 150, 400, 800 and 1,500 XP. XP is never spent.
+  - 📊 **Skill report** (Flight Log): first-try score for each chapter (`S.cs`) and each bank skill (`S.sk`). "Practice these next" lists up to 3 skills with at least 3 tries and under 70%, each linked to the study game that practices it. The names and links come from `questionbank/skills.json`, loaded only when the Flight Log opens; offline it shows the skill id.
+  - 📝 **Exam Prep Battle** (`?exam=5-8` or `?exam=5,6,9`): the student ticks the chapters on the exam and fights General Disorder (14 HP, 6 shields) with questions from only those chapters. Always open; no planets needed. Stats mode: Exam battle. Exam Ready badge.
+  - 🎵 **Music**: two soft loops made in code (one for missions, one for boss fights), no audio files. Its own 🎵 switch; 🔊 off mutes it too. It plays only during a mission and stops when the tab is hidden.
+  - Fix: the second explosion ring asked the canvas for a negative radius for a few frames, which dropped those frames.
+  - The two new badges show an emoji (prompts are in ART-BRIEF.md).
 - v1.3: three reasons to come back, all built on what the game already remembers on the device (`S.miss`, `S.last`, `S.daily` in the save).
   - 🔥 **Daily Mission** (`?daily=1`): 5 Scramblers from up to 3 chapters the student has freed (the longest-ignored first, plus one with a missed question; before any planet is free, the next stop). Up to 2 are questions missed before. 3 shields. Finishing it once a day builds a streak (+20 XP, plus 5 per streak day up to 7). Badges at 3, 7 and 14 days. Extra runs the same day are practice only.
   - 🛡 **The Scramblers come back**: a freed planet not visited for 7 days (`INVADE_DAYS`) shows "Under attack!" on the map, at most 3 planets at a time. Tapping it starts a 4-question defense (3 shields) instead of the full mission; winning resets the clock. A full mission also resets it. Stars are never taken away. Planets freed before v1.3 count as visited on the day the student first opens v1.3.

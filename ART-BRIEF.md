@@ -77,7 +77,7 @@ These are **not** badges. Each is **one round cartoon planet on a transparent ba
 | `ach-boss.png` | Entropy Reversed (beat the boss) | a gold crown with a small tidy atom symbol on it |
 | `ach-guardian.png` | Galaxy Guardian (top rank) | a shield with a star in the center and small wings |
 
-## Images 31–34: four more badges (added for v1.3, same badge style with the gold ring)
+## Images 31–36: six more badges (added for v1.3 and v1.4, same badge style with the gold ring)
 
 Say "same style as the other Mole-ky Way badges" and attach one finished badge (for example `ach-s5.png`) so these match.
 
@@ -87,6 +87,8 @@ Say "same style as the other Mole-ky Way badges" and attach one finished badge (
 | `ach-d7.png` | 7-Day Streak | the flask rocket circling a planet, leaving a ring-shaped trail made of seven small stars |
 | `ach-d14.png` | 14-Day Streak | a gold trophy cup with the flask rocket engraved on it, a comet arcing behind |
 | `ach-hunter.png` | Bounty Hunter (catch 10 rogue Scramblers) | a round target with a small coral-red Scrambler caught in the bullseye, looking surprised, and a star on each side |
+| `ach-caps.png` | Captain Catcher (beat 7 captains) | a small gold crown floating above a grumpy purple Scrambler wearing a captain's hat |
+| `ach-exam.png` | Exam Ready (win an Exam Prep Battle) | a rolled paper with a big check mark, tucked under the flask rocket like a diploma |
 
 ## Image 30 (optional): share picture
 
