@@ -33,5 +33,9 @@ for (const m of steps.matchAll(/\['#([\w-]+)'/g)) ok(html.includes('id="' + m[1]
 ok(!/scrollIntoView/.test(scripts[1] || ''), 'never call scrollIntoView (use ddView)');
 ok(!/\(\?<[=!]/.test(scripts[1] || ''), 'no regex lookbehind (old iOS Safari)');
 ok(/questionbank\/qb\.js/.test(html), 'loads the shared question bank (qb.js)');
+const art = ['logo', 'mode-school', 'mode-boss'].concat(planets.map(p => 'planet-' + p.ch), [...html.matchAll(/\['(\w+)','[^']+','[^']+',\(?j?\)?=>/g)].map(m => 'ach-' + m[1]), ['ach-guardian']);
+ok(art.length === 3 + 14 + 11 + 1, 'expected 29 pictures, found ' + art.length);
+for (const a of art) ok(fs.existsSync(path.join(ROOT, 'assets', a + '.webp')), 'missing picture assets/' + a + '.webp');
+ok(fs.existsSync(path.join(ROOT, 'assets', 'share.jpg')), 'missing assets/share.jpg');
 console.log(bad ? `${bad} problem(s) in ${file}` : `OK · ${file}: 14 planets, ${snap.items.length} snapshot items, ${Object.keys(snap.videos).length} videos, tour wired`);
 process.exit(bad ? 1 : 0);

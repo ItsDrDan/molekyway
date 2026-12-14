@@ -4,7 +4,7 @@
   "course": "CHEM 3A",
   "description": "Space-shooter review for all of CHEM 3A. Fly the S.S. Avogadro (a flask-shaped rocket) across a galaxy map with one planet per chapter (14 planets). On each planet, 8 Scramblers attack: tap the one carrying the right answer and fire, or type the code for a locked one (number and name answers). Wrong shots and Scramblers that land cost shields; three right in a row recharges one. Flight School teaches the controls with no timer; free all 14 planets to battle Lord Entropy, a final boss with questions from the whole course. Questions come live from the shared question bank (about 4,600 CHEM 3A items from 20 games and Final Boss), each with a hint, an explanation and a reason for every wrong choice. Timer can be turned off; sound can be turned off; deep links ?planet=6, ?boss=1.",
   "tags": ["chemistry", "CHEM 3A", "final exam review", "arcade", "space", "all chapters", "question bank", "boss battle"],
-  "version": "1.1",
+  "version": "1.2",
   "status": "working",
   "provides": [
     {

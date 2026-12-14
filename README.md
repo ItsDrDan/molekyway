@@ -2,8 +2,9 @@
 
 Arcade review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/molekyway/
 
-Current version: 1.1
+Current version: 1.2
 
+- v1.2: painted art (made in ChatGPT from `ART-BRIEF.md`, converted to WebP in `assets/`, about 430 KB in all): the logo, the Flight School and Lord Entropy map tiles, a picture for each of the 14 planets (map tile, warp screen and the "planet is free" report), 11 badge pictures and the Galaxy Guardian picture on the boss victory report. Every picture falls back to the old drawn icon or emoji if it can't load. `assets/share.jpg` is the link-preview picture (Open Graph tags). The ship, Scramblers, boss fight and backdrops are still drawn in code. `tools/check.js` now checks that all 29 pictures are present.
 - v1.1: new in-game art, all drawn in code (no image files). Five kinds of Scrambler (blob, squid, crab, ghost, bug; the mix changes with the chapter) that blink and watch the ship, plus a helmeted armored one for typed answers. Shaded flask ship with engine glow and sparks. Each planet has its own surface below the ship (ice spikes on Glacia, crystals on Ionia, volcanoes on Combustia, cloud bands on Nimbus, waves on Aquaria …), with a nebula in the planet's colors, a far moon, sparkling stars and shooting stars. Laser with a glow and muzzle flash; explosions with shock rings. Lord Entropy has an aura, a second spike ring, glowing eyes, atoms in orbit, and cracks as he weakens. Flight School is a space-station deck. The still part of the scene is painted once per mission (`paintBg`), so phones only redraw what moves. Reduced motion still freezes all of it. `ART-BRIEF.md` holds the ChatGPT prompts for the painted art (logo, map tiles, 14 planets, badges).
 - v1.0.1: the first-time tour no longer opens over a mission started by a deep link (`?planet=`, `?boss=1`, `?school=1`); bank questions that point at Sticky Molecules' particle box ("what will the box show") are skipped, since that box is not on this page.
 

@@ -38,7 +38,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .hero h1{margin:6px 0 4px;font-size:clamp(30px,4.2vw,46px);line-height:1.08;font-weight:900;letter-spacing:-.02em}
 .hero h1 .a{color:#e0675a}.hero h1 .b{background:linear-gradient(90deg,#2f8fd0,#43b6a8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .subtitle{margin:0;color:var(--muted);font-size:15.5px}
-.logo{width:96px;flex:0 0 96px}.logo svg{display:block;width:100%;height:auto}
+.logo{width:104px;flex:0 0 104px}.logo svg,.logo img{display:block;width:100%;height:auto}
 /* settings row */
 .ctl{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}.ctl button{min-height:44px}
 /* galaxy map */
@@ -46,10 +46,10 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:10px 0}
 .mode{position:relative;cursor:pointer;text-align:left;border:2px solid var(--ma);border-bottom-width:5px;border-radius:16px;background:linear-gradient(145deg,#ffffffa6,var(--mb));padding:8px 10px;display:grid;grid-template-columns:52px 1fr;column-gap:10px;align-items:center;min-height:70px;box-shadow:0 4px 12px #2634400d;transition:transform .15s,box-shadow .15s}
 .mode:hover{transform:translateY(-3px);box-shadow:0 10px 20px #26344018}
-.mode .ic{grid-row:span 3;width:52px;height:52px;display:grid;place-items:center}.mode .ic svg{width:52px;height:52px;display:block}
+.mode .ic{grid-row:span 3;width:52px;height:52px;display:grid;place-items:center}.mode .ic svg,.mode .ic img{width:52px;height:52px;display:block}.mode .ic{position:relative}.mode .ic .lk{position:absolute;inset:0;display:grid;place-items:center;font-size:20px}
 .mode b{font-size:16.5px;line-height:1.2}.mode small{font-size:12px;color:#4c5a65;font-weight:600;line-height:1.25}
 .mode .st{font-size:13px;font-weight:900;letter-spacing:.08em;color:#c98a12}.mode .st i{font-style:normal;color:#c9ced3}
-.mode.locked{background:#f1f2f4;border-color:#c9ced3}.mode.locked .ic{filter:grayscale(1);opacity:.55}.mode.locked b,.mode.locked small{color:#7d8791}
+.mode.locked{background:#f1f2f4;border-color:#c9ced3}.mode.locked .ic img,.mode.locked .ic svg{filter:grayscale(1);opacity:.5}.mode.locked b,.mode.locked small{color:#7d8791}
 .mode.here{outline:3px solid var(--ma);outline-offset:3px}
 .mode.boss{grid-column:1/-1;background:linear-gradient(120deg,#2a1f4f,#4b2a6b);border-color:#1c1438;color:#fff}.mode.boss small{color:#d9cdf5}.mode.boss.locked{background:#5b566b;border-color:#444052}.mode.boss.locked b,.mode.boss.locked small{color:#d6d3df}
 .maprow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}.maprow p{margin:0;font-weight:700;color:var(--muted);font-size:14.5px}
@@ -89,7 +89,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .fb details{margin-top:8px}.fb summary{cursor:pointer;font-weight:800;min-height:32px}.fb ul{margin:4px 0 0;padding-left:20px}
 .linkbtn{border:0;background:none;padding:0;color:#2f7fbf;font-weight:800;cursor:pointer;text-decoration:underline}
 .debrief{text-align:center;padding:6px 0 2px}.debrief .big{font-size:44px;letter-spacing:.1em;color:#e7a81c;line-height:1.1}.debrief .big i{font-style:normal;color:#d8dce0}
-.debrief h3{margin:6px 0 2px;font-size:24px;font-weight:900}.debrief p{margin:4px 0;color:var(--muted);font-weight:600}
+.debrief .art{display:block;width:112px;height:112px;margin:0 auto 4px}.debrief h3{margin:6px 0 2px;font-size:24px;font-weight:900}.debrief p{margin:4px 0;color:var(--muted);font-weight:600}
 .debrief .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}.debrief .row .dd-btn{flex:1 1 220px}
 .tally{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
 /* bank item markup (the classes the shared bank's questions carry from their home games) */
@@ -114,7 +114,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .xprow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-weight:800;font-size:14px}
 .track{height:12px;background:#ece5d6;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#8fd8c8,#f7c968);transition:width .3s}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}
-.bdg{border:2px dashed #d5dce2;border-radius:12px;padding:7px 9px;font-size:12.5px;opacity:.55;background:#fff}.bdg.got{opacity:1;border:2px solid #f0cf86;background:#fff8e6}.bdg b{display:block;font-size:13.5px}
+.bdg{border:2px dashed #d5dce2;border-radius:12px;padding:7px 9px;font-size:12.5px;opacity:.55;background:#fff}.bdg.got{opacity:1;border:2px solid #f0cf86;background:#fff8e6}.bdg b{display:block;font-size:13.5px}.bdg{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center}.bdg img{width:44px;height:44px;display:block;filter:grayscale(1)}.bdg.got img{filter:none}.bdg .e{font-size:26px;text-align:center}
 .vidcard{background:linear-gradient(120deg,#fff7ef,#fdf0f4);border:1px solid #f1d9cf;border-radius:14px;padding:9px 12px;margin-bottom:10px}
 .vidcard small{display:block;font-size:11.5px;font-weight:900;text-transform:uppercase;color:#c0645a}
 .vwrap{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#222}.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -123,12 +123,17 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 @media(max-width:1000px){.main{grid-template-columns:1fr;grid-template-areas:"card" "ref" "jour" "vid"}}
 @media(max-width:700px){.app{padding:10px}.hero{padding:12px 14px}.subtitle{display:none}.logo{width:64px;flex-basis:64px}.options{grid-template-columns:1fr}.stats{width:100%}.stat{flex:1;min-width:0}
  .btnrow{grid-template-columns:1fr 1fr}.btnrow .dd-btn{grid-column:1/-1}.toprow h2{font-size:21px}.prompt{font-size:17.5px}#sky{height:176px}.space.tall #sky{height:214px}.card{padding:14px}
- .modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mode{grid-template-columns:40px 1fr;column-gap:8px;padding:7px 8px}.mode .ic,.mode .ic svg{width:40px;height:40px}.mode b{font-size:14.5px}.mode small{font-size:11.5px}.debrief .big{font-size:38px}}
+ .modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mode{grid-template-columns:40px 1fr;column-gap:8px;padding:7px 8px}.mode .ic,.mode .ic svg,.mode .ic img{width:40px;height:40px}.mode b{font-size:14.5px}.mode small{font-size:11.5px}.debrief .big{font-size:38px}}
 @media(max-width:350px){.modes{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <!-- shared brand sheet: colors, fonts and the button + directions standard (.dd-btn, .dd-btn-soft, .dd-btn-quiet, .dd-steps, .dd-tips, .dd-group). Load it AFTER this page's own <style>. -->
 <link rel="stylesheet" href="https://itsdrdan.github.io/games/brand/itsdrdan.css">
+<meta property="og:title" content="Mole-ky Way! CHEM 3A space review game">
+<meta property="og:description" content="Fly planet to planet, blast the alien carrying the right answer, and beat Lord Entropy. Free study game for CHEM 3A.">
+<meta property="og:image" content="https://itsdrdan.github.io/molekyway/assets/share.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 </head><body>
 <div class="toast" id="toast" role="status"></div>
 <div class="app">
@@ -137,15 +142,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
  <h1><span class="a">Mole-ky</span> <span class="b">Way!</span></h1>
  <p class="subtitle">Fly from planet to planet, blast the Scrambler with the right answer, and beat Lord Entropy.</p>
 </div>
-<div class="logo" aria-hidden="true"><svg viewBox="0 0 96 96"><defs><linearGradient id="lgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a48"/><stop offset="1" stop-color="#2c3a86"/></linearGradient><clipPath id="lgClip"><path d="M43 22h10v17l15 26a5 5 0 0 1-4 8H32a5 5 0 0 1-4-8l15-26z"/></clipPath></defs>
- <circle cx="48" cy="48" r="46" fill="url(#lgSky)" stroke="#b8d4ea" stroke-width="3"/>
- <g fill="#fff"><circle cx="18" cy="30" r="1.6"/><circle cx="78" cy="24" r="1.8"/><circle cx="70" cy="62" r="1.3"/><circle cx="24" cy="66" r="1.2"/><circle cx="60" cy="14" r="1.1"/></g>
- <circle cx="76" cy="40" r="7" fill="#f7c968"/><ellipse cx="76" cy="40" rx="12" ry="3" fill="none" stroke="#fff" stroke-width="1.6" transform="rotate(-18 76 40)"/>
- <path d="M40 73l8 16 8-16z" fill="#f7a14a"/><path d="M44 73l4 9 4-9z" fill="#fff1b8"/>
- <path d="M28 62l-9 13 12-3zM68 62l9 13-12-3z" fill="#e0675a"/>
- <path d="M43 22h10v17l15 26a5 5 0 0 1-4 8H32a5 5 0 0 1-4-8l15-26z" fill="#eaf6ff" stroke="#9fd0ee" stroke-width="2.5" stroke-linejoin="round"/>
- <g clip-path="url(#lgClip)"><rect x="20" y="54" width="56" height="24" fill="#43b6a8"/><circle cx="42" cy="62" r="2.4" fill="#d9fff7"/><circle cx="54" cy="66" r="1.8" fill="#d9fff7"/></g>
- <rect x="40" y="19" width="16" height="5" rx="2.5" fill="#9fd0ee"/></svg></div>
+<div class="logo" aria-hidden="true"><img src="assets/logo.webp" alt="" width="104" height="104"></div>
 </section>
 <ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Pick a planet</span></li><li><i>2</i><span>Tap an answer, then <b>Fire!</b></span></li><li><i>3</i><span>Stuck? <b>💡 Hint</b></span></li></ol>
 <div class="dd-help"><span id="tourSlot"></span><details class="dd-tips"><summary>More tips</summary><ul>
@@ -261,7 +258,7 @@ const BADGES=[['first','🌱 First Hit','Answer a question',j=>j.correct>=1],['t
  ['ace','⭐ Ace Pilot','3 stars on a planet',()=>PLANETS.some(p=>S.stars[p.ch]>=3)],['boss','👑 Entropy Reversed','Beat Lord Entropy',()=>S.bossWins>0]];
 const rankOf=()=>S.bossWins?'Galaxy Guardian':RANKS[Math.min(RANKS.length-1,Math.floor(J.xp/300))];
 function renderJ(){const l=Math.floor(J.xp/100)+1,i=J.xp%100;$('jChip').textContent=`${rankOf()} • ${J.xp} XP`;$('lvl').textContent='Level '+l;$('xpFill').style.width=i+'%';$('xpTxt').textContent=i+' / 100 XP';
- $('badges').innerHTML=BADGES.map(([id,t,d])=>`<div class="bdg ${J.badges[id]?'got':''}"><b>${t}</b>${d}</div>`).join('')}
+ $('badges').innerHTML=BADGES.map(([id,t,d])=>{const e=t.split(' ')[0],n=t.slice(e.length+1);return `<div class="bdg ${J.badges[id]?'got':''}"><img src="assets/ach-${id}.webp" alt="" width="44" height="44" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'e',textContent:'${e}'}))"><span><b>${n}</b>${d}</span></div>`}).join('')}
 function checkBadges(){BADGES.forEach(([id,t,,ok])=>{if(!J.badges[id]&&ok(J)){J.badges[id]=1;toast('Badge earned: '+t)}});try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}renderJ()}
 function award(assisted){const before=rankOf();if(assisted)J.xp+=2;else{J.xp+=10+Math.min(M.streak,5)*2;J.correct++;J.best=Math.max(J.best,M.streak);J.modes[M.kind]=(J.modes[M.kind]||0)+1}
  if(rankOf()!==before)toast('Promoted to '+rankOf()+'!');checkBadges()}
@@ -307,13 +304,17 @@ function planetSVG(p,locked){const id='pg'+p.ch;return `<svg viewBox="0 0 52 52"
  ${p.ring?`<path d="M2.5 34.5a25 7 -20 0 0 47-17" fill="none" stroke="${p.c1}" stroke-width="3" stroke-linecap="round"/>`:''}${locked?'<text x="26" y="33" text-anchor="middle" font-size="20">🔒</text>':''}</svg>`}
 const SCHOOL_SVG='<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#e7f6e9" stroke="#7caf86" stroke-width="2"/><path d="M23 12h6v9l8 14a3 3 0 0 1-3 4H18a3 3 0 0 1-3-4l8-14z" fill="#fff" stroke="#3f94c9" stroke-width="2" stroke-linejoin="round"/><path d="M18.5 31h15l3.5 6a3 3 0 0 1-3 4H18a3 3 0 0 1-3-4z" fill="#8fd8c8"/><path d="M22 39l4 8 4-8z" fill="#f7a14a"/></svg>';
 const BOSS_SVG='<svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 3l5 8 9-3-1 9 9 3-6 7 5 8-9 1-1 9-8-5-8 5-1-9-9-1 5-8-6-7 9-3-1-9 9 3z" fill="#7a3fb0" stroke="#e7c7ff" stroke-width="1.5"/><circle cx="18" cy="24" r="4" fill="#ffe36b"/><circle cx="34" cy="24" r="4" fill="#ffe36b"/><circle cx="26" cy="18" r="3" fill="#ffe36b"/><circle cx="18" cy="24" r="1.6"/><circle cx="34" cy="24" r="1.6"/><circle cx="26" cy="18" r="1.2"/><path d="M17 34l3-3 3 3 3-3 3 3 3-3 3 3" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
+const FB={};   /* drawn icon for each tile, used if its picture is missing */
+const icon=(key,src,svg,locked)=>{FB[key]=svg;return `<img src="assets/${src}.webp" alt="" width="52" height="52" data-fb="${key}">${locked?'<span class="lk">🔒</span>':''}`};
+const art=(src,emoji)=>`<img class="art" src="assets/${src}.webp" alt="" width="112" height="112" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'big',textContent:'${emoji}'}))">`;
+const PIMG={};function pimg(src){if(!PIMG[src]){const i=new Image();i.src='assets/'+src+'.webp';PIMG[src]=i}return PIMG[src]}
 const starStr=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
 function buildMap(){const fresh=!J.xp&&!J.correct&&!S.school,nextUp=PLANETS.find(p=>unlocked(p.ch)&&!S.stars[p.ch]),f=freed();
- let h=`<h3 class="dd-group"><i>1</i>Learn</h3><button type="button" class="mode" id="p-school" data-k="school" style="--mb:#e7f6e9;--ma:#7caf86"><span class="ic">${SCHOOL_SVG}</span><b>Flight School${fresh?'<span class="dd-start">Start here</span>':''}</b><small>${SCHOOL_WAVES} easy targets. No timer, no damage.</small>${S.school?'<span class="st">✓ Done</span>':''}</button>`;
+ let h=`<h3 class="dd-group"><i>1</i>Learn</h3><button type="button" class="mode" id="p-school" data-k="school" style="--mb:#e7f6e9;--ma:#7caf86"><span class="ic">${icon('school','mode-school',SCHOOL_SVG)}</span><b>Flight School${fresh?'<span class="dd-start">Start here</span>':''}</b><small>${SCHOOL_WAVES} easy targets. No timer, no damage.</small>${S.school?'<span class="st">✓ Done</span>':''}</button>`;
  h+=`<h3 class="dd-group"><i>2</i>Practice · ${f} of ${PLANETS.length} planets freed</h3>`+PLANETS.map(p=>{const ok=unlocked(p.ch),st=S.stars[p.ch]||0;
-  return `<button type="button" class="mode ${ok?'':'locked'} ${nextUp===p&&!fresh?'here':''}" id="p-${p.ch}" data-k="planet" data-ch="${p.ch}" style="--mb:${p.mb};--ma:${p.ma}" aria-label="Planet ${esc(p.name)}, Chapter ${p.ch}: ${esc(p.title)}${ok?(st?', '+st+' of 3 stars':''):', locked'}"><span class="ic">${planetSVG(p,!ok)}</span><b>${p.name}${nextUp===p&&!fresh?'<span class="dd-start">Next stop</span>':''}</b><small>Ch ${p.ch} · ${esc(p.title)}</small>${st?`<span class="st">${starStr(st)}</span>`:''}</button>`}).join('');
- h+=`<h3 class="dd-group"><i>3</i>Test yourself</h3><button type="button" class="mode boss ${bossOpen()?'':'locked'}" id="p-boss" data-k="boss"><span class="ic">${BOSS_SVG}</span><b>Lord Entropy${bossOpen()?'':' 🔒'}</b><small>${bossOpen()?'Final boss. Questions from all 14 chapters.':'Free all 14 planets to reach the final boss.'}</small>${S.bossWins?`<span class="st">👑 Beaten ${S.bossWins}× · best ${S.bossBest}</span>`:''}</button>`;
- $('modes').innerHTML=h;$('openAll').setAttribute('aria-pressed',!!S.open);$('openAll').textContent=S.open?'🔒 Lock planets again':'🔓 Open all planets';
+  return `<button type="button" class="mode ${ok?'':'locked'} ${nextUp===p&&!fresh?'here':''}" id="p-${p.ch}" data-k="planet" data-ch="${p.ch}" style="--mb:${p.mb};--ma:${p.ma}" aria-label="Planet ${esc(p.name)}, Chapter ${p.ch}: ${esc(p.title)}${ok?(st?', '+st+' of 3 stars':''):', locked'}"><span class="ic">${icon('p'+p.ch,'planet-'+p.ch,planetSVG(p,!ok),!ok)}</span><b>${p.name}${nextUp===p&&!fresh?'<span class="dd-start">Next stop</span>':''}</b><small>Ch ${p.ch} · ${esc(p.title)}</small>${st?`<span class="st">${starStr(st)}</span>`:''}</button>`}).join('');
+ h+=`<h3 class="dd-group"><i>3</i>Test yourself</h3><button type="button" class="mode boss ${bossOpen()?'':'locked'}" id="p-boss" data-k="boss"><span class="ic">${icon('boss','mode-boss',BOSS_SVG)}</span><b>Lord Entropy${bossOpen()?'':' 🔒'}</b><small>${bossOpen()?'Final boss. Questions from all 14 chapters.':'Free all 14 planets to reach the final boss.'}</small>${S.bossWins?`<span class="st">👑 Beaten ${S.bossWins}× · best ${S.bossBest}</span>`:''}</button>`;
+ $('modes').innerHTML=h;$('modes').querySelectorAll('img[data-fb]').forEach(im=>im.onerror=()=>{im.parentNode.innerHTML=FB[im.dataset.fb]});$('openAll').setAttribute('aria-pressed',!!S.open);$('openAll').textContent=S.open?'🔒 Lock planets again':'🔓 Open all planets';
  $('mapNote').textContent=f>=PLANETS.length?(S.bossWins?'The galaxy is safe. Replay any planet for more stars.':'All planets are free. Lord Entropy is waiting!'):'Lord Entropy scrambled the chemistry of 14 planets. Free them all!';
  $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{const k=b.dataset.k,ch=+b.dataset.ch;
   if(k==='planet'&&!unlocked(ch))return toast('Free '+planet(ch-1).name+' first (or tap Open all planets).');
@@ -394,12 +395,12 @@ function gameOver(why){const q=state.q;state.done=true;M.phase='over';['checkBtn
  fb('bad',`💥 <b>Shields down!</b> ${why==='landed'?'The Scramblers reached your ship.':'That shot missed.'} The answer was <b>${answerHTML(q)}</b>.<br>${q.explain}${whyList(q)}<br><b>You got ${M.first} first-try hit${M.first===1?'':'s'}.</b> Repair the ship and try again with new questions.`);
  $('btnRow').classList.add('hidden');$('nextBottom').textContent='🔧 Repair ship and try again';$('nextBottom').classList.remove('hidden');revealFb()}
 function debrief(){M.phase='done';state.q=null;G.al=[];SFX.win();let h='',n=M.qs.length;const nx=M.kind==='planet'?planet(M.ch+1):null;
- if(M.kind==='school'){S.school=1;h=`<div class="big">🎓</div><h3>Flight School complete!</h3><p>${M.first} of ${n} first-try hits. You are cleared for launch, ${rankOf()}.</p><div class="row"><button class="btn dd-btn" data-go="planet" data-ch="1">Fly to Metrica →</button></div>`}
+ if(M.kind==='school'){S.school=1;h=`${art('ach-school','🎓')}<h3>Flight School complete!</h3><p>${M.first} of ${n} first-try hits. You are cleared for launch, ${rankOf()}.</p><div class="row"><button class="btn dd-btn" data-go="planet" data-ch="1">Fly to Metrica →</button></div>`}
  else if(M.kind==='planet'){const st=M.first>=7?3:M.first>=5?2:1,was=S.stars[M.ch]||0;S.stars[M.ch]=Math.max(was,st);S.best[M.ch]=Math.max(S.best[M.ch]||0,M.score);const all=freed()>=PLANETS.length;
-  h=`<div class="big">${starStr(st)}</div><h3>${esc(M.p.name)} is free!</h3><p>${M.first} of ${n} first-try hits · Score ${M.score}${st<3?' · 7 first-try hits earns 3 stars':''}</p>
+  h=`<img class="art" src="assets/planet-${M.ch}.webp" alt="" width="112" height="112" onerror="this.remove()"><div class="big">${starStr(st)}</div><h3>${esc(M.p.name)} is free!</h3><p>${M.first} of ${n} first-try hits · Score ${M.score}${st<3?' · 7 first-try hits earns 3 stars':''}</p>
   <div class="row">${all&&!was?'<button class="btn dd-btn" data-go="boss">Face Lord Entropy →</button>':nx?`<button class="btn dd-btn" data-go="planet" data-ch="${nx.ch}">Next planet: ${esc(nx.name)} →</button>`:'<button class="btn dd-btn" data-go="'+(bossOpen()?'boss':'map')+'">'+(bossOpen()?'Face Lord Entropy →':'Back to the map →')+'</button>'}</div>
   <div class="tally"><button class="dd-btn-quiet" data-go="planet" data-ch="${M.ch}">Replay ${esc(M.p.name)} ↻</button><button class="dd-btn-quiet" data-go="map">↩ Map</button></div>`}
- else{S.bossWins++;S.bossBest=Math.max(S.bossBest,M.score);h=`<div class="big">👑</div><h3>Lord Entropy is defeated!</h3><p>Order is restored to the Mole-ky Way. ${M.first} first-try hits · Score ${M.score} · ${M.shields} shield${M.shields===1?'':'s'} left</p>
+ else{S.bossWins++;S.bossBest=Math.max(S.bossBest,M.score);h=`${art('ach-guardian','👑')}<h3>Lord Entropy is defeated!</h3><p>Order is restored to the Mole-ky Way. ${M.first} first-try hits · Score ${M.score} · ${M.shields} shield${M.shields===1?'':'s'} left</p>
   <div class="row"><button class="btn dd-btn" data-go="map">Back to the map →</button></div><div class="tally"><button class="dd-btn-quiet" data-go="boss">Battle again ↻</button></div>`}
  save();checkBadges();$('qPrompt').innerHTML='';$('qArea').innerHTML=`<div class="debrief">${h}</div>`;$('btnRow').classList.add('hidden');$('nextBottom').classList.add('hidden');$('hintBox').className='hintbox';fb('','');stats();
  $('qArea').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='map'){showView('map');goTop()}else startMission(g,+b.dataset.ch||0)});
@@ -552,7 +553,7 @@ function draw(){const w=G.w,h=G.h,boss=M&&M.kind==='boss';cx.setTransform(G.dpr,
   if(G.warp&&!RM){cx.fillRect(x,y,1.5,14*s.z+6)}else{cx.beginPath();cx.arc(x,y,s.z*1.5,0,7);cx.fill();if(s.z>.9){/* a few big stars sparkle */const L=3+tw*5;cx.strokeStyle=cx.fillStyle;cx.lineWidth=.8;cx.beginPath();cx.moveTo(x-L,y);cx.lineTo(x+L,y);cx.moveTo(x,y-L);cx.lineTo(x,y+L);cx.stroke()}}});cx.globalAlpha=1;
  if(G.shoot){const q=G.shoot,k=q.t/.7,x1=(q.x+k*.35)*w,y1=(q.y+k*.22)*h,sg=cx.createLinearGradient(x1-46,y1-29,x1,y1);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(1,'rgba(255,255,255,'+(.9*(1-k))+')');cx.strokeStyle=sg;cx.lineWidth=2;cx.lineCap='round';cx.beginPath();cx.moveTo(x1-46,y1-29);cx.lineTo(x1,y1);cx.stroke()}
  if(boss)drawBoss();
- if(G.warp){cx.fillStyle='#ffffffd9';cx.font='800 16px system-ui,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('Scanning for Scramblers…',w/2,h*.36)}
+ if(G.warp){const im=M&&M.kind!=='school'?pimg(boss?'mode-boss':'planet-'+M.ch):null,has=im&&im.complete&&im.naturalWidth>0;if(has){const sz=Math.min(h*.46,120),py=h*.44+(RM?0:Math.sin(G.t*2)*3);cx.drawImage(im,w/2-sz/2,py-sz/2,sz,sz)}cx.fillStyle='#ffffffd9';cx.font='800 16px system-ui,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('Scanning for Scramblers…',w/2,has?h*.1:h*.36)}
  /* danger line */if(M&&M.phase==='play'&&state.q&&!state.done&&!S.calm&&M.kind!=='school'&&!RM){cx.strokeStyle=state.p>.75?'#ff6b5e':'#ffffff40';cx.lineWidth=1.5;cx.setLineDash([4,6]);cx.beginPath();cx.moveTo(8,shipY()-40);cx.lineTo(w-8,shipY()-40);cx.stroke();cx.setLineDash([])}
  const n=G.al.length,s=alS(n),ay=alY();G.al.forEach(a=>drawAlien(a,a.x*w,ay,a.big?s*1.5:s,state.sel===a.i&&!state.done));
  const sx=G.ship.x*w,sy=shipY(),u=Math.min(15,h*.075);
