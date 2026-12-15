@@ -21,7 +21,9 @@
 <script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script>
-<script src="https://itsdrdan.github.io/finalexam/assets/namefilter.js" defer></script><!-- shared nickname filter (cgBadName), used by the class board -->
+<script src="https://itsdrdan.github.io/finalexam/assets/namefilter.js" defer></script>
+<script src="https://itsdrdan.github.io/games/brand/methods.v1.js" defer></script><!-- shared "How we solve it in class" method cards (ddMethod) -->
+<script src="https://itsdrdan.github.io/finalexam/assets/gen.js" defer></script><!-- shared new-numbers calculation templates (FBGEN); needs chemparse above --><!-- shared nickname filter (cgBadName), used by the class board -->
 <style>
 :root{--ink:#22313b;--muted:#5c6a75;--line:#e4dfd3;--card:#fffefa;--blue:#4a9fd6}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -29,6 +31,7 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetic
  background:radial-gradient(circle at 8% -5%,#dff0ff 0,transparent 38%),radial-gradient(circle at 95% 5%,#ffe6df 0,transparent 34%),linear-gradient(120deg,#f3faff,#fffaf2 50%,#fff3f1);background-attachment:fixed}
 button,input,select{font:inherit;color:inherit}.hidden{display:none!important}
 .purow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.purow button{flex:1 1 150px;min-height:44px;font-size:14px}
+.tagq{display:inline-block;background:#e8f1ff;border:2px solid #7ea6e0;color:#1f3f73;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;margin:0 6px 6px 0}.eqline{text-align:center;font-weight:800;margin:8px 0 0}.hintbox .ddm-card,.fb .ddm-card{margin-top:10px;text-align:left}
 .capt{display:inline-block;background:#fff3d6;border:2px solid #e0a21c;color:#6b4a00;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;margin-bottom:6px}
 .waves i.cap{box-shadow:0 0 0 2px #e0a21c}
 #p-exam{grid-column:1/-1}.exampick{grid-column:1/-1;background:#fff;border:2px solid #d9c9f0;border-radius:16px;padding:12px;font-weight:700}.exampick .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
@@ -241,7 +244,7 @@ const REFERENCE=[
 const TOUR_STEPS=[
  ['#modes','This is the galaxy. Each planet is one CHEM 3A chapter. Free a planet to open the next one.'],
  ['#p-school','New pilot? Start at Flight School. Tap an answer to aim, then tap it again (or 🚀 Fire!) to shoot. No timer and no damage here.'],
- ['#p-1','On a planet you face 8 Scramblers. A wrong shot costs a shield. 💡 Hint and 👀 Show answer are always there. Hit 3 in a row to earn a ❄️ Freeze and 6 in a row for a 🔍 Scan. The 👑 Captain takes the last two shots: one breaks its shield, and the final hit is worth double points.'],
+ ['#p-1','On a planet you face 8 Scramblers. A wrong shot costs a shield. 💡 Hint shows a hint and how we solve it in class, and 👀 Show answer is always there. Miss one and the next Scrambler is a 🔁 second chance on the same skill. 🔢 New numbers questions change every time you play. Hit 3 in a row to earn a ❄️ Freeze and 6 in a row for a 🔍 Scan. The 👑 Captain takes the last two shots: one breaks its shield, and the final hit is worth double points.'],
  ['#p-daily','Come back each day for the Daily Mission: 5 Scramblers from planets you have freed. Finish it to build a streak. Questions you miss wait in Rogue Scramblers, and Scramblers return to a planet you have not visited for a week.'],
  ['#p-boss','Free all 14 planets to battle Lord Entropy with questions from the whole course.'],
  ['#p-exam','Exam coming up? Tap here, pick the chapters on your exam (or all 14 for the final), and battle General Disorder. The game keeps your best score to beat. No planets needed.'],
@@ -274,7 +277,7 @@ const dStreak=()=>daysSince(S.daily.last)<=1?S.daily.streak:0,dailyDone=()=>S.da
 const invaded=()=>PLANETS.filter(p=>S.stars[p.ch]>0&&daysSince(S.last[p.ch])>=INVADE_DAYS).sort((a,b)=>daysSince(S.last[b.ch])-daysSince(S.last[a.ch])).slice(0,3).map(p=>p.ch);   /* at most 3 at a time, longest-ignored first */
 const rogueN=()=>Object.keys(S.miss).length;
 /* a question you missed (wrong shot, Show answer, or it landed) joins the Rogue Scramblers list until you hit it on the first try */
-function noteMiss(q){if(!q||!q.id||!q.ch)return;S.miss[q.id]={ch:q.ch,t:Date.now()};const ks=Object.keys(S.miss);if(ks.length>MISS_MAX)ks.sort((a,b)=>S.miss[a].t-S.miss[b].t).slice(0,ks.length-MISS_MAX).forEach(k=>delete S.miss[k]);save()}
+function noteMiss(q){if(!q||!q.id||!q.ch||q.gen)return;S.miss[q.id]={ch:q.ch,t:Date.now()};const ks=Object.keys(S.miss);if(ks.length>MISS_MAX)ks.sort((a,b)=>S.miss[a].t-S.miss[b].t).slice(0,ks.length-MISS_MAX).forEach(k=>delete S.miss[k]);save()}
 const params=new URLSearchParams(location.search);
 if(!S.daily||typeof S.daily!=='object')S.daily={last:'',streak:0,best:0};PLANETS.forEach(p=>{if(S.stars[p.ch]>0&&!S.last[p.ch])S.last[p.ch]=today()});   /* planets freed before v1.3 count as visited today */
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
@@ -383,7 +386,7 @@ function lbJoin(){const c=$('lbClass').value.trim().toLowerCase(),n=$('lbName').
  S.lb.c=c;S.lb.n=n;S.lb.sent=-1;LB.edit=false;LB.rows=null;save();lbSync(true)}
 function lbLeave(){const b=$('lbLeave');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to leave';return}
  const old=S.lb.c;lbPut(old,null).catch(()=>{});S.lb.c='';S.lb.n='';S.lb.sent=-1;LB.rows=null;LB.err='';save();renderBoard();toast('You left the class board.')}
-const SKNAMES={stoich:'Stoichiometry',solutions:'Solutions',reactions:'Chemical reactions',nuclear:'Nuclear chemistry',naming:'Naming compounds',moles:'Moles',matter:'Matter',gases:'Gases',equilibrium:'Equilibrium',electrons:'Electrons',bonding:'Bonding',atoms:'Atoms',acids:'Acids and bases',energy:'Energy',measure:'Measurement'};
+const SKNAMES={density:'Density',molecules:'Grams to molecules',limiting:'Limiting reactant',molarity:'Molarity',dilution:'Dilution',heat:'Heat (q = m·c·ΔT)',phase:'Heat for a phase change',idealgas:'Ideal gas law',combined:'Combined gas law',stoich:'Stoichiometry',solutions:'Solutions',reactions:'Chemical reactions',nuclear:'Nuclear chemistry',naming:'Naming compounds',moles:'Moles',matter:'Matter',gases:'Gases',equilibrium:'Equilibrium',electrons:'Electrons',bonding:'Bonding',atoms:'Atoms',acids:'Acids and bases',energy:'Energy',measure:'Measurement'};
 function skName(k){const t=String(k).split('.').pop();if(SKNAMES[t])return SKNAMES[t];const w=String(k).replace(/^[a-z]+\./,'').replace(/[.\-_]/g,' ').trim();return w.charAt(0).toUpperCase()+w.slice(1)}
 function renderReport(){const chs=PLANETS.filter(p=>S.cs[p.ch]&&S.cs[p.ch][0]);if(!chs.length)return '<p style="margin:0;font-size:13.5px;font-weight:600">Fly a mission to see your first-try score for each chapter.</p>';
  let h='<div class="rep">'+chs.map(p=>{const c=S.cs[p.ch],pc=Math.round(c[1]/c[0]*100);return `<span>Ch ${p.ch} · ${esc(p.name)}</span><span class="bar"><u style="width:${pc}%;background:${pc>=80?'#4fa36a':pc>=60?'#e0a21c':'#d9665c'}"></u></span><span>${c[1]} of ${c[0]} (${pc}%)</span>`}).join('')+'</div>';
@@ -422,6 +425,36 @@ function choose(items,n,key){const seen=new Set(S.seen[key]||[]);let fresh=items
  const mc=fresh.filter(q=>q.type==='mc'),ty=fresh.filter(q=>q.type!=='mc'),nT=Math.min(ty.length,Math.max(Math.min(3,Math.round(n*3/8)),n-mc.length)),out=shuf(spread(mc,n-nT).concat(spread(ty,nT)));
  S.seen[key]=(S.seen[key]||[]).concat(out.map(q=>q.id)).slice(-150);save();return out.map(prep)}
 /* one bank item → what the game shows. Choices are shuffled; each keeps its own "why it is wrong" and its place in the bank's stored order (for stats). */
+/* bank skill → Dr. Dan's class method card (games/brand/methods.v1.js). A skill with no clear single card has none. */
+const METHODS={'dosage.iv':'dose.chain','dosage.setup':'dose.chain','dosage.percent':'dose.percent','dosage.weight':'dose.weight','metric.dose':'dose.chain','metric.iv':'dose.chain',
+ 'metric.area':'meas.cubed','metric.cm3ml':'meas.cubed','metric.volume':'meas.cubed','metric.frombase':'meas.prefix','metric.tobase':'meas.prefix','metric.twoprefix':'meas.chain','metric.prefixtonumber':'meas.prefixes','metric.prefixtosymbol':'meas.prefixes','metric.scientifictoprefix':'meas.prefixes','metric.standardtoprefix':'meas.prefixes','metric.symboltonumber':'meas.prefixes','metric.symboltoprefix':'meas.prefixes',
+ 'sigfig.add-subtract':'meas.addSub','sigfig.count':'meas.sfCount','sigfig.multi-step':'meas.multi','sigfig.multiply-divide':'meas.mulDiv','sigfig.round-decimals':'meas.round','sigfig.round-sigfigs':'meas.round','sigfig.scientific-notation':'meas.sci',
+ 'algebratrainer.as':'meas.rearrange','algebratrainer.md':'meas.rearrange','algebratrainer.mx':'meas.rearrange',
+ 'elements.ions':'atom.ions','elements.nametosymbol':'atom.symbols','elements.symboltoname':'atom.symbols','elements.tricky':'atom.symbols',
+ 'quantum.bohr':'atom.bohr','quantum.config':'econf.config','quantum.light':'atom.light','quantum.orbitals':'econf.orbitalDiagram','quantum.trends':'atom.trends',
+ 'ionicformula.covalent':'name.covalent','ionicformula.polyatomicionic':'name.swapDropPoly','polyatomic.ate-ite-family':'name.oxyFamily',
+ 'lewisstructures.bond-category':'lewis.bondType','lewisstructures.bond-delta-en':'lewis.bondType','lewisstructures.molecular-polarity':'lewis.polarity','lewisstructures.polarity-trends':'lewis.enTrend','lewisstructures.valence-electrons':'lewis.draw','lewisstructures.vsepr-electron-geometry':'lewis.vsepr','lewisstructures.vsepr-electron-groups':'lewis.vsepr','lewisstructures.vsepr-molecular-shape':'lewis.vsepr',
+ 'IMF.bppair':'imf.boiling','IMF.curve':'heat.curve','IMF.disp':'imf.dispersion','IMF.endoexo':'heat.exoEndo','IMF.forces':'imf.identify','IMF.hbond':'imf.hbond','IMF.iondipole':'imf.identify','IMF.liquids':'imf.liquids','IMF.mixing':'imf.mixing','IMF.osmosis':'imf.osmosis','IMF.phasename':'heat.phaseNames','IMF.polar':'lewis.polarity','IMF.simcell':'imf.osmosis','IMF.simcurve':'heat.curve','IMF.simhb':'imf.hbond','IMF.simmix':'imf.mixing','IMF.strongest':'imf.identify','IMF.tonicity':'imf.osmosis','IMF.vapor':'imf.vapor',
+ 'moles.molar':'mole.molarMass','moles.percent':'mole.percent','moles.road':'mole.roadMap','moles.sense':'mole.sense',
+ 'gaslaws.avogadro':'gas.relationship','gaslaws.boyle':'gas.relationship','gaslaws.charles-gay-lussac':'gas.relationship','gaslaws.combined':'gas.combined','gaslaws.gas-over-water':'gas.overWater','gaslaws.ideal':'gas.ideal','gaslaws.kmt':'gas.kmt','gaslaws.molar-mass':'gas.molarMass','gaslaws.partial-pressure':'gas.dalton','gaslaws.stp-molar-volume':'gas.molarVolume','gaslaws.units':'gas.units',
+ 'redox.oxidation-numbers':'redox.oxRules',
+ 'stoichiometry.learn-gg':'stoich.mass','stoichiometry.learn-gmol':'stoich.mass','stoichiometry.learn-limit':'stoich.limiting','stoichiometry.learn-molmol':'stoich.moleRatio','stoichiometry.learn-ratio':'stoich.moleRatio','stoichiometry.learn-recipe':'stoich.recipe','stoichiometry.learn-soln':'stoich.solution','stoichiometry.learn-stp':'stoich.gasSTP',
+ 'acidbase.buffer':'acid.buffer','acidbase.id':'acid.spot','acidbase.pairs':'acid.conj','acidbase.ph':'acid.pH','acidbase.titrate':'acid.titration',
+ 'equilibrium.acid-base-equilibrium':'eq.acidDir','equilibrium.calculating-k':'eq.calcK','equilibrium.dynamic-equilibrium':'eq.dynamic','equilibrium.k-expressions':'eq.expr','equilibrium.le-chatelier-concentration':'eq.shiftConc','equilibrium.le-chatelier-pressure-catalyst':'eq.shiftVolume','equilibrium.le-chatelier-temperature':'eq.shiftTemp','equilibrium.size-of-k':'eq.sizeK','equilibrium.equilibrium-in-real-life':'eq.leChat',
+ 'nuclear.half-life-calculations':'nuc.halfLife','nuclear.half-life-radiocarbon':'nuc.halfLife','nuclear.identifying-decay-type':'nuc.decayTypes','nuclear.types-of-radiation':'nuc.decayTypes','nuclear.isotopes-nuclide-symbols':'atom.isotopes','nuclear.penetrating-power-shielding':'nuc.shielding'};
+const methodCard=q=>{const id=q&&(q.method||METHODS[q.skill]);return id&&window.ddMethod&&ddMethod.has(id)?ddMethod.html(id):''};
+/* 🔢 New numbers: calculation templates from the shared generator (finalexam/assets/gen.js), by CHEM 3A chapter.
+   Only templates whose worked answer matches the class method card are listed: [template, method card]. */
+const GEN={1:[['1A:density','meas.density']],5:[['1A:molecules','mole.roadMap']],7:[['1A:heat','heat.mcdt'],['1A:phase','heat.phaseChange']],8:[['1A:idealgas','gas.ideal'],['1A:combined','gas.combined']],9:[['1A:molarity','mole.molarity'],['1A:dilution','mole.dilution']],11:[['1A:stoich','stoich.mass'],['1A:limiting','stoich.limiting']]};
+function genQ(ch,key){const L=GEN[ch];if(!L||!window.FBGEN)return null;const t=key?L.find(x=>x[0]===key):L[Math.floor(Math.random()*L.length)];if(!t)return null;
+ let g=null;try{g=FBGEN.make(t[0],1+Math.floor(Math.random()*999983))}catch(e){g=null}if(!g||!g.c||g.c.length!==4)return null;
+ const eqn=(g.f||[]).filter(x=>x&&x.type==='eq').map(x=>'<div class="eqline">'+x.text+'</div>').join(''),name=t[0].split(':')[1];
+ const o=prep({id:'mw-'+g.id,skill:'gen.'+name,chapters:['3A-'+ch],type:'mc',difficulty:g.d||2,calc:true,prompt:g.q+eqn,choices:g.c,answer:g.c[0],hint:g.h||'',explain:g.w||'',why:(g.x||[]).map(w=>/8\.314/.test(w)?'This is about 100 times too large. Every unit has to match R = 0.08206 L·atm/(mol·K): atm, L, mol and K.':w)});   /* R = 8.314 is a CHEM 1A value, so that reason is reworded for 3A */
+ o.gen=t[0];o.method=t[1];return o}
+/* 🔁 Second chance: after a miss, a similar question on the same skill (a generated one gets new numbers) */
+function similar(q){if(!q)return null;if(q.gen)return genQ(q.ch,q.gen);const used={};M.qs.forEach(x=>used[x.id]=1);
+ const c=(M.pool||[]).filter(x=>x.skill===q.skill&&!used[x.id]&&x.id!==q.id);if(!c.length)return null;
+ const same=c.filter(x=>x.type===q.type),l=shuf(same.length?same:c),fresh=l.filter(x=>!S.miss[x.id]);return prep((fresh.length?fresh:l)[0])}
 function prep(q){const H=q.html||{},o={id:q.id,type:q.type,skill:q.skill,raw:q,prompt:H.prompt||q.prompt,hint:H.hint||q.hint||'',explain:H.explain||q.explain||'',unit:q.unit||'',calc:q.calc,
   ch:+(((q.chapters||[]).find(c=>/^3A-\d+$/.test(c))||'').split('-')[1]||0)};
  if(q.type==='mc'){o.key=q.choices.indexOf(q.answer);o.opts=shuf(q.choices.map((c,i)=>({stored:i,html:(H.choices&&H.choices[i])||c,why:(H.why&&H.why[i])||(q.why&&q.why[i])||''})))}
@@ -492,8 +525,11 @@ async function startMission(kind,ch){const my=++token,p=planet(ch);
   M.pool=items;M.qs=qs;M.phase='play';G.warp=0;return nextQ()}
  const n=kind==='school'?SCHOOL_WAVES:kind==='boss'||kind==='exam'?24:kind==='daily'?DAILY_N:kind==='defend'?DEFEND_N:WAVES;
  if(!items||items.length<Math.min(n,5)){M.phase='over';G.warp=0;$('qPrompt').innerHTML='<p class="prompt">The question bank can’t be reached right now.</p>';fb('bad','Check your connection, then try again.');$('nextBottom').textContent='↩ Back to the map';$('nextBottom').classList.remove('hidden');return}
- M.pool=items;M.qs=kind==='daily'?dailyPick(items):kind==='exam'?examPick(items,Math.min(n,items.length)):choose(items,Math.min(n,items.length),kind==='planet'||kind==='defend'?ch:kind);
- if(kind==='planet'&&M.qs.length>=WAVES){const sc=q=>(q.raw.difficulty||1)*2+(q.type!=='mc'?10:0)+(q.calc?1:0),take=()=>{let k=0,bs=-1;M.qs.forEach((q,i)=>{if(sc(q)>bs){bs=sc(q);k=i}});return M.qs.splice(k,1)[0]};const last=take(),first=take();first.cap=1;last.cap=2;M.qs.push(first,last)}   /* the Captain takes two hits: the mission's two toughest questions (typed answers first). cap 1 breaks the shield, cap 2 is the final hit */
+ M.pool=items;M.again=0;M.againOk=0;M.qs=kind==='daily'?dailyPick(items):kind==='exam'?examPick(items,Math.min(n,items.length)):choose(items,Math.min(n,items.length),kind==='planet'||kind==='defend'?ch:kind);
+ if(kind==='planet'&&M.qs.length>=WAVES){const sc=q=>(q.raw.difficulty||1)*2+(q.type!=='mc'?10:0)+(q.calc?1:0),take=()=>{let k=0,bs=-1;M.qs.forEach((q,i)=>{if(sc(q)>bs){bs=sc(q);k=i}});return M.qs.splice(k,1)[0]};const last=take(),first=take();first.cap=1;last.cap=2;M.qs.push(first,last)}
+ if(kind==='planet'&&GEN[ch]){const want=S.stars[ch]?2:1,idx=shuf(M.qs.map((q,i)=>q.type==='mc'&&!q.cap?i:-1).filter(i=>i>=0)).slice(0,want);idx.forEach(i=>{const g=genQ(ch);if(g)M.qs[i]=g})}   /* 🔢 new numbers: 1 on a first visit, 2 on a replay */
+ if(kind==='exam'){shuf(S.exam.filter(c=>GEN[c])).slice(0,3).forEach(c=>{const i=M.qs.findIndex(q=>q.ch===c&&q.type==='mc'&&!q.gen),g=i>=0?genQ(c):null;if(g)M.qs[i]=g})}
+   /* the Captain takes two hits: the mission's two toughest questions (typed answers first). cap 1 breaks the shield, cap 2 is the final hit */
  M.phase='play';G.warp=0;nextQ()}
 /* Daily Mission: up to 3 chapters you have freed (the longest-ignored first, plus one with a missed question); before you free a planet, your next stop */
 function dailyChs(){let c=PLANETS.filter(p=>S.stars[p.ch]>0).map(p=>p.ch);if(!c.length)c=[(PLANETS.find(p=>unlocked(p.ch))||PLANETS[0]).ch];
@@ -510,7 +546,7 @@ function nextQ(){if(isBoss()&&M.i>=M.qs.length)M.qs=M.qs.concat(M.kind==='exam'?
  Object.assign(state,{q,sel:null,done:false,missed:false,firstPick:null,p:0,hold:1.2,t0:Date.now(),tries:0,sf:null,frozen:false,scanned:false});
  state.dur=(q.type==='number'?180:q.type==='text'?100:q.calc?120:70)*(isBoss()?.85:1);
  $('hintBox').className='hintbox';fb('','');$('nextBottom').classList.add('hidden');$('btnRow').classList.remove('hidden');['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=false);
- $('qPrompt').innerHTML=`${q.cap===1?'<span class="capt">👑 Captain Scrambler · hit 1 of 2 · break the shield</span>':q.cap===2?'<span class="capt">👑 Captain Scrambler · hit 2 of 2 · double points</span>':''}<div class="prompt bank">${q.prompt}</div>`;
+ $('qPrompt').innerHTML=`${q.again?'<span class="tagq">🔁 Second chance · same skill</span>':''}${q.gen?'<span class="tagq">🔢 New numbers</span>':''}${q.cap===1?'<span class="capt">👑 Captain Scrambler · hit 1 of 2 · break the shield</span>':q.cap===2?'<span class="capt">👑 Captain Scrambler · hit 2 of 2 · double points</span>':''}<div class="prompt bank">${q.prompt}</div>`;
  if(q.type==='mc')$('qArea').innerHTML=`<div class="options">${q.opts.map((o,i)=>`<button type="button" class="opt" aria-pressed="false" data-i="${i}"><span class="L" style="background:${ACOL[i%5]}" aria-hidden="true">${i+1}</span><span class="bank">${o.html}</span></button>`).join('')}</div>`;
  else $('qArea').innerHTML=`<div class="numrow"><input id="ansIn" class="ansin" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="${q.type==='number'?(q.raw.sigfigs?q.raw.sigfigs+' sig figs, e.g. 2.5E-3':'e.g. 2.5E-3'):'Type your answer'}"><span class="unit bank">${q.unit}</span></div><p class="tip">Type the code to break this Scrambler’s lock.${q.type==='number'?' Scientific notation: 6.02E23.':''}${q.raw.sigfigs?` Use <b>${q.raw.sigfigs} significant figures</b>.`:''}</p>`;
  $('qArea').querySelectorAll('.opt').forEach(b=>b.onclick=()=>aim(+b.dataset.i,true));
@@ -530,7 +566,7 @@ function noteSkill(q,ok){if(!q||q.sk||!q.ch)return;q.sk=1;const c=S.cs[q.ch]=S.c
 /* after a mission: which skills went well and which to practice, with the matching study game and the chapter video */
 function missionReport(){if(!M||!M.sk||M.kind==='school')return '';const ks=Object.keys(M.sk);if(!ks.length)return '';
  const nm=k=>{const e=SKMAP&&SKMAP[k];return e?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(skName(k))},shaky=ks.filter(k=>M.sk[k][1]<M.sk[k][0]).sort((a,b)=>(M.sk[b][0]-M.sk[b][1])-(M.sk[a][0]-M.sk[a][1])).slice(0,4),strong=ks.filter(k=>M.sk[k][1]===M.sk[k][0]).slice(0,4);
- let h='<div class="mrep"><b class="t">📊 Mission report</b>';
+ let h='<div class="mrep"><b class="t">📊 Mission report</b>';if(M.again)h+='<div>🔁 Second chances: '+M.againOk+' of '+M.again+' right on the first try</div>';
  if(strong.length)h+='<div>✅ Strong: '+strong.map(nm).join(', ')+'</div>';
  if(shaky.length){const chs=shaky.map(k=>M.sk[k][2]).filter((x,i,a)=>x&&a.indexOf(x)===i).slice(0,2);
   h+='<div style="margin-top:6px">🔧 Practice next:</div><ul>'+shaky.map(k=>`<li>${nm(k)}: ${M.sk[k][1]} of ${M.sk[k][0]} on the first try</li>`).join('')+'</ul>'+chs.map(c=>`<button type="button" class="linkbtn" data-vid="${c}">🎥 Watch the Chapter ${c} lesson</button>`).join(' ')}
@@ -565,11 +601,13 @@ function whyList(q){if(q.type!=='mc')return'';const rows=q.opts.filter(o=>o.stor
 function finish(revealed){const q=state.q,firstTry=!revealed&&!state.missed;state.done=true;['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=true);
  ddLog(!revealed&&!state.missed,revealed?'shown':state.sf?'sigfigs':'');
  $('qArea').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(q.type==='mc'&&q.opts[+b.dataset.i].stored===q.key)b.classList.add('right')});const inp=$('ansIn');if(inp)inp.disabled=true;
- M.res[M.i]=firstTry?2:1;let gain=0,dmg=0,extra='';noteSkill(q,firstTry);
+ M.res[M.i]=firstTry?2:1;let gain=0,dmg=0,extra='',again=null;noteSkill(q,firstTry);
+ if(q.again&&firstTry)M.againOk++;
+ if(!firstTry&&!q.again&&M.kind!=='rogue'&&M.kind!=='school'&&M.again<3){again=similar(q);if(again){again.again=1;M.qs.splice(M.i+1,0,again);M.again++}}
  if(revealed)noteMiss(q);else if(firstTry&&S.miss[q.id]){delete S.miss[q.id];S.caught++;save();extra=' 🎯 <b>Rogue Scrambler caught:</b> you missed this one before.'}
  if(revealed){M.streak=0;M.row=0;G.al.forEach(a=>{if(a.st==='live'||a.st==='wrong')a.st='flee'});
   fb('good',`👀 Answer: <b>${answerHTML(q)}</b><br>${q.explain}${whyList(q)}<br><small>Assisted: no points this time. <button class="linkbtn" onclick="openVideo()">🎥 Review with Dr. Dan</button></small>`);award(true)}
- else{M.streak++;M.row++;if(firstTry)M.first++;gain=firstTry?100+(S.calm||safe()?0:Math.round(50*(1-state.p)))+Math.min(M.streak,5)*10:40;M.score+=gain;
+ else{M.streak++;M.row++;if(firstTry&&!q.again)M.first++;gain=firstTry?100+(S.calm||safe()?0:Math.round(50*(1-state.p)))+Math.min(M.streak,5)*10:40;M.score+=gain;
   if(isBoss()){dmg=firstTry?2:1;M.hp-=dmg;G.bossHit=1;extra+=` ${bossName()} takes <b>${dmg} damage</b>${firstTry?' (first-try bonus)':''}.`}
   if(q.cap===2){M.score+=gain;gain*=2;J.xp+=10;if(firstTry)S.caps++;extra+=' 👑 <b>Captain down:</b> double points.'}else if(q.cap===1)extra+=' 🛡 <b>The Captain’s shield is down.</b> One more hit.';
   if(!safe()){if(M.streak%6===0){if(S.pu.sc<PU_MAX){S.pu.sc++;extra+=' 🔍 6 in a row: <b>Scan earned</b>.'}}else if(M.streak%3===0&&S.pu.fz<PU_MAX){S.pu.fz++;extra+=' ❄️ 3 in a row: <b>Freeze earned</b>.'}save()}
@@ -578,13 +616,15 @@ function finish(revealed){const q=state.q,firstTry=!revealed&&!state.missed;stat
   fb(state.sf?'warn':'good',`${sfNote}✅ ${firstTry?'Direct hit!':'Got it!'} <b>+${gain}</b>.${extra}<br>${q.explain}${whyList(q)}`);award(false);if(!RM&&firstTry)confetti()}
  stats();$('btnRow').classList.add('hidden');const last=isBoss()?M.hp<=0:M.i>=M.qs.length-1;if(isBoss()&&M.hp<=0){G.bossDead=.01;SFX.boom()}
  $('nextBottom').textContent=last?(isBoss()?'👑 Victory! See your report →':'Mission report →'):isBoss()?'Next attack →':'Next wave →';$('nextBottom').classList.remove('hidden');
- const a=document.activeElement;if(!a||a===document.body||a.disabled)$('nextBottom').focus({preventScroll:true});revealFb()}
+ const a=document.activeElement;if(!a||a===document.body||a.disabled)$('nextBottom').focus({preventScroll:true});
+ if(again)$('fb').insertAdjacentHTML('beforeend','<div style="margin-top:8px"><b>🔁 Second chance:</b> the next Scrambler is a similar question. Use what you just read.</div>');
+ if(!$('hintBox').querySelector('.ddm-card')||!$('hintBox').classList.contains('on'))$('fb').insertAdjacentHTML('beforeend',methodCard(q));stats();revealFb()}
 function landed(){state.p=.12;state.hold=4;SFX.land();G.shake=.5;if(loseShield('landed'))return;fb('bad','⚠️ A Scrambler got through! <b>−1 shield.</b> Aim and fire, or turn the timer off above.')}
 function gameOver(why){lbDone();const q=state.q;state.done=true;M.phase='over';noteMiss(q);noteSkill(q,false);puShow();['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=true);ddLog(false,'other');SFX.lose();
  $('qArea').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(q.type==='mc'&&q.opts[+b.dataset.i].stored===q.key)b.classList.add('right')});
  fb('bad',`💥 <b>Shields down!</b> ${why==='landed'?'The Scramblers reached your ship.':'That shot missed.'} The answer was <b>${answerHTML(q)}</b>.<br>${q.explain}${whyList(q)}<br><b>You got ${M.first} first-try hit${M.first===1?'':'s'}.</b> Repair the ship and try again with new questions.`);
  $('btnRow').classList.add('hidden');$('nextBottom').textContent='🔧 Repair ship and try again';$('nextBottom').classList.remove('hidden');revealFb()}
-function debrief(){M.phase='done';state.q=null;G.al=[];SFX.win();let h='',n=M.qs.length;const nx=M.kind==='planet'?planet(M.ch+1):null;
+function debrief(){M.phase='done';state.q=null;G.al=[];SFX.win();let h='',n=M.qs.filter(q=>!q.again).length;const nx=M.kind==='planet'?planet(M.ch+1):null;
  if(M.kind==='school'){S.school=1;h=`${art('ach-school','🎓')}<h3>Flight School complete!</h3><p>${M.first} of ${n} first-try hits. You are cleared for launch, ${rankOf()}.</p><div class="row"><button class="btn dd-btn" data-go="planet" data-ch="1">Fly to Metrica →</button></div>`}
  else if(M.kind==='daily'){const was=dailyDone();let bonus=0;if(!was){S.daily.streak=daysSince(S.daily.last)===1?S.daily.streak+1:1;S.daily.best=Math.max(S.daily.best,S.daily.streak);S.daily.last=today();bonus=20+5*Math.min(S.daily.streak,7);J.xp+=bonus}
   h=`${art('ach-s5','🔥')}<h3>Daily mission complete!</h3><p>${M.first} of ${n} first-try hits${bonus?` · <b>+${bonus} XP</b>`:''}</p><p><b>🔥 ${S.daily.streak}-day streak.</b> ${was?'Today already counted. Extra runs are good practice.':'Come back tomorrow to keep it going.'}</p>
@@ -606,7 +646,7 @@ function debrief(){M.phase='done';state.q=null;G.al=[];SFX.win();let h='',n=M.qs
  if(window.ddParty&&!RM&&(isBoss()||M.first>=7))try{ddParty.big()}catch(e){}confetti();goTop();const f=$('qArea').querySelector('.dd-btn');if(f)f.focus({preventScroll:true})}
 function onNext(){if(!M)return;if(M.phase==='over'){if(!M.pool){showView('map');return goTop()}return startMission(M.kind,M.ch)}
  if(isBoss()?M.hp<=0:M.i>=M.qs.length-1)return debrief();M.i++;nextQ();goTop();setTimeout(()=>{const e=$('ansIn');if(e&&!matchMedia('(max-width:700px)').matches)e.focus({preventScroll:true})},300)}
-function hint(){if(state.done||!state.q)return;state.hold=Math.max(state.hold,6);$('hintBox').innerHTML='💡 <span class="bank">'+(state.q.hint||'Cross out the choices you know are wrong, then compare what is left.')+'</span> <button class="linkbtn" onclick="openVideo()">🎥 Watch Dr. Dan</button>';$('hintBox').className='hintbox on'}
+function hint(){if(state.done||!state.q)return;state.hold=Math.max(state.hold,6);$('hintBox').innerHTML='💡 <span class="bank">'+(state.q.hint||'Cross out the choices you know are wrong, then compare what is left.')+'</span> <button class="linkbtn" onclick="openVideo()">🎥 Watch Dr. Dan</button>'+methodCard(state.q);$('hintBox').className='hintbox on'}
 /* matched video: the first lesson of the planet's chapter */
 function video(){const ch=view==='mission'&&M?(state.q&&state.q.ch)||M.ch:0,v=window.BANK_SNAPSHOT&&BANK_SNAPSHOT.videos&&BANK_SNAPSHOT.videos[ch];
  const src=v?`https://www.youtube.com/embed/${v[0]}?rel=0`:`https://www.youtube.com/embed/videoseries?list=${PLAYLIST}&rel=0`;
