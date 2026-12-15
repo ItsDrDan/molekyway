@@ -3,8 +3,17 @@
   "author": "Dr. Dan (ItsDrDan)",
   "course": "CHEM 3A",
   "description": "Space-shooter review for all of CHEM 3A. Fly the S.S. Avogadro (a flask-shaped rocket) across a galaxy map with one planet per chapter (14 planets). On each planet, 8 Scramblers attack: tap the one carrying the right answer and fire, or type the code for a locked one (number and name answers). Wrong shots and Scramblers that land cost shields; three right in a row recharges one. Flight School teaches the controls with no timer; free all 14 planets to battle Lord Entropy, a final boss with questions from the whole course. Questions come live from the shared question bank (about 4,600 CHEM 3A items from 20 games and Final Boss), each with a hint, an explanation and a reason for every wrong choice. Timer can be turned off; sound can be turned off; deep links ?planet=6, ?boss=1.",
-  "tags": ["chemistry", "CHEM 3A", "final exam review", "arcade", "space", "all chapters", "question bank", "boss battle"],
-  "version": "1.20.1",
+  "tags": [
+    "chemistry",
+    "CHEM 3A",
+    "final exam review",
+    "arcade",
+    "space",
+    "all chapters",
+    "question bank",
+    "boss battle"
+  ],
+  "version": "1.21",
   "status": "working",
   "provides": [
     {
@@ -16,6 +25,16 @@
       "what": "Offline snapshot builder: 5 Final Boss multiple-choice items per chapter plus each chapter's first lesson video, written into the page between markers",
       "where": "tools/build-snapshot.js",
       "use": "node tools/build-snapshot.js [questionbank clone] [games clone]; rerun when the Final Boss 3A bank changes"
+    },
+    {
+      "what": "Rich answer box: a contenteditable box that turns ^ into a live superscript and _ into a live subscript as the student types (10^23, PO4^3-, H_2O), with the caret kept in place; box.value returns plain text for a checker",
+      "where": "index.html (richBox, richFormat, richRead, richHTML, .ansin.rich CSS)",
+      "use": "Make a <div contenteditable> and call richBox(el); read el.value (^ kept, _ dropped) and set el.disabled like an input. Follows the formula editor in Reaction Lab (reactions/index.html formatEditor)."
+    },
+    {
+      "what": "Blitz: a 60-second quick-recall round of one-tap multiple choice with a combo score, and a list of misses with reasons at the end (20 untimed questions when the timer is off)",
+      "where": "index.html (startBlitz, bzShow, bzPick, bzEnd, #blitz)",
+      "use": "Copy the BZ block; feed it prepared multiple-choice items filtered by bzOK (no calculator, short choices, no figure)."
     }
   ]
 }
