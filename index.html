@@ -56,7 +56,10 @@ button,input,select{font:inherit;color:inherit}.hidden{display:none!important}
 .cscreen.shake{animation:cshake .5s}
 /* v1.14: worked example, high-score table, gallery */
 .wex{background:#fff;border:2px solid #cfe0ff;border-left:6px solid #4a63c9;border-radius:12px;padding:10px 12px;margin:10px 0;text-align:left}
-.opt .dd-fr,.wex .dd-fr,.fb .dd-fr,.hintbox .dd-fr{margin:3px 4px;line-height:1.3;align-items:stretch}.dd-fr.cu{font-size:.66em;margin:0 1px 0 2px;line-height:1.15;vertical-align:middle}.dd-fr.cu>span{padding:0 1px}.dd-fr.cu>span:first-child{border-bottom-width:1px}.gp{display:inline-block}.eqrow{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}.eqrow>span:first-child{flex:none;white-space:nowrap}.eqrow>.dd-fr{flex:0 1 auto;min-width:0}.options.setup .opt{padding-top:10px;padding-bottom:10px}.options.setup .opt .bank{line-height:2.1}
+.opt .dd-fr,.wex .dd-fr,.fb .dd-fr,.hintbox .dd-fr{margin:3px 4px;line-height:1.3;align-items:stretch}.chainbox{margin:2px 0 10px;padding:8px 12px 10px;background:#f1f5ff;border:2px dashed #b3c2f2;border-radius:14px;font-weight:700;line-height:2.5;color:#1c2550}.chainbox s{text-decoration:line-through;text-decoration-color:#e5484d;text-decoration-thickness:2px;color:#8b93ad}
+.chainbox .dd-fr{margin:2px 4px;line-height:1.3;align-items:stretch}.chainbox .slot>span{color:#8a96d6;min-width:2.8em}.chainbox .slot.cur{background:#fff6cf;border-radius:8px;box-shadow:0 0 0 2px #f0c84b}.chainbox .slot.cur>span{color:#7a5a00}
+.chainbox .say{display:block;font-weight:600;font-size:.92em;line-height:1.4;color:#39406b;margin-top:2px}
+.dd-fr.cu{font-size:.66em;margin:0 1px 0 2px;line-height:1.15;vertical-align:middle}.dd-fr.cu>span{padding:0 1px}.dd-fr.cu>span:first-child{border-bottom-width:1px}.gp{display:inline-block}.eqrow{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}.eqrow>span:first-child{flex:none;white-space:nowrap}.eqrow>.dd-fr{flex:0 1 auto;min-width:0}.options.setup .opt{padding-top:10px;padding-bottom:10px}.options.setup .opt .bank{line-height:2.1}
 .wex>b{display:none}.wexd{margin:0 0 12px;background:#eef3ff;border:2px solid #cfe0ff;border-radius:14px;padding:4px 10px}.wexd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800;color:#2b3aa0}.wexd .wex{margin:0 0 8px}.wex p{margin:8px 0 6px}
 .hs{margin:12px auto;max-width:360px}.hsnew{margin:0 0 6px}.hsin{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:0 0 8px}.hsin label{font-weight:800;font-size:14px}
 .hsin .ansin{width:92px;min-width:0;flex:0 0 auto;text-align:center;text-transform:uppercase;letter-spacing:.2em;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800}
@@ -312,7 +315,7 @@ const REFERENCE=[
 const TOUR_STEPS=[
  ['#modes','This is the galaxy. Each planet is one CHEM 3A chapter. Free a planet to open the next one and unlock the next part of the story.'],
  ['#p-school','New pilot? Start at Flight School. Tap an answer to aim, then tap it again (or 🚀 Fire!) to shoot. No timer and no damage here.'],
- ['#p-1','On a planet you face 8 Scramblers. A wrong shot costs a shield. 💡 Hint shows a hint and how we solve it in class, and 👀 Show answer is always there. Miss one and the next Scrambler is a 🔁 second chance on the same skill. 🔢 New numbers questions change every time you play, and 🧮 Set-up questions ask you to pick the correct set-up with no calculator. Hit 3 in a row to earn a ❄️ Freeze and 6 in a row for a 🔍 Scan. The 👑 Captain takes the last two shots: one breaks its shield, and the final hit is worth double points.'],
+ ['#p-1','On a planet you face 8 Scramblers. A wrong shot costs a shield. 💡 Hint shows a hint and how we solve it in class, and 👀 Show answer is always there. Miss one and the next Scrambler is a 🔁 second chance on the same skill. On Metrica one wave is a 🔗 conversion chain: each Scrambler carries a conversion factor, and you shoot the one that cancels the unit you have, two times, to build the set-up. 🔢 New numbers questions change every time you play, and 🧮 Set-up questions ask you to pick the correct set-up with no calculator. Hit 3 in a row to earn a ❄️ Freeze and 6 in a row for a 🔍 Scan. The 👑 Captain takes the last two shots: one breaks its shield, and the final hit is worth double points.'],
  ['#p-daily','Come back each day for the Daily Mission: 5 Scramblers from planets you have freed. Finish it to build a streak. A skill you drilled comes back here for a 🗓 review 2, 5 and 10 days later. Questions you miss wait in Rogue Scramblers, and Scramblers return to a planet you have not visited for a week. Earn 3 stars on a planet and a 🏅 Ace Run opens here: its hardest questions, for a gold ring on the map.'],
  ['#p-boss','Free all 14 planets to battle Lord Entropy with questions from the whole course. He fights in three phases, and the last one uses the skills you miss most. After a mission you can put your initials on that planet’s 🏆 high-score table.'],
  ['#p-exam','Exam coming up? Tap here, pick the chapters on your exam (or all 14 for the final), and battle General Disorder. The game keeps your best score to beat. No planets needed.'],
@@ -575,7 +578,7 @@ function renderProof(){const el=$('proof');if(!el)return;if(document.activeEleme
 /* 🏅 Ace run: a planet with 3 stars offers its hardest questions (typed answers first). 7 of 8 first-try hits earns the gold ring. */
 function acePick(items){const sc=q=>(q.difficulty||1)*2+(q.type!=='mc'?3:0)+(q.calc?1:0),top=shuf(items).sort((a,b)=>sc(b)-sc(a)).slice(0,Math.max(WAVES,Math.min(20,Math.ceil(items.length/3))));return shuf(top).slice(0,WAVES).map(prep)}
 const aceNext=()=>PLANETS.find(p=>S.stars[p.ch]>=3&&!(S.ace||{})[p.ch]),aceLeft=()=>PLANETS.filter(p=>S.stars[p.ch]>=3&&!(S.ace||{})[p.ch]).length;
-const SKNAMES={density:'Density',molecules:'Grams to molecules',limiting:'Limiting reactant',molarity:'Molarity',dilution:'Dilution',heat:'Heat (q = m·c·ΔT)',phase:'Heat for a phase change',idealgas:'Ideal gas law',combined:'Combined gas law',neutrons:'Counting neutrons',ionelectrons:'Electrons in an ion',valence:'Valence electrons',config:'Electron configurations',ionic:'Ionic formulas (swap-drop)',valtotal:'Valence electrons for a Lewis structure',balance:'Balancing a combustion',ph:'pH from a concentration',kw:'[H⁺] and [OH⁻] with Kw',keq:'Calculating Keq',halflife:'Half-life: amount left',halftime:'Half-life: time passed',stoich:'Mass-to-mass stoichiometry',solutions:'Solutions',reactions:'Chemical reactions',nuclear:'Nuclear chemistry',naming:'Naming compounds',moles:'Moles',matter:'Matter',gases:'Gases',equilibrium:'Equilibrium',electrons:'Electrons',bonding:'Bonding',atoms:'Atoms',acids:'Acids and bases',energy:'Energy',measure:'Measurement'};
+const SKNAMES={density:'Density',molecules:'Grams to molecules',limiting:'Limiting reactant',molarity:'Molarity',dilution:'Dilution',heat:'Heat (q = m·c·ΔT)',phase:'Heat for a phase change',chain:'Conversion chains',idealgas:'Ideal gas law',combined:'Combined gas law',neutrons:'Counting neutrons',ionelectrons:'Electrons in an ion',valence:'Valence electrons',config:'Electron configurations',ionic:'Ionic formulas (swap-drop)',valtotal:'Valence electrons for a Lewis structure',balance:'Balancing a combustion',ph:'pH from a concentration',kw:'[H⁺] and [OH⁻] with Kw',keq:'Calculating Keq',halflife:'Half-life: amount left',halftime:'Half-life: time passed',stoich:'Mass-to-mass stoichiometry',solutions:'Solutions',reactions:'Chemical reactions',nuclear:'Nuclear chemistry',naming:'Naming compounds',moles:'Moles',matter:'Matter',gases:'Gases',equilibrium:'Equilibrium',electrons:'Electrons',bonding:'Bonding',atoms:'Atoms',acids:'Acids and bases',energy:'Energy',measure:'Measurement'};
 function skName(k){const t=String(k).split('.').pop();if(SKNAMES[t])return SKNAMES[t];const w=String(k).replace(/^[a-z]+\./,'').replace(/[.\-_]/g,' ').trim();return w.charAt(0).toUpperCase()+w.slice(1)}
 const skTitle=k=>{const e=SKMAP&&SKMAP[k];return e?e.title:skName(k)},drillBtn=k=>` <button type="button" class="linkbtn" data-drill="${esc(k)}">🎯 Drill it</button>`;
 function renderReport(){const chs=PLANETS.filter(p=>S.cs[p.ch]&&S.cs[p.ch][0]);if(!chs.length)return '<p style="margin:0;font-size:13.5px;font-weight:600">Fly a mission to see your first-try score for each chapter.</p>';
@@ -799,7 +802,7 @@ const MW=(()=>{const T={},ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sub=s=>S
      [[g3(hi)+' g',`That is what ${sub(E[0])} could make if it never ran out. ${sub(L[0])} runs out first, and the limiting reactant makes the least product.`,'limit'],[g3(pa+pb)+' g','This adds the two amounts. Only the smaller one can form: the limiting reactant runs out.','limit'],[g3(lg/L[2]*P[2])+' g',`This skips the mole ratio for ${sub(L[0])}: ${P[1]} mol ${p0} for every ${L[1]} mol ${sub(L[0])}.`,'ratio'],SF(lo,' g'),[g3(lo/2)+' g','Recheck the mole ratio from the balanced equation.','ratio']]);if(o)return o}return null};
  return T})();
 const SETUP_P=.35;   /* share of new-numbers questions that ask for the set-up, not the number */
-const GEN={1:[['mw:density','meas.density']],2:[['mw:neutrons','atom.isotopes'],['mw:ionelectrons','atom.isotopes']],3:[['mw:valence','econf.valence'],['mw:config','econf.config']],4:[['mw:ionic','name.swapDrop']],6:[['mw:valtotal','lewis.draw']],10:[['mw:balance','rxn.balance']],12:[['mw:ph','acid.pH'],['mw:kw','acid.kw']],13:[['mw:keq','eq.calcK']],14:[['mw:halflife','nuc.halfLife'],['mw:halftime','nuc.halfLife']],5:[['mw:molecules','mole.roadMap']],7:[['mw:heat','heat.mcdt'],['mw:phase','heat.phaseChange']],8:[['mw:idealgas','gas.ideal'],['mw:combined','gas.combined']],9:[['mw:molarity','mole.molarity'],['mw:dilution','mole.dilution']],11:[['mw:stoich','stoich.mass'],['mw:limiting','stoich.limiting']]};
+const GEN={1:[['mw:density','meas.density'],['chain:chain','meas.chain']],2:[['mw:neutrons','atom.isotopes'],['mw:ionelectrons','atom.isotopes']],3:[['mw:valence','econf.valence'],['mw:config','econf.config']],4:[['mw:ionic','name.swapDrop']],6:[['mw:valtotal','lewis.draw']],10:[['mw:balance','rxn.balance']],12:[['mw:ph','acid.pH'],['mw:kw','acid.kw']],13:[['mw:keq','eq.calcK']],14:[['mw:halflife','nuc.halfLife'],['mw:halftime','nuc.halfLife']],5:[['mw:molecules','mole.roadMap']],7:[['mw:heat','heat.mcdt'],['mw:phase','heat.phaseChange']],8:[['mw:idealgas','gas.ideal'],['mw:combined','gas.combined']],9:[['mw:molarity','mole.molarity'],['mw:dilution','mole.dilution']],11:[['mw:stoich','stoich.mass'],['mw:limiting','stoich.limiting']]};
 /* ➗ Stacked fractions (display only; nothing is graded from this text). Uses the shared ddMath fraction markup.
    Runs on the new-numbers questions and on question bank items. A typed "a / b" or "a ÷ b" becomes a stacked fraction only when
    both sides are clearly math: (groups), [concentrations], numbers with units, or short variables. Word sentences
@@ -855,8 +858,40 @@ function fracs(h){if(!h||!window.ddMath||!ddMath.fr)return h;h=String(h);if(!/ [
  h=h.replace(FRX.run,m=>gp(m));
  let n=0;while(h.indexOf('\u0001')>=0&&n++<8)h=h.replace(FRX.tok,m=>st[+m.slice(1,-1)]);return h}
 function genQ(ch,key,mode){const L=GEN[ch];if(!L)return null;const t=key?L.find(x=>x[0]===key):L[Math.floor(Math.random()*L.length)];if(!t)return null;
+ if(t[0].indexOf('chain:')===0){try{return chainQ()}catch(e){return null}}
  if(t[0].indexOf('mw:')===0){const nm=t[0].slice(3);let m=null;const su=MW[nm].s&&(mode==='s'||(mode!=='n'&&Math.random()<SETUP_P));try{m=MW[nm](su?'s':'')}catch(e){m=null}if(!m)return null;
   const q=prep({id:'mw-'+nm,skill:'gen.'+nm,chapters:['3A-'+ch],type:'mc',difficulty:m.d||2,calc:m.calc,prompt:m.q,choices:m.c,answer:m.c[0],hint:m.h,explain:m.w,why:m.x,slips:m.s});q.gen=t[0];q.method=m.m||t[1];q.setup=!!m.setup;return q}return null}
+/* 🔗 Conversion chain (v1.15 trial, Chapter 1): the play is the chemistry. Each Scrambler carries a conversion factor.
+   The student shoots the factor that cancels the unit they have now; it drops into the chain and the units strike out.
+   Follows the class method card meas.chain: go through the base unit, the unit you want gone is on the bottom, the bigger unit is always 1.
+   One question with two steps: q.chain={i,steps,v,units,facs,res}. q.opts and q.key always hold the current step. */
+const CHAIN_ROUTES=[['km','m','cm'],['cm','m','km'],['mm','m','cm'],['cm','m','mm'],['km','m','mm'],['mm','m','km'],['kg','g','mg'],['mg','g','kg']],
+ CHAIN_PRE={k:[1000,'kilo means 1000'],c:[100,'centi means one hundredth'],m:[1000,'milli means one thousandth']};
+function chainQ(){const [a,b,c]=CHAIN_ROUTES[Math.floor(Math.random()*CHAIN_ROUTES.length)],units=[a,b,c];
+ /* the equality between a prefixed unit and its base: [big unit, small unit, how many small in one big, reminder] */
+ const eq=u=>{const p=u[0],n=CHAIN_PRE[p][0];return p==='k'?[u,b,n,CHAIN_PRE[p][1]]:[b,u,n,CHAIN_PRE[p][1]]},
+  fac=(from,to,E,n)=>{n=n||E[2];return to===E[1]?[n,to,1,from]:[1,to,n,from]},txt=f=>'('+f[0]+' '+f[1]+' / '+f[2]+' '+f[3]+')',
+  p3=x=>{const t=x.toPrecision(3);return /^[1-9][0-9]*0$/.test(t)?t+'.':t},
+  out=x=>{if(x>=1e5||x<1e-3){let e=Math.floor(Math.log10(x)+1e-9),m=(x/Math.pow(10,e)).toFixed(2);if(+m>=10){e++;m=(x/Math.pow(10,e)).toFixed(2)}return m+' × 10<sup>'+(e<0?'−':'')+Math.abs(e)+'</sup>'}return x>=1000?Number(x.toPrecision(3)).toLocaleString('en-US'):p3(x)};
+ const E=[eq(a),eq(c)],F=[fac(a,b,E[0]),fac(b,c,E[1])],mult=F.reduce((t,f)=>t*f[0]/f[2],1),val=Number((mult>1?.1+Math.random()*9.8:1+Math.random()*990).toPrecision(3)),v=p3(val),res=out(val*mult);
+ const P='Convert <b>'+v+' '+a+'</b> to <b>'+c+'</b>.',H='Look at the unit you have right now. The factor that cancels it has that unit on the <b>bottom</b>.',
+  W=v+' '+a+' × '+txt(F[0])+' × '+txt(F[1])+' = <b>'+res+' '+c+'</b>. Go through the base unit ('+b+'). Each unit on the bottom cancels the same unit before it, and the sig figs stay the same because the factors are exact.';
+ const steps=[0,1].map(k=>{const cur=units[k],nxt=units[k+1],e=E[k],o=F[1-k],bad=fac(cur,nxt,e,e[2]===1000?100:1000),
+   ch=[txt(F[k]),txt(fac(nxt,cur,e)),txt(bad),txt(o)],
+   why=['','This factor has '+cur+' on top. To cancel '+cur+', it must be on the <b>bottom</b> (opposites cancel).','1 '+e[0]+' = '+e[2].toLocaleString('en-US')+' '+e[1]+': '+e[3]+'.',
+    k===0?'This factor has no '+cur+' in it, so '+cur+' cannot cancel. Save it for the next step.':'The '+units[0]+' is already gone. You have '+cur+' now, so pick the factor with '+cur+' on the bottom.'],
+   labs=[F[k],fac(nxt,cur,e),bad,o].map(f=>[f[0]+' '+f[1],f[2]+' '+f[3]]),
+   st=prep({id:'mw-chain',skill:'gen.chain',chapters:['3A-1'],type:'mc',difficulty:2,calc:false,prompt:P,choices:ch,answer:ch[0],hint:H,explain:W,why,slips:['','inverted','power10','']});
+  st.opts.forEach(x=>x.lab=labs[x.stored]);return st});
+ const q=steps[0];q.gen='chain:chain';q.method='meas.chain';q.chain={i:0,steps,v,units,facs:F,res};return q}
+function chainDraw(done){const q=state.q,box=$('chainBox');if(!q||!q.chain||!box)return;const c=q.chain,N=c.steps.length,n=done?N:c.i,fr=(x,y)=>window.ddMath&&ddMath.fr?ddMath.fr(x,y):'('+x+' / '+y+')',U=(u,x)=>x?'<s>'+u+'</s>':u;
+ let h=c.v+' '+U(c.units[0],n>0);for(let k=0;k<N;k++){const f=c.facs[k];h+=' × '+(k<n?fr(f[0]+' '+U(f[1],k+1<n),f[2]+' '+U(f[3],true)):'<span class="dd-fr slot'+(k===n?' cur':'')+'"><span>?</span><span>?</span></span>')}
+ h+=' <span style="white-space:nowrap">= '+(n===N?'<b>'+c.res+' '+c.units[N]+'</b>':'? '+c.units[N])+'</span>';
+ box.innerHTML=h+'<span class="say">'+(n===N?'Every unit canceled except '+c.units[N]+'.':'You have <b>'+c.units[n]+'</b> now. Shoot the factor that cancels it.')+'</span>'}
+function chainStep(){const q=state.q,c=q.chain,gone=c.units[c.i];c.i++;state.busy=true;chainDraw();G.pops.push({x:.5,y:.34,t:0,txt:gone+' cancels!',col:'#8ff5e2'});SFX.pick();
+ fb('good','✅ <b>The '+gone+' cancels.</b> You have '+c.units[c.i]+' now. Shoot the factor that cancels it.');state.p=Math.max(0,state.p-.25);state.hold=Math.max(state.hold,2.2);
+ setTimeout(()=>{if(state.q!==q||state.done||!M||M.phase!=='play')return;const st=c.steps[c.i];q.opts=st.opts;q.key=st.key;state.sel=null;state.busy=false;drawOpts(q);spawn(q);if(window.ddView)ddView.toQuestion($('space'),{behavior:'auto'})},750)}
+const chainAns=q=>q.chain.res+' '+q.chain.units[q.chain.units.length-1];
 /* 🔁 Second chance: after a miss, a similar question on the same skill (a generated one gets new numbers) */
 function similar(q){if(!q)return null;if(q.gen)return genQ(q.ch,q.gen);const used={};M.qs.forEach(x=>used[x.id]=1);
  const c=(M.pool||[]).filter(x=>x.skill===q.skill&&!used[x.id]&&x.id!==q.id);if(!c.length)return null;
@@ -866,7 +901,7 @@ function prep(q){const H=q.html||{},o={id:q.id,type:q.type,skill:q.skill,raw:q,p
  if(q.type==='mc'){o.key=q.choices.indexOf(q.answer);o.opts=shuf(q.choices.map((c,i)=>({stored:i,html:fracs((H.choices&&H.choices[i])||c),why:fracs((H.why&&H.why[i])||(q.why&&q.why[i])||''),slip:q.slips?q.slips[i]||'none':''})))}
  o.prompt=fracs(o.prompt);o.hint=fracs(o.hint);o.explain=fracs(o.explain);
  return o}
-function answerHTML(q){if(q.type==='mc')return q.opts.find(o=>o.stored===q.key).html;
+function answerHTML(q){if(q.chain)return chainAns(q);if(q.type==='mc')return q.opts.find(o=>o.stored===q.key).html;
  if(q.type==='number'){const a=Number(q.raw.answer);if(!Number.isFinite(a))return esc(q.raw.answer);const big=Math.abs(a)>=1e6||(Math.abs(a)<1e-3&&a!==0);
   return (q.raw.sigfigs?fmt(a,q.raw.sigfigs):big?Number(a.toPrecision(6)).toExponential().replace(/e([+-]?)(\d+)/,(m,sg,d)=>' × 10^'+(sg==='-'?'−':'')+d):String(Number(a.toPrecision(8))))+(q.unit?' '+q.unit:'')}
  return q.raw.answer}
@@ -952,6 +987,7 @@ async function startMission(kind,ch){const my=++token,p=planet(ch);if(MUSIC.test
  M.pool=items;M.again=0;M.againOk=0;M.qs=kind==='daily'?dailyPick(items):kind==='exam'?examPick(items,Math.min(n,items.length)):kind==='ace'?acePick(items):choose(items,Math.min(n,items.length),kind==='planet'||kind==='defend'?ch:kind);
  if(kind==='planet'&&M.qs.length>=WAVES){const sc=q=>(q.raw.difficulty||1)*2+(q.type!=='mc'?10:0)+(q.calc?1:0),take=()=>{let k=0,bs=-1;M.qs.forEach((q,i)=>{if(sc(q)>bs){bs=sc(q);k=i}});return M.qs.splice(k,1)[0]};const last=take(),first=take();first.cap=1;last.cap=2;M.qs.push(first,last)}
  if(kind==='planet'&&GEN[ch]){const want=S.stars[ch]?2:1,idx=shuf(M.qs.map((q,i)=>q.type==='mc'&&!q.cap?i:-1).filter(i=>i>=0)).slice(0,want);idx.forEach(i=>{const g=genQ(ch);if(g)M.qs[i]=g})}   /* 🔢 new numbers: 1 on a first visit, 2 on a replay */
+ if(kind==='planet'&&(GEN[ch]||[]).some(t=>t[0].indexOf('chain:')===0)&&!M.qs.some(q=>q.chain)){const i=M.qs.findIndex(q=>q.type==='mc'&&!q.cap&&!q.gen),g=i>=0?genQ(ch,'chain:chain'):null;if(g)M.qs[i]=g}   /* 🔗 and always one conversion chain */
  if(kind==='ace'&&GEN[ch]){const i=M.qs.findIndex(q=>q.type==='mc'),g=i>=0?genQ(ch):null;if(g)M.qs[i]=g}
  if(kind==='exam'){shuf(S.exam.filter(c=>GEN[c])).slice(0,3).forEach(c=>{const i=M.qs.findIndex(q=>q.ch===c&&q.type==='mc'&&!q.gen),g=i>=0?genQ(c):null;if(g)M.qs[i]=g})}
    /* the Captain takes two hits: the mission's two toughest questions (typed answers first). cap 1 breaks the shield, cap 2 is the final hit */
@@ -973,26 +1009,28 @@ function roguePick(items,chs){const by={};items.forEach(q=>by[q.id]=q);const out
 const bossPh=()=>M.hp>M.maxHp*2/3?1:M.hp>M.maxHp/3?2:3;
 function lastStand(){const asked={};M.qs.slice(0,M.i).forEach(q=>asked[q.id]=1);const weak=Object.keys(S.sk).filter(k=>S.sk[k][0]>=2&&S.sk[k][1]/S.sk[k][0]<.8).sort((a,b)=>S.sk[a][1]/S.sk[a][0]-S.sk[b][1]/S.sk[b][0]).slice(0,6);
  const l=shuf((M.pool||[]).filter(q=>weak.indexOf(q.skill)>=0&&!asked[q.id])).slice(0,10).map(q=>{const o=prep(q);o.stand=1;return o});return l}
+function drawOpts(q){$('qArea').innerHTML=`${q.chain?'<div id="chainBox" class="chainbox bank" aria-live="polite"></div>':''}<div class="options${q.setup||q.chain?' setup':''}">${q.opts.map((o,i)=>`<button type="button" class="opt" aria-pressed="false" data-i="${i}"><span class="L" style="background:${ACOL[i%5]}" aria-hidden="true">${i+1}</span><span class="bank">${o.html}</span></button>`).join('')}</div>`;
+ $('qArea').querySelectorAll('.opt').forEach(b=>b.onclick=()=>aim(+b.dataset.i,true));if(q.chain)chainDraw()}
+function spawn(q){G.al=(q.type==='mc'?q.opts:[0]).map((o,i,a)=>({i,x:(i+.5)/a.length,st:'live',ph:Math.random()*6,col:q.cap&&q.type!=='mc'&&capOf()&&M.p?M.p.c2:ACOL[i%5],big:q.type!=='mc',cap:q.cap|0,t:0,dy:0,lab:o&&o.lab||null}));G.beam=null;G.ship.tx=.5}
 function nextQ(){if(M.kind==='boss'){const ph=bossPh();if(ph>(M.ph||1)){M.ph=ph;M.phNew=1;if(ph===3){const l=lastStand();if(l.length)M.qs=M.qs.slice(0,M.i).concat(l)}}}
  if(isBoss()&&M.i>=M.qs.length)M.qs=M.qs.concat(M.kind==='exam'?examPick(M.pool,Math.min(16,M.pool.length)):choose(M.pool,Math.min(16,M.pool.length),M.kind));
  const q=M.qs[M.i];if(M.kind==='daily'||M.kind==='rogue'||M.kind==='exam'){M.p=planet(q.ch)||null;if(M.p)$('modeTitle').querySelector('small').textContent=(M.kind==='daily'?'Daily · ':M.kind==='exam'?(examFinal()?'Final exam · ':'Exam battle · '):'Rogue · ')+M.p.name+' · Ch '+M.p.ch}   /* the sky below follows the question's planet */
- Object.assign(state,{q,sel:null,done:false,missed:false,firstPick:null,p:0,hold:1.2,t0:Date.now(),tries:0,sf:null,frozen:false,scanned:false});
- state.dur=(q.type==='number'?180:q.type==='text'?100:q.calc?120:70)*(isBoss()?.85:1)*(M.kind==='boss'?[1,1,.93,.86][M.ph||1]:1);
+ Object.assign(state,{q,sel:null,done:false,missed:false,firstPick:null,p:0,hold:1.2,t0:Date.now(),tries:0,sf:null,frozen:false,scanned:false,busy:false});if(q.chain){q.chain.i=0;const st=q.chain.steps[0];q.opts=st.opts;q.key=st.key}
+ state.dur=(q.chain?110:q.type==='number'?180:q.type==='text'?100:q.calc?120:70)*(isBoss()?.85:1)*(M.kind==='boss'?[1,1,.93,.86][M.ph||1]:1);
  $('hintBox').className='hintbox';fb('','');$('nextBottom').classList.add('hidden');$('btnRow').classList.remove('hidden');['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=false);
- hush();$('qPrompt').innerHTML=`${S.easy&&canSay()?'<button type="button" class="saybtn" id="sayBtn">🔊 Read aloud</button> ':''}${q.rev?'<span class="tagq">🗓 Review · '+esc(skTitle(q.rev))+'</span>':''}${q.stand?'<span class="tagq">🎯 Last stand · one of your weak spots</span>':''}${q.again?'<span class="tagq">🔁 Second chance · same skill</span>':''}${q.gen?'<span class="tagq">'+(q.setup?'🧮 Set-up · no calculator':'🔢 '+(q.calc===false?'New version':'New numbers'))+'</span>':''}${q.cap===1?'<span class="capt">👑 '+capName()+' · hit 1 of 2 · break the shield</span>':q.cap===2?'<span class="capt">👑 '+capName()+' · hit 2 of 2 · double points</span>':''}<div class="prompt bank">${q.prompt}</div>`;
- if(q.type==='mc')$('qArea').innerHTML=`<div class="options${q.setup?' setup':''}">${q.opts.map((o,i)=>`<button type="button" class="opt" aria-pressed="false" data-i="${i}"><span class="L" style="background:${ACOL[i%5]}" aria-hidden="true">${i+1}</span><span class="bank">${o.html}</span></button>`).join('')}</div>`;
+ hush();$('qPrompt').innerHTML=`${S.easy&&canSay()?'<button type="button" class="saybtn" id="sayBtn">🔊 Read aloud</button> ':''}${q.rev?'<span class="tagq">🗓 Review · '+esc(skTitle(q.rev))+'</span>':''}${q.stand?'<span class="tagq">🎯 Last stand · one of your weak spots</span>':''}${q.again?'<span class="tagq">🔁 Second chance · same skill</span>':''}${q.chain?'<span class="tagq">🔗 Conversion chain · shoot the factor that cancels</span>':''}${q.gen&&!q.chain?'<span class="tagq">'+(q.setup?'🧮 Set-up · no calculator':'🔢 '+(q.calc===false?'New version':'New numbers'))+'</span>':''}${q.cap===1?'<span class="capt">👑 '+capName()+' · hit 1 of 2 · break the shield</span>':q.cap===2?'<span class="capt">👑 '+capName()+' · hit 2 of 2 · double points</span>':''}<div class="prompt bank">${q.prompt}</div>`;
+ if(q.type==='mc')drawOpts(q);
  else $('qArea').innerHTML=`<div class="numrow"><input id="ansIn" class="ansin" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="${q.type==='number'?(q.raw.sigfigs?q.raw.sigfigs+' sig figs, e.g. 2.5E-3':'e.g. 2.5E-3'):'Type your answer'}"><span class="unit bank">${q.unit}</span></div><p class="tip">Type the code to break this Scrambler’s lock.${q.type==='number'?' Scientific notation: 6.02E23.':''}${q.raw.sigfigs?` Use <b>${q.raw.sigfigs} significant figures</b>.`:''}</p>`;
- $('qArea').querySelectorAll('.opt').forEach(b=>b.onclick=()=>aim(+b.dataset.i,true));if($('sayBtn'))$('sayBtn').onclick=sayQ;
- G.al=(q.type==='mc'?q.opts:[0]).map((o,i,a)=>({i,x:(i+.5)/a.length,st:'live',ph:Math.random()*6,col:q.cap&&q.type!=='mc'&&capOf()&&M.p?M.p.c2:ACOL[i%5],big:q.type!=='mc',cap:q.cap|0,t:0,dy:0}));G.beam=null;G.ship.tx=.5;
+ if($('sayBtn'))$('sayBtn').onclick=sayQ;spawn(q);
  if(q.cap===1||(isBoss()&&M.i===0)){G.combo=null;G.warn=2.4;G.warnTxt=q.cap?capName():bossName();G.taunt=q.cap&&capOf()?capOf()[1]:pick(TAUNTS);SFX.alarm();state.hold=Math.max(state.hold,2.6);   /* boss and Captain entrance: warning banner, and the health bar fills */
   if(isBoss()){const wv=$('waves');wv.classList.add('fillin');setTimeout(()=>wv.classList.remove('fillin'),1300)}}
  if(M.phNew){M.phNew=0;G.combo=null;G.warn=2.4;G.warnTxt=M.ph===2?'Phase 2 · The storm grows':'Final phase · Last stand';G.taunt=M.ph===2?'You got lucky. Try keeping up now!':'Then I will use your own mistakes!';SFX.alarm();G.shake=.5;state.hold=Math.max(state.hold,2.6)}
  video();stats();MUSIC.sync()}
-function aim(i,tap){if(state.done||M.phase!=='play')return;const b=$('qArea').querySelector(`.opt[data-i="${i}"]`);if(!b||b.disabled)return;if(tap&&state.sel===i)return fire();state.sel=i;G.ship.tx=G.al[i].x;SFX.pick();
+function aim(i,tap){if(state.done||state.busy||M.phase!=='play')return;const b=$('qArea').querySelector(`.opt[data-i="${i}"]`);if(!b||b.disabled)return;if(tap&&state.sel===i)return fire();state.sel=i;G.ship.tx=G.al[i].x;SFX.pick();
  $('qArea').querySelectorAll('.opt').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)})}
 /* Stats (track.js): ONE ddTrack per question, at the first miss or when the question ends. Bank multiple choice sends pick/key in the bank's stored order. */
 function ddLog(ok,slip){try{const q=state.q;if(!q||q.logged)return;q.logged=1;if(!window.ddTrack)return;const p=planet(q.ch);let info;
- if(q.type==='mc')info={item:q.id,pick:state.firstPick,key:q.key,ver:qver(q.raw.prompt,q.raw.choices)};else info={item:q.id,pick:slip==='shown'?3:ok?(slip==='sigfigs'?2:0):slip==='sigfigs'?2:1,key:0,ver:'out1'};
+ if(q.chain)info={item:q.id,pick:ok?0:1,key:0,ver:'chain1'};else if(q.type==='mc')info={item:q.id,pick:state.firstPick,key:q.key,ver:qver(q.raw.prompt,q.raw.choices)};else info={item:q.id,pick:slip==='shown'?3:ok?(slip==='sigfigs'?2:0):slip==='sigfigs'?2:1,key:0,ver:'out1'};
  window.ddTrack(Object.assign({game:GAME_ID,course:COURSE,mode:KIND[M.kind],topic:p?'Ch '+p.ch+' '+p.title:KIND[M.kind],correct:!!ok,slip:ok?(slip||''):(slip||'other'),sec:Math.round((Date.now()-state.t0)/1000)},info))}catch(e){}}
 function loseShield(why){if(safe())return false;M.shields--;G.flash=1;G.pops.push({x:G.ship.x,y:.8,t:0,txt:'−1 🛡',col:'#ff9c8f'});stats();if(M.shields<=0){gameOver(why);return true}return false}
 function miss(slip,msg){if(!state.missed){state.missed=true;ddLog(false,slip);noteMiss(state.q)}M.streak=0;M.row=0;state.hold=9;state.p=Math.max(0,state.p-.3);SFX.bad();stats();
@@ -1017,11 +1055,12 @@ function scanList(){const q=state.q,out=[];if(!q||q.type!=='mc')return out;q.opt
 function useFreeze(){if(state.done||!M||M.phase!=='play'||S.pu.fz<1||state.frozen)return;S.pu.fz--;state.frozen=true;save();G.pops.push({x:.5,y:.5,t:0,txt:'❄️ Timer frozen',col:'#bfe9ff'});SFX.pick();puShow()}
 function useScan(){if(state.done||!M||M.phase!=='play'||S.pu.sc<1||state.scanned)return;const l=scanList();if(l.length<2)return;const i=pick(l),b=$('qArea').querySelector('.opt[data-i="'+i+'"]');S.pu.sc--;state.scanned=true;save();
  b.classList.remove('sel');b.classList.add('wrong');b.disabled=true;b.setAttribute('aria-pressed','false');if(state.sel===i)state.sel=null;if(G.al[i])G.al[i].st='flee';SFX.pick();fb('','🔍 Scan removed one wrong answer.');puShow()}
-function fire(){if(state.done||M.phase!=='play')return;const q=state.q;
+function fire(){if(state.done||state.busy||M.phase!=='play')return;const q=state.q;
  if(q.type==='mc'){if(state.sel==null)return fb('bad','Tap an answer to aim first.');const i=state.sel,o=q.opts[i],ok=o.stored===q.key;if(state.firstPick==null)state.firstPick=o.stored;state.tries++;
   G.beam={i,t:0,ok,hit:false};G.recoil=1;SFX.laser();
   if(!ok){const b=$('qArea').querySelector(`.opt[data-i="${i}"]`);b.classList.remove('sel');b.classList.add('wrong');b.disabled=true;b.setAttribute('aria-pressed','false');state.sel=null;
    noteSlip(slipOf(o));return miss('choice','🔎 '+(o.why||'Not quite.')+(q.hint&&state.tries===1?' <i>'+q.hint+'</i>':''))}
+  if(q.chain&&q.chain.i<q.chain.steps.length-1)return chainStep();   /* 🔗 more factors to go: the chain grows and new Scramblers arrive */
   return finish(false)}
  const raw=$('ansIn').value.trim();if(!raw)return fb('bad','Type your answer first.');
  if(q.type==='number'&&/^[+\-−]?(?:\d+,\d{1,2}|0,\d+)(?![\d,])/.test(raw))return fb('bad','Use a period for decimals (2.5), not a comma.');
@@ -1049,7 +1088,7 @@ function whyList(q){if(q.type!=='mc')return'';const rows=q.opts.filter(o=>o.stor
  return rows?`<details${state.missed?' open':''}><summary>Why the other choices are wrong</summary><ul>${rows}</ul></details>`:''}
 function finish(revealed){const q=state.q,firstTry=!revealed&&!state.missed;state.done=true;['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=true);
  ddLog(!revealed&&!state.missed,revealed?'shown':state.sf?'sigfigs':'');
- $('qArea').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(q.type==='mc'&&q.opts[+b.dataset.i].stored===q.key)b.classList.add('right')});const inp=$('ansIn');if(inp)inp.disabled=true;
+ $('qArea').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(q.type==='mc'&&q.opts[+b.dataset.i].stored===q.key)b.classList.add('right')});const inp=$('ansIn');if(inp)inp.disabled=true;if(q.chain)chainDraw(true);
  M.res[M.i]=firstTry?2:1;let gain=0,dmg=0,extra='',again=null;noteSkill(q,firstTry);
  if(q.again&&firstTry)M.againOk++;
  if(!firstTry&&!q.again&&M.kind!=='rogue'&&M.kind!=='school'&&M.kind!=='ace'&&M.again<3){again=similar(q);if(again){again.again=1;M.qs.splice(M.i+1,0,again);M.again++}}
@@ -1235,6 +1274,9 @@ function drawAlien(a,x,y,s,sel){const t=G.t,bob=RM?0:Math.sin(t*2.2+a.ph)*s*.14;
   eye(-s*.38,-s*.14,s*.22,dx,blink,dk);eye(s*.38,-s*.14,s*.22,dx,blink,dk);
   cx.fillStyle='#1c2550';rr(-s*.46,s*.14,s*.92,s*.5,s*.1);cx.fill();cx.strokeStyle='#ffe36b';cx.lineWidth=s*.05;cx.stroke();cx.fillStyle='#ffe36b';cx.font=`900 ${s*.4}px system-ui,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText('? ? ?',0,s*.41)}
  if(!a.big&&!a.nolabel){/* number badge (left off in a cutscene) */cx.globalAlpha=1;cx.fillStyle=dim?'#9aa3b5':'#fff';cx.beginPath();cx.arc(0,-s*1.58,s*.52,0,7);cx.fill();cx.lineWidth=s*.1;cx.strokeStyle=col;cx.stroke();cx.fillStyle='#1c2550';cx.font=`900 ${s*.7}px system-ui,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(String(a.i+1),0,-s*1.55)}
+ if(a.lab&&a.st!=='flee'){/* 🔗 the conversion factor this Scrambler carries */cx.globalAlpha=dim?.5:1;const fs=Math.max(9.5,Math.min(12,s*.68));cx.font='800 '+fs+'px system-ui,sans-serif';cx.textAlign='center';cx.textBaseline='middle';
+  const pw=Math.max(cx.measureText(a.lab[0]).width,cx.measureText(a.lab[1]).width)+10,ph=fs*2.5,py=s*1.28;cx.fillStyle='#fffdf5';rr(-pw/2,py,pw,ph,5);cx.fill();cx.lineWidth=1.5;cx.strokeStyle=col;cx.stroke();
+  cx.fillStyle='#1c2550';cx.fillText(a.lab[0],0,py+ph*.27);cx.fillText(a.lab[1],0,py+ph*.76);cx.strokeStyle='#1c2550';cx.lineWidth=1.2;cx.beginPath();cx.moveTo(-pw/2+5,py+ph*.5);cx.lineTo(pw/2-5,py+ph*.5);cx.stroke()}
  if(dim){cx.globalAlpha=.9;cx.strokeStyle='#ff6b5e';cx.lineWidth=s*.16;cx.beginPath();cx.moveTo(-s*.6,-s*.6);cx.lineTo(s*.6,s*.6);cx.moveTo(s*.6,-s*.6);cx.lineTo(-s*.6,s*.6);cx.stroke()}
  if(sel){cx.globalAlpha=1;cx.strokeStyle='#ffe36b';cx.lineWidth=2.5;cx.setLineDash([6,5]);cx.lineDashOffset=RM?0:-t*30;cx.beginPath();cx.arc(0,-s*.25,s*(a.big?1.6:1.8),0,7);cx.stroke();cx.setLineDash([]);
   /* crosshair ticks */cx.lineWidth=2;[0,1.571,3.142,4.712].forEach(an=>{const r1=s*(a.big?1.6:1.8);cx.beginPath();cx.moveTo(Math.cos(an)*(r1-4),-s*.25+Math.sin(an)*(r1-4));cx.lineTo(Math.cos(an)*(r1+5),-s*.25+Math.sin(an)*(r1+5));cx.stroke()})}
