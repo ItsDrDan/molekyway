@@ -237,7 +237,7 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 .tally{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
 /* bank item markup (the classes the shared bank's questions carry from their home games) */
 .bank .fraction,.bank .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;text-align:center;margin:0 .2em;line-height:1.25}
-.bank .fraction>.num,.bank .frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .3em .1em}.bank .frac .fs{display:none}
+.bank .fraction>.num,.bank .frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .3em .1em}.bank .frac .fs{display:none}.bank .glue{display:inline-block;white-space:nowrap}.bank .paren{font-size:1.5em;font-weight:400;line-height:1;vertical-align:middle}.bank .chain .x{margin:0 .3em}
 .bank .ss{display:inline-flex;flex-direction:column;align-items:flex-start;vertical-align:.4em;line-height:1;font-size:.68em;margin:0 .04em}.bank .ss.pre{align-items:flex-end}
 .bank .ss sup,.bank .ss sub{font-size:1em;line-height:1.02;vertical-align:baseline;position:static}
 .bank .nw{white-space:nowrap}.bank .measure{font-weight:800}.bank .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -1345,7 +1345,9 @@ CHDRAW.seq=(c,done)=>{const N=c.steps.length,n=done?N:c.i;return c.box(n)+'<span
 function similar(q){if(!q)return null;if(q.gen)return genQ(q.ch,q.gen);const used={};M.qs.forEach(x=>used[x.id]=1);
  const c=(M.pool||[]).filter(x=>x.skill===q.skill&&!used[x.id]&&x.id!==q.id);if(!c.length)return null;
  const same=c.filter(x=>x.type===q.type),l=shuf(same.length?same:c),fresh=l.filter(x=>!S.miss[x.id]);return prep((fresh.length?fresh:l)[0])}
-function prep(q){const H=q.html||{},o={id:q.id,type:q.type==='finalboss-mc'?'mc':q.type,fig:q.type==='finalboss-mc'?figHTML(q):'',skill:q.skill,raw:q,prompt:H.prompt||q.prompt,hint:H.hint||q.hint||'',explain:H.explain||q.explain||'',unit:q.unit||'',calc:q.calc,
+/* keep a bracketed factor and its power on one line: bank unit chains write ( fraction )² as separate pieces, and a phone could break the line before )² */
+const glue=s=>String(s||'').replace(/<span class="paren">\(<\/span>((?:(?!<span class="paren">)[\s\S])*?)<span class="paren">\)<\/span>(<sup>[^<]*<\/sup>)?/g,(m,a,p)=>'<span class="glue"><span class="paren">(</span>'+a+'<span class="paren">)</span>'+(p||'')+'</span>');
+function prep(q){const H=q.html||{},o={id:q.id,type:q.type==='finalboss-mc'?'mc':q.type,fig:q.type==='finalboss-mc'?figHTML(q):'',skill:q.skill,raw:q,prompt:glue(H.prompt||q.prompt),hint:glue(H.hint||q.hint||''),explain:glue(H.explain||q.explain||''),unit:q.unit||'',calc:q.calc,
   ch:+(((q.chapters||[]).find(c=>/^3A-\d+$/.test(c))||'').split('-')[1]||0)};
  if(o.type==='mc'){o.key=q.choices.indexOf(q.answer);o.opts=shuf(q.choices.map((c,i)=>({stored:i,html:fracs((H.choices&&H.choices[i])||c),why:fracs((H.why&&H.why[i])||(q.why&&q.why[i])||''),slip:q.slips?q.slips[i]||'none':''})))}
  o.prompt=fracs(o.prompt);o.hint=fracs(o.hint);o.explain=fracs(o.explain);

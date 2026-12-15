@@ -2,8 +2,9 @@
 
 Arcade review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/molekyway/
 
-Current version: 1.24
+Current version: 1.24.1
 
+- v1.24.1: a unit-conversion chain from the question bank keeps each bracketed factor and its power together, so a phone no longer breaks the line before )² (glue() in prep); taller brackets and a little space around × and = in those chains.
 - v1.24: **Painted art, images 52–71 (20 pictures).** All from `ART-BRIEF.md`, saved as WebP in `assets/`.
   - **Map tiles** (`mode-blitz|daily|rogue|ace|exam.webp`): Blitz, Daily Mission, Rogue Scramblers, Ace Run and Exam Prep Battle have painted badges (`icon()`, the emoji is the fallback).
   - **Portraits** (`por-*.webp`, list `POR_ART`): Lord Entropy smug, furious and beaten, General Disorder, Mission Control (the mole) and a startled Scrambler show in the dialogue box.
