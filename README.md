@@ -2,8 +2,9 @@
 
 Arcade review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/molekyway/
 
-Current version: 1.19
+Current version: 1.19.1
 
+- v1.19.1: **Final-exam-level questions in every exam battle.** Each section (Exam 1, Exam 2) or chapter (own chapters, final) gets one hard Final Boss question where the bank has one (`fxOne`: difficulty 3, skill `finalexam.*`), tagged 🎓 Final exam level. They are never swapped out for a new-numbers question or an action wave.
 - v1.19: **Exam 1 and Exam 2 battles.** Exam Prep Battle now has 📝 Exam 1 (Ch 1–4) and 📝 Exam 2 (Ch 4–7 and 10) buttons. Those battles follow the sections of the real exams, in order (`EXSETS`, section names and topic lists taken from Exam Retake Prep, `retakeprepCHEM3A` `EXAMS`; no exam questions are copied), tag each question with its section, and the mission report scores each section. Link: `?exam=e1` or `?exam=e2`. Picking your own chapters or the final works as before.
 - v1.18.1: **Nuclide symbols are stacked.** The mass number now sits above the atomic number (³⁷ over ₁₇ before Cl) in every prompt, answer, hint and explanation: `nuc()` runs inside `fracs()`, on the game's own questions and on bank items (both the `<sup>A</sup><sub>Z</sub>` form and the plain ⁴₂He form). The bank already marks these with `.ss.pre`, which Final Boss and Trail Mixture! style; this game had no rule for it.
 - v1.18: **A cleaner top of the page**, and action waves in the Daily Mission, Exam Prep Battle and final boss.
