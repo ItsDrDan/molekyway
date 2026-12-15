@@ -2,8 +2,9 @@
 
 Arcade review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/molekyway/
 
-Current version: 1.20
+Current version: 1.20.1
 
+- v1.20.1: In an Exam 1 or Exam 2 battle a new-numbers question now stays in the section of the question it replaces, so the section counts always match the weighting.
 - v1.20: **Figure questions, exam weighting, section practice.** (1) The 214 Final Boss questions with a drawn figure (bank type `finalboss-mc`: tables, equations, particle boxes, graphs, orbital boxes, lab scales, Lewis structures) now play on every planet and in every battle. They are drawn by `fbx.js` + `fbx.css`, a copy of the Exam Practice module in `CHEM3Atextbook/js/fbx.js` (listed in `catalog/shared-files.json`; one change: no optional chaining). (2) Exam 1 and Exam 2 battles give each section questions in proportion to its points on the real exam (4/3/5/4 and 2/3/4/3/3). (3) The section report has a 🎯 Practice this section button (6 questions from that section). (4) The Professor Hub's Common slips table (games/stats.html) now names this game's mistake patterns.
 - v1.19.1: **Final-exam-level questions in every exam battle.** Each section (Exam 1, Exam 2) or chapter (own chapters, final) gets one hard Final Boss question where the bank has one (`fxOne`: difficulty 3, skill `finalexam.*`), tagged 🎓 Final exam level. They are never swapped out for a new-numbers question or an action wave.
 - v1.19: **Exam 1 and Exam 2 battles.** Exam Prep Battle now has 📝 Exam 1 (Ch 1–4) and 📝 Exam 2 (Ch 4–7 and 10) buttons. Those battles follow the sections of the real exams, in order (`EXSETS`, section names and topic lists taken from Exam Retake Prep, `retakeprepCHEM3A` `EXAMS`; no exam questions are copied), tag each question with its section, and the mission report scores each section. Link: `?exam=e1` or `?exam=e2`. Picking your own chapters or the final works as before.
