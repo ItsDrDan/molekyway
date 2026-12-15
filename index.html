@@ -32,6 +32,40 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetic
 button,input,select{font:inherit;color:inherit}.hidden{display:none!important}
 .purow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.purow button{flex:1 1 150px;min-height:44px;font-size:14px}
 .tagq{display:inline-block;background:#e8f1ff;border:2px solid #7ea6e0;color:#1f3f73;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;margin:0 6px 6px 0}.eqline{text-align:center;font-weight:800;margin:8px 0 0}
+/* 🎬 The screen: title, cutscenes, planet travel and results. Sizes follow --u (1% of the screen's width, set in code). */
+.cine{margin:0 0 12px}.left.cine-on>#mapCard,.left.cine-on>#practice{display:none}
+.cscreen{position:relative;aspect-ratio:16/10;max-height:560px;width:100%;background:#070a24;border-radius:20px;overflow:hidden;border:3px solid #1c2550;box-shadow:0 10px 30px #0b103055;color:#fff;-webkit-user-select:none;user-select:none;cursor:pointer;touch-action:manipulation;--u:6px}
+@supports not (aspect-ratio:1/1){.cscreen{height:62vw;max-height:560px}}
+@media(max-width:700px){.cscreen{aspect-ratio:5/6;max-height:none}.cbox p{font-size:16px}.cbox img{width:46px;height:46px}.crow{width:60%}}
+@supports not (aspect-ratio:1/1){@media(max-width:700px){.cscreen{height:112vw}}}
+#cSky,.clayer{position:absolute;top:0;left:0;width:100%;height:100%}.clayer>*{position:absolute}.clayer img{display:block;width:100%}
+.cbox{position:absolute;left:3%;right:3%;bottom:3%;display:flex;gap:10px;align-items:flex-start;background:#0b1040f0;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 3px #3a47c9,0 6px 0 #0006;padding:10px 12px 16px;min-height:96px;text-align:left;z-index:2}
+.cbox img{width:58px;height:58px;border-radius:12px;background:#1c2550;object-fit:cover;flex:none;border:2px solid #ffe36b}
+.cbox b{display:block;color:#ffe36b;font:800 13px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.cbox p{margin:0;font-size:17px;line-height:1.4;font-weight:600;color:#fff}
+.cmore{display:none;position:absolute;right:12px;bottom:3px;font-style:normal;font-size:12px;color:#ffe36b;animation:cblink .9s steps(2) infinite}.cbox.more .cmore{display:block}
+.cskip{position:absolute;top:8px;right:8px;z-index:3;background:#0b1040cc;color:#fff;border:2px solid #ffffff88;border-radius:999px;font:800 13px ui-monospace,Menlo,Consolas,monospace;padding:6px 12px;min-height:36px;cursor:pointer}
+.cpix{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:900;letter-spacing:.05em;text-transform:uppercase;text-shadow:0 .07em 0 #2b3bb5,0 .14em 0 #0009;line-height:1.1}
+.cmono{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.35}
+.cmid{left:0;right:0;text-align:center;padding:0 3%}
+.cstart{background:none;border:0;color:#fff;font:900 max(17px,calc(var(--u)*4.2))/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;animation:cblink 1.1s steps(2) infinite;padding:12px 20px;min-height:48px;cursor:pointer}
+.crow{left:7%;width:56%;display:flex;justify-content:space-between;gap:8px;font:800 max(13px,calc(var(--u)*3))/1.25 ui-monospace,Menlo,Consolas,monospace;border-bottom:2px dotted #ffffff55;padding-bottom:3px;text-transform:uppercase}.crow b{color:#8ff5e2}
+.crank{right:7%;top:26%;width:24%;text-align:center}.crank small{display:block;font:800 max(11px,calc(var(--u)*2.2))/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:#9fd4ff}.crank b{display:block;font-size:calc(var(--u)*17);line-height:1}
+.cstar{font-size:calc(var(--u)*9);line-height:1;color:#ffe36b;text-shadow:0 .06em 0 #b8860b}.cstar.off{color:#ffffff30;text-shadow:none}
+.cscreen.shake{animation:cshake .5s}
+@keyframes cblink{50%{opacity:0}}
+@keyframes cdrop{0%{transform:translateY(-300%)}60%{transform:translateY(8%)}80%{transform:translateY(-4%)}100%{transform:none}}
+@keyframes cbob{50%{transform:translateY(-6%)}}
+@keyframes cinr{from{transform:translateX(900px)}}@keyframes cinl{from{transform:translateX(-900px)}}@keyframes cint{from{transform:translateY(-600px)}}@keyframes cinb{from{transform:translateY(700px)}}
+@keyframes cup{to{transform:translateY(-900px)}}
+@keyframes cpop{0%{transform:scale(3);opacity:0}60%{transform:scale(.9);opacity:1}100%{transform:none}}
+@keyframes cfade{from{opacity:0}}
+@keyframes cshake{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,4px)}}
+@keyframes cfly{from{transform:translateX(1000px)}to{transform:translateX(-1000px)}}
+@keyframes cken{from{transform:scale(1.03)}to{transform:scale(1.18) translate(-3%,-2%)}}
+@keyframes hpfill{from{width:0}}.waves.fillin .hp u{animation:hpfill 1.2s ease-out}
+.card.cin{animation:cfade .5s ease-out}
+.app.boot>.hero,.app.boot>.dd-steps,.app.boot>.dd-help,.app.boot>.ctl{display:none}
 .options.setup{grid-template-columns:1fr}.options.setup .opt{font-size:16px;font-weight:600;line-height:1.45}.hintbox .ddm-card,.fb .ddm-card{margin-top:10px;text-align:left}
 .capt{display:inline-block;background:#fff3d6;border:2px solid #e0a21c;color:#6b4a00;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;margin-bottom:6px}
 .waves i.cap{box-shadow:0 0 0 2px #e0a21c}
@@ -187,9 +221,10 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
  <li><b>Power-ups:</b> 3 hits in a row earns a ❄️ Freeze (stops the timer for one question). 6 in a row earns a 🔍 Scan (removes one wrong answer). You can hold 2 of each.</li>
  <li><b>📝 Exam Prep Battle:</b> pick the chapters on your next exam and battle General Disorder. No planets needed.</li>
  <li>The <b>🧭 Flight Log</b> has a skill report (your first-try score for each chapter, and what to practice next) and new ship paint as you earn XP.</li></ul></details></div>
-<div class="ctl"><button type="button" class="dd-btn-quiet" id="soundBtn" aria-pressed="true">🔊 Sound on</button><button type="button" class="dd-btn-quiet" id="musicBtn" aria-pressed="true">🎵 Music on</button><button type="button" class="dd-btn-quiet" id="calmBtn" aria-pressed="false">⏱ Timer on</button><button type="button" class="dd-btn-quiet" id="easyBtn" aria-pressed="false">♿ Support off</button></div>
+<div class="ctl"><button type="button" class="dd-btn-quiet" id="soundBtn" aria-pressed="true">🔊 Sound on</button><button type="button" class="dd-btn-quiet" id="musicBtn" aria-pressed="true">🎵 Music on</button><button type="button" class="dd-btn-quiet" id="cineBtn" aria-pressed="true">🎬 Scenes on</button><button type="button" class="dd-btn-quiet" id="calmBtn" aria-pressed="false">⏱ Timer on</button><button type="button" class="dd-btn-quiet" id="easyBtn" aria-pressed="false">♿ Support off</button></div>
 <div class="main">
 <div class="left">
+<section class="cine hidden" id="cine" aria-label="Game screen"><div class="cscreen" id="cScreen"><canvas id="cSky" aria-hidden="true"></canvas><div class="clayer" id="cLayer"></div><div class="cbox hidden" id="cBox"><img id="cPor" alt=""><div><b id="cWho"></b><p id="cTxt" aria-live="polite"></p></div><i class="cmore" aria-hidden="true">▼</i></div><button type="button" class="cskip hidden" id="cSkip">Skip ▸▸</button></div></section>
 <section class="card" id="mapCard">
  <div class="maprow"><div><h2 style="margin:0;font-size:25px;font-weight:900">🌌 Galaxy map</h2><p id="mapNote">Lord Entropy scrambled the chemistry of 14 planets. Free them all!</p></div><button type="button" class="dd-btn-quiet" id="openAll" aria-pressed="false">🔓 Open all planets</button></div>
  <nav class="modes" id="modes" aria-label="Choose a mission"></nav>
@@ -264,7 +299,8 @@ const TOUR_STEPS=[
  ['#calmBtn','Want more time to think? Turn the timer off. Scramblers then wait for you.'],
  ['#easyBtn','♿ Support makes the text larger, turns the timer off, and adds a 🔊 Read aloud button to each question.'],
  ['#soundBtn','Turn the sound effects on or off.'],
- ['#musicBtn','Turn the music on or off.'],
+ ['#musicBtn','Pick the music: retro (chiptune), calm or off.'],
+ ['#cineBtn','🎬 Scenes are the title screen, the story, the flight to a planet and the results screen. A tap moves a scene along. Turn them off to go straight to the questions.'],
  ['#journey','Your Flight Log: rank, XP, a Hangar with the ship paint, lasers and engine flames you have unlocked, a skill report for each chapter (with a 🎯 Drill it button on each skill to practice, and your most common slips), badges, and a Proof of practice card: this week’s tally and a code you can send to your instructor.'],
 ['#boardPanel','Class board: type your class code and a nickname to see this week’s top 10 in your class. It starts over every Monday. Everyone’s XP also counts toward the team goal: clear the Chaos Cloud together.']];
 
@@ -276,7 +312,7 @@ const CP=window.ChemParse||null;
 const fmt=(x,s=3)=>CP&&Number.isFinite(x)?CP.fmt(x,s):String(Number(Number(x).toPrecision(s)));
 const strip=h=>String(h==null?'':h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 /* saved game */
-const SK=GAME_KEY+'-save',sBlank=()=>({stars:{},best:{},school:0,bossWins:0,bossBest:0,open:false,sound:true,calm:false,seen:{},miss:{},last:{},caught:0,daily:{last:'',streak:0,best:0},music:true,pu:{fz:0,sc:0},ship:'teal',laser:'mint',flame:'na',examBest:{},sk:{},cs:{},slip:{},exam:[],examWins:0,caps:0,lb:{c:'',n:'',wk:'',xp:0,sent:-1},ace:{},wk:{id:'',d:0,m:0,e:0,q:0,f:0},goal:'',pn:'',team:0,easy:false});
+const SK=GAME_KEY+'-save',sBlank=()=>({cine:true,cut:{},stars:{},best:{},school:0,bossWins:0,bossBest:0,open:false,sound:true,calm:false,seen:{},miss:{},last:{},caught:0,daily:{last:'',streak:0,best:0},music:true,pu:{fz:0,sc:0},ship:'teal',laser:'mint',flame:'na',examBest:{},sk:{},cs:{},slip:{},exam:[],examWins:0,caps:0,lb:{c:'',n:'',wk:'',xp:0,sent:-1},ace:{},wk:{id:'',d:0,m:0,e:0,q:0,f:0},goal:'',pn:'',team:0,easy:false});
 let S=sBlank();try{S=Object.assign(sBlank(),JSON.parse(localStorage.getItem(SK)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
 const freed=()=>PLANETS.filter(p=>S.stars[p.ch]>0).length;
@@ -302,23 +338,38 @@ function tone(f0,f1,dur,type,vol,delay){try{if(!S.sound)return;AC=AC||new (windo
  const t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
  g.gain.setValueAtTime(vol||.05,t);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.02)}catch(e){}}
 /* soft background music, made in code (no audio files). Plays only during a mission. 🎵 turns it off; 🔊 off mutes it too. */
-const MUSIC={t:null,kind:'',step:0,next:0,
- want(){return !!(S.sound&&S.music&&view==='mission'&&M&&M.phase==='play'&&!document.hidden)},
- sync(){const w=this.want(),k=w?(isBoss()?'boss':'fly'):'';if(k===this.kind)return;this.stop();if(!w)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}
-  this.kind=k;this.step=0;this.next=AC.currentTime+.12;this.t=setInterval(()=>this.tick(),60)},
- stop(){clearInterval(this.t);this.t=null;this.kind=''},
- tick(){if(!this.want()||!AC)return this.stop();if(AC.state!=='running'){this.next=AC.currentTime+.12;return}const spb=this.kind==='boss'?.25:.31;let g=0;while(this.next<AC.currentTime+.25&&g++<8){this.note(this.step,Math.max(this.next,AC.currentTime+.01));this.step=(this.step+1)%32;this.next+=spb}},
+let CINE=null;   /* the cutscene screen (set further down) */
+/* 🎵 Chiptune tracks, written for this game (no audio files): L = lead (square wave), B = bass (triangle), D = drums (k kick, s snare, h hat). One entry is a 16th note. */
+const CHIP=(()=>{const bs=(roots,pat)=>[].concat.apply([],roots.map(r=>pat.map(x=>x==null?0:r+x))),E=[0,null,12,null,0,null,12,null,0,null,12,null,7,null,12,null],DR=[0,0,12,0,0,0,12,0,0,0,12,0,0,7,12,0],SL=[0,null,null,null,null,null,null,null,7,null,null,null,null,null,null,null];
+ return{fly:{s:.118,w:'square',v:.017,L:[69,0,72,0,76,0,72,76,81,0,79,0,76,0,72,0, 77,0,76,0,72,0,69,72,77,0,76,0,72,0,69,0, 76,0,79,0,84,0,79,76,72,0,76,0,79,0,76,0, 74,0,79,0,83,0,79,74,71,0,74,0,79,0,81,83],B:bs([45,41,48,43],E),D:'k.h.s.h.k.k.s.h.'},
+  boss:{s:.1,w:'square',v:.015,L:[76,79,83,79,76,79,83,88,86,83,79,83,86,0,83,0, 72,76,79,76,72,76,79,84,83,79,76,79,84,0,79,0, 74,78,81,78,74,78,81,86,85,81,78,81,86,0,81,0, 71,75,78,75,71,75,78,83,82,78,75,78,83,0,87,0],B:bs([40,36,38,35],DR),D:'k.hhs.h.kkh.s.hh'},
+  title:{s:.128,w:'square',v:.02,L:[72,0,0,72,76,0,79,0,84,0,0,0,79,0,76,0, 81,0,0,81,84,0,81,0,76,0,0,0,72,0,69,0, 77,0,0,77,81,0,84,0,81,0,0,0,77,0,72,0, 79,0,0,79,83,0,86,0,83,0,81,0,79,0,74,0],B:bs([48,45,41,43],E),D:'k..hs..hk.khs.h.'},
+  story:{s:.2,w:'triangle',v:.03,L:[74,0,77,0,81,0,77,0,74,0,0,0,69,0,0,0, 70,0,74,0,77,0,74,0,70,0,0,0,65,0,0,0, 72,0,77,0,81,0,77,0,72,0,0,0,69,0,0,0, 72,0,76,0,79,0,76,0,72,0,0,0,67,0,0,0],B:bs([38,34,41,36],SL),D:'................'}}})();
+/* background music, made in code. 🎵 cycles retro (chiptune) → calm (soft) → off; 🔊 off mutes it too. It starts after the first tap or key press. */
+const MUSIC={t:null,kind:'',key:'',step:0,next:0,ok:false,nz:null,
+ want(){if(!(S.sound&&S.music)||document.hidden)return '';if(CINE&&CINE.on)return CINE.music||'';return view==='mission'&&M&&M.phase==='play'?(isBoss()?'boss':'fly'):''},
+ sync(){const k=this.want(),key=k?k+(S.music==='calm'?'~':''):'';if(key===this.key)return;this.stop();if(!k||(!AC&&!this.ok))return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}
+  this.kind=k;this.key=key;this.tr=S.music==='calm'?null:CHIP[k];this.step=0;this.next=AC.currentTime+.12;this.t=setInterval(()=>this.tick(),60)},
+ stop(){clearInterval(this.t);this.t=null;this.kind='';this.key=''},
+ tick(){if(!this.want()||!AC)return this.stop();if(AC.state!=='running'){this.next=AC.currentTime+.12;return}const spb=this.tr?this.tr.s:this.kind==='boss'?.25:.31,len=this.tr?this.tr.L.length:32;let g=0;while(this.next<AC.currentTime+.25&&g++<8){this.note(this.step,Math.max(this.next,AC.currentTime+.01));this.step=(this.step+1)%len;this.next+=spb}},
  play(fr,dur,type,vol,t){const o=AC.createOscillator(),g=AC.createGain();g.gain.value=.0001;o.type=type;o.frequency.setValueAtTime(fr,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.04)},
- note(i,t){const f=n=>440*Math.pow(2,(n-69)/12),c=Math.floor(i/8);
-  if(this.kind==='fly'){const ch=[[50,53,57],[46,50,53],[53,57,60],[48,52,55]][c];   /* Dm B♭ F C */
+ drum(d,t){if(d==='k'){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(45,t+.1);g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.0001,t+.13);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.15);return}
+  if(!this.nz){this.nz=AC.createBuffer(1,Math.floor(AC.sampleRate*.2),AC.sampleRate);const a=this.nz.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+  const n=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter(),len=d==='s'?.11:.03;n.buffer=this.nz;f.type='highpass';f.frequency.value=d==='s'?1500:6000;g.gain.setValueAtTime(d==='s'?.03:.012,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);n.connect(f).connect(g).connect(AC.destination);n.start(t);n.stop(t+len+.02)},
+ note(i,t){const f=n=>440*Math.pow(2,(n-69)/12),c=Math.floor(i/8),tr=this.tr;
+  if(tr){const l=tr.L[i],b=tr.B[i%tr.B.length],d=tr.D[i%tr.D.length];if(l)this.play(f(l),tr.s*1.8,tr.w,tr.v,t);if(b)this.play(f(b),tr.s*1.7,'triangle',.05,t);if(d!=='.')this.drum(d,t);return}
+  if(this.kind!=='boss'){const ch=[[50,53,57],[46,50,53],[53,57,60],[48,52,55]][c];   /* calm: Dm B♭ F C */
    if(i%8===0)this.play(f(ch[0]-12),1.9,'sine',.05,t);if(i%8===4)this.play(f(ch[2]-12),.9,'sine',.03,t);
    this.play(f(ch[[0,2,1,2,0,1,2,1][i%8]]+12),.34,'triangle',.022,t);if(i%16===14)this.play(f(ch[1]+24),.5,'sine',.012,t)}
-  else{const ch=[[52,55,59],[48,52,55],[50,54,57],[47,51,54]][c];   /* Em C D B */
+  else{const ch=[[52,55,59],[48,52,55],[50,54,57],[47,51,54]][c];   /* calm boss: Em C D B */
    if(i%2===0)this.play(f(ch[0]-(i%4===0?24:12)),.2,'triangle',.06,t);if(i%8===0)this.play(f(ch[2]+12),1.5,'triangle',.03,t);if(i%8===5)this.play(f(ch[1]+12),.6,'triangle',.022,t);if(i%4===3)this.play(f(ch[0]+24),.09,'sine',.012,t)}}};
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{if(!MUSIC.ok){MUSIC.ok=true;MUSIC.sync()}},true));
 document.addEventListener('visibilitychange',()=>MUSIC.sync());
 const SFX={laser(){tone(900,220,.16,'sawtooth',.045)},boom(){tone(220,40,.32,'square',.06);tone(90,30,.4,'triangle',.08,.03)},bad(){tone(180,90,.28,'sawtooth',.05)},
  land(){tone(120,50,.4,'square',.06)},pick(){tone(520,620,.05,'triangle',.03)},
- win(){[523,659,784,1047].forEach((f,i)=>tone(f,f,.16,'triangle',.06,i*.13))},lose(){[392,330,262,196].forEach((f,i)=>tone(f,f*.97,.2,'sawtooth',.045,i*.16))},warp(){tone(160,900,.7,'sine',.04)}};
+ win(){[523,659,784,1047].forEach((f,i)=>tone(f,f,.16,'triangle',.06,i*.13))},lose(){[392,330,262,196].forEach((f,i)=>tone(f,f*.97,.2,'sawtooth',.045,i*.16))},warp(){tone(160,900,.7,'sine',.04)},
+ blip(){tone(880,880,.03,'square',.011)},tick(){tone(1250,1250,.02,'square',.018)},start(){[523,784,1047,1568].forEach((f,i)=>tone(f,f,.09,'square',.04,i*.07))},stamp(){tone(200,60,.18,'square',.06);tone(1000,1400,.1,'triangle',.04,.05)},
+ alarm(){[0,1,2].forEach(i=>tone(660,440,.22,'sawtooth',.035,i*.28))},combo(n){const b=440*Math.pow(2,Math.min(n,8)/6);[0,4,7,12].forEach((x,i)=>tone(b*Math.pow(2,x/12),b*Math.pow(2,x/12),.07,'square',.03,.16+i*.06))}};
 
 /* ---------- Flight Log (XP, rank, badges) ---------- */
 const JK=GAME_KEY+'-journey',jBlank=()=>({xp:0,correct:0,best:0,modes:{},badges:{}});let J=jBlank();try{J=Object.assign(jBlank(),JSON.parse(localStorage.getItem(JK)||'{}'))}catch(e){}
@@ -750,7 +801,7 @@ function buildMap(){const fresh=!J.xp&&!J.correct&&!S.school,nextUp=PLANETS.find
   if(k==='exam'){examOpen=!examOpen;$('examPick').classList.toggle('hidden',!examOpen);b.setAttribute('aria-expanded',examOpen);if(examOpen&&window.ddView)ddView.reveal($('examPick'));return}
   startMission(k==='planet'&&b.dataset.inv?'defend':k,ch||0)})}
 function showView(v){view=v;hush();$('mapCard').classList.toggle('hidden',v!=='map');$('practice').classList.toggle('hidden',v!=='mission');if(v==='mission'){size();if(!raf)raf=requestAnimationFrame(frame)}else{buildMap();video()}}
-function goTop(){if(window.ddView){const el=view==='map'?$('mapCard'):$('practice');ddView.toQuestion(el,{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion(el,{behavior:'auto'}),250)}}
+function goTop(){if(window.ddView){const el=CINE&&CINE.on?$('cine'):view==='map'?$('mapCard'):$('practice');ddView.toQuestion(el,{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion(el,{behavior:'auto'}),250)}}
 function stats(){[['nShield',safe()?'∞':M.shields],['nStreak',M.streak],['nScore',M.score]].forEach(([id,v])=>{const e=$(id);if(e.textContent!==String(v)){e.textContent=v;const p=e.parentElement;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}});
  if(isBoss())$('waves').innerHTML=`<span>👾 ${bossName()}</span><div class="hp"><u style="width:${Math.max(0,M.hp)/M.maxHp*100}%"></u></div><span>${Math.max(0,M.hp)} / ${M.maxHp}</span>`;
  else $('waves').innerHTML=M.qs.map((q,i)=>`<i class="${i<M.i||(i===M.i&&state.done)?(M.res[i]===2?'ok':'meh'):i===M.i?'now':''}${q.cap?' cap':''}"></i>`).join('');puShow()}
@@ -771,7 +822,7 @@ async function startMission(kind,ch){const my=++token,p=planet(ch);
  $('qPrompt').innerHTML=`<p class="prompt">${kind==='drill'?'Setting up the skill drill…':kind==='school'?'Launching the training run…':kind==='daily'?'Scanning your planets…':kind==='rogue'?'Tracking the rogue Scramblers…':kind==='defend'?'Racing back to '+esc(p.name)+'…':kind==='ace'?'Ace run on '+esc(p.name)+'…':kind==='exam'?'Intercepting General Disorder…':kind==='boss'?'Entering the Entropy Star…':'Warping to '+esc(p.name)+'…'}</p>`;$('qArea').innerHTML='';
  $('btnRow').classList.add('hidden');$('nextBottom').classList.add('hidden');$('hintBox').className='hintbox';fb('','');$('waves').innerHTML='';stats();goTop();SFX.warp();loadSkills();
  const multi=kind==='daily'||kind==='rogue'||kind==='exam',chs=kind==='daily'?dailyChs():kind==='rogue'?rogueChs():kind==='exam'?S.exam.slice():null;
- let [items]=await Promise.all([multi?Promise.all(chs.map(pool)).then(l=>{const seen={};return [].concat.apply([],l).filter(q=>seen[q.id]?false:(seen[q.id]=1))}):pool(kind==='planet'||kind==='defend'||kind==='ace'||kind==='drill'?ch:kind),new Promise(r=>setTimeout(r,RM?0:1200))]);if(my!==token)return;
+ let [items]=await Promise.all([multi?Promise.all(chs.map(pool)).then(l=>{const seen={};return [].concat.apply([],l).filter(q=>seen[q.id]?false:(seen[q.id]=1))}):pool(kind==='planet'||kind==='defend'||kind==='ace'||kind==='drill'?ch:kind),CINE.travel(kind,ch)]);if(my!==token)return;
  if(kind==='rogue'){const qs=roguePick(items,chs);if(!qs.length){M.phase='over';G.warp=0;$('qPrompt').innerHTML='<p class="prompt">No rogue Scramblers to hunt right now.</p>';fb('good','Your missed-question list is clear.');$('nextBottom').textContent='↩ Back to the map';$('nextBottom').classList.remove('hidden');return}
   M.pool=items;M.qs=qs;M.phase='play';G.warp=0;return nextQ()}
  if(kind==='drill'){const k=M.skill,gk=genKey(ch,k),add=(qs,key)=>{for(let g=0;qs.length<DRILL_N&&g<40;g++){const q=genQ(ch,key,qs.filter(x=>x.setup).length<2&&g<12?'s':'n');if(q&&!qs.some(x=>x.prompt===q.prompt))qs.push(q)}};let qs=[];
@@ -808,6 +859,8 @@ function nextQ(){if(isBoss()&&M.i>=M.qs.length)M.qs=M.qs.concat(M.kind==='exam'?
  else $('qArea').innerHTML=`<div class="numrow"><input id="ansIn" class="ansin" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="${q.type==='number'?(q.raw.sigfigs?q.raw.sigfigs+' sig figs, e.g. 2.5E-3':'e.g. 2.5E-3'):'Type your answer'}"><span class="unit bank">${q.unit}</span></div><p class="tip">Type the code to break this Scrambler’s lock.${q.type==='number'?' Scientific notation: 6.02E23.':''}${q.raw.sigfigs?` Use <b>${q.raw.sigfigs} significant figures</b>.`:''}</p>`;
  $('qArea').querySelectorAll('.opt').forEach(b=>b.onclick=()=>aim(+b.dataset.i,true));if($('sayBtn'))$('sayBtn').onclick=sayQ;
  G.al=(q.type==='mc'?q.opts:[0]).map((o,i,a)=>({i,x:(i+.5)/a.length,st:'live',ph:Math.random()*6,col:ACOL[i%5],big:q.type!=='mc',cap:q.cap|0,t:0,dy:0}));G.beam=null;G.ship.tx=.5;
+ if(q.cap===1||(isBoss()&&M.i===0)){G.combo=null;G.warn=2.4;G.warnTxt=q.cap?'Captain Scrambler':bossName();G.taunt=pick(TAUNTS);SFX.alarm();state.hold=Math.max(state.hold,2.6);   /* boss and Captain entrance: warning banner, and the health bar fills */
+  if(isBoss()){const wv=$('waves');wv.classList.add('fillin');setTimeout(()=>wv.classList.remove('fillin'),1300)}}
  video();stats();MUSIC.sync()}
 function aim(i,tap){if(state.done||M.phase!=='play')return;const b=$('qArea').querySelector(`.opt[data-i="${i}"]`);if(!b||b.disabled)return;if(tap&&state.sel===i)return fire();state.sel=i;G.ship.tx=G.al[i].x;SFX.pick();
  $('qArea').querySelectorAll('.opt').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)})}
@@ -840,7 +893,7 @@ function useScan(){if(state.done||!M||M.phase!=='play'||S.pu.sc<1||state.scanned
  b.classList.remove('sel');b.classList.add('wrong');b.disabled=true;b.setAttribute('aria-pressed','false');if(state.sel===i)state.sel=null;if(G.al[i])G.al[i].st='flee';SFX.pick();fb('','🔍 Scan removed one wrong answer.');puShow()}
 function fire(){if(state.done||M.phase!=='play')return;const q=state.q;
  if(q.type==='mc'){if(state.sel==null)return fb('bad','Tap an answer to aim first.');const i=state.sel,o=q.opts[i],ok=o.stored===q.key;if(state.firstPick==null)state.firstPick=o.stored;state.tries++;
-  G.beam={i,t:0,ok,hit:false};SFX.laser();
+  G.beam={i,t:0,ok,hit:false};G.recoil=1;SFX.laser();
   if(!ok){const b=$('qArea').querySelector(`.opt[data-i="${i}"]`);b.classList.remove('sel');b.classList.add('wrong');b.disabled=true;b.setAttribute('aria-pressed','false');state.sel=null;
    noteSlip(slipOf(o));return miss('choice','🔎 '+(o.why||'Not quite.')+(q.hint&&state.tries===1?' <i>'+q.hint+'</i>':''))}
   return finish(false)}
@@ -877,7 +930,7 @@ function finish(revealed){const q=state.q,firstTry=!revealed&&!state.missed;stat
  if(revealed)noteMiss(q);else if(firstTry&&S.miss[q.id]){delete S.miss[q.id];S.caught++;save();extra=' 🎯 <b>Rogue Scrambler caught:</b> you missed this one before.'}
  if(revealed){M.streak=0;M.row=0;G.al.forEach(a=>{if(a.st==='live'||a.st==='wrong')a.st='flee'});
   fb('good',`👀 Answer: <b>${answerHTML(q)}</b><br>${q.explain}${whyList(q)}<br><small>Assisted: no points this time. <button class="linkbtn" onclick="openVideo()">🎥 Review with Dr. Dan</button></small>`);award(true)}
- else{M.streak++;M.row++;if(firstTry&&!q.again)M.first++;gain=firstTry?100+(S.calm||safe()?0:Math.round(50*(1-state.p)))+Math.min(M.streak,5)*10:40;M.score+=gain;
+ else{M.streak++;M.row++;if(firstTry&&M.streak>=2){G.combo={n:M.streak,t:0};SFX.combo(M.streak)}if(firstTry&&!q.again)M.first++;gain=firstTry?100+(S.calm||safe()?0:Math.round(50*(1-state.p)))+Math.min(M.streak,5)*10:40;M.score+=gain;
   if(isBoss()){dmg=firstTry?2:1;M.hp-=dmg;G.bossHit=1;extra+=` ${bossName()} takes <b>${dmg} damage</b>${firstTry?' (first-try bonus)':''}.`}
   if(q.cap===2){M.score+=gain;gain*=2;J.xp+=10;if(firstTry)S.caps++;extra+=' 👑 <b>Captain down:</b> double points.'}else if(q.cap===1)extra+=' 🛡 <b>The Captain’s shield is down.</b> One more hit.';
   if(!safe()){if(M.streak%6===0){if(S.pu.sc<PU_MAX){S.pu.sc++;extra+=' 🔍 6 in a row: <b>Scan earned</b>.'}}else if(M.streak%3===0&&S.pu.fz<PU_MAX){S.pu.fz++;extra+=' ❄️ 3 in a row: <b>Freeze earned</b>.'}save()}
@@ -894,7 +947,7 @@ function gameOver(why){lbDone();const q=state.q;state.done=true;M.phase='over';n
  $('qArea').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(q.type==='mc'&&q.opts[+b.dataset.i].stored===q.key)b.classList.add('right')});
  fb('bad',`💥 <b>Shields down!</b> ${why==='landed'?'The Scramblers reached your ship.':'That shot missed.'} The answer was <b>${answerHTML(q)}</b>.<br>${q.explain}${whyList(q)}<br><b>You got ${M.first} first-try hit${M.first===1?'':'s'}.</b> Repair the ship and try again with new questions.`);
  $('btnRow').classList.add('hidden');$('nextBottom').textContent='🔧 Repair ship and try again';$('nextBottom').classList.remove('hidden');revealFb()}
-function debrief(){hush();M.phase='done';state.q=null;G.al=[];SFX.win();let h='',n=M.qs.filter(q=>!q.again).length;{const w=wkRoll();if(M.kind==='daily'&&!dailyDone())w.d++;else if(M.kind==='planet'||M.kind==='defend'||M.kind==='ace')w.m++;else if(M.kind==='exam'||M.kind==='boss')w.e++}const nx=M.kind==='planet'?planet(M.ch+1):null;
+function debrief(){hush();M.phase='done';state.q=null;G.al=[];G.combo=null;G.warn=0;SFX.win();let cut='',stN=0,h='',n=M.qs.filter(q=>!q.again).length;{const w=wkRoll();if(M.kind==='daily'&&!dailyDone())w.d++;else if(M.kind==='planet'||M.kind==='defend'||M.kind==='ace')w.m++;else if(M.kind==='exam'||M.kind==='boss')w.e++}const nx=M.kind==='planet'?planet(M.ch+1):null;
  if(M.kind==='school'){S.school=1;h=`${art('ach-school','🎓')}<h3>Flight School complete!</h3><p>${M.first} of ${n} first-try hits. You are cleared for launch, ${rankOf()}.</p><div class="row"><button class="btn dd-btn" data-go="planet" data-ch="1">Fly to Metrica →</button></div>`}
  else if(M.kind==='daily'){const was=dailyDone();let bonus=0;if(!was){S.daily.streak=daysSince(S.daily.last)===1?S.daily.streak+1:1;S.daily.best=Math.max(S.daily.best,S.daily.streak);S.daily.last=today();bonus=20+5*Math.min(S.daily.streak,7);J.xp+=bonus}
   h=`${art('ach-s5','🔥')}<h3>Daily mission complete!</h3><p>${M.first} of ${n} first-try hits${bonus?` · <b>+${bonus} XP</b>`:''}</p><p><b>🔥 ${S.daily.streak}-day streak.</b> ${was?'Today already counted. Extra runs are good practice.':'Come back tomorrow to keep it going.'}</p>
@@ -908,17 +961,21 @@ function debrief(){hush();M.phase='done';state.q=null;G.al=[];SFX.win();let h=''
   <div class="row"><button class="btn dd-btn" data-go="${left?'rogue':'map'}">${left?'Hunt again →':'Back to the map →'}</button></div>${left?'<div class="tally"><button class="dd-btn-quiet" data-go="map">↩ Map</button></div>':''}`}
  else if(M.kind==='drill'){const good=M.first>=n-1;h=`<div class="big">🎯</div><h3>Skill drill complete</h3><p><b>${esc(skTitle(M.skill))}</b>: ${M.first} of ${n} first-try hits.</p><p>${good?'This skill is in good shape. Keep it fresh with a Daily Mission.':'Read the mission report below and the class method, then drill it again.'}</p>
   <div class="row">${good?'<button class="btn dd-btn" data-go="map">Back to the map →</button>':`<button class="btn dd-btn" data-go="drill" data-k="${esc(M.skill)}">Drill it again ↻</button>`}</div><div class="tally">${good?`<button class="dd-btn-quiet" data-go="drill" data-k="${esc(M.skill)}">Drill it again ↻</button>`:'<button class="dd-btn-quiet" data-go="map">↩ Map</button>'}</div>`}
- else if(M.kind==='planet'){const st=M.first>=7?3:M.first>=5?2:1,was=S.stars[M.ch]||0;S.stars[M.ch]=Math.max(was,st);S.last[M.ch]=today();S.best[M.ch]=Math.max(S.best[M.ch]||0,M.score);const all=freed()>=PLANETS.length;
+ else if(M.kind==='planet'){const st=M.first>=7?3:M.first>=5?2:1,was=S.stars[M.ch]||0;stN=st;if(!was)cut=String(M.ch);S.stars[M.ch]=Math.max(was,st);S.last[M.ch]=today();S.best[M.ch]=Math.max(S.best[M.ch]||0,M.score);const all=freed()>=PLANETS.length;
   h=`<img class="art" src="assets/planet-${M.ch}.webp" alt="" width="112" height="112" onerror="this.remove()"><div class="big">${starStr(st)}</div><h3>${esc(M.p.name)} is free!</h3>${was?'':storyHTML(M.ch)}<p>${M.first} of ${n} first-try hits · Score ${M.score}${st<3?' · 7 first-try hits earns 3 stars':''}</p>
   <div class="row">${all&&!was?'<button class="btn dd-btn" data-go="boss">Face Lord Entropy →</button>':nx?`<button class="btn dd-btn" data-go="planet" data-ch="${nx.ch}">Next planet: ${esc(nx.name)} →</button>`:'<button class="btn dd-btn" data-go="'+(bossOpen()?'boss':'map')+'">'+(bossOpen()?'Face Lord Entropy →':'Back to the map →')+'</button>'}</div>
   <div class="tally"><button class="dd-btn-quiet" data-go="planet" data-ch="${M.ch}">Replay ${esc(M.p.name)} ↻</button>${S.stars[M.ch]>=3&&!(S.ace||{})[M.ch]?`<button class="dd-btn-quiet" data-go="ace" data-ch="${M.ch}">🏅 Ace run</button>`:''}<button class="dd-btn-quiet" data-go="map">↩ Map</button></div>`}
  else if(M.kind==='exam'){S.examWins++;const cs=chList(S.exam),ek=examKey(),old=(S.examBest=S.examBest||{})[ek]||0,nb=M.score>old;if(nb)S.examBest[ek]=M.score;h=`<div class="big">📝</div><h3>General Disorder retreats!</h3><p>${examFinal()?'Final exam · all 14 chapters':'Chapters '+cs} · ${M.first} first-try hits · Score ${M.score} · ${M.shields} shield${M.shields===1?'':'s'} left</p><p><b>${nb?(old?'🏆 New best score! Your old best was '+old+'.':'🏆 First score on the board for these chapters. Beat it next time.'):'Your best for these chapters is '+old+'. Try to beat it.'}</b></p>
   <div class="row"><button class="btn dd-btn" data-go="map">Back to the map →</button></div><div class="tally"><button class="dd-btn-quiet" data-go="exam">Battle again ↻</button>${rogueN()?'<button class="dd-btn-quiet" data-go="rogue">Hunt rogue Scramblers 🎯</button>':''}</div>`}
- else{S.bossWins++;S.bossBest=Math.max(S.bossBest,M.score);h=`${art('ach-guardian','👑')}<h3>Lord Entropy is defeated!</h3>${storyHTML('end')}<p>Order is restored to the Mole-ky Way. ${M.first} first-try hits · Score ${M.score} · ${M.shields} shield${M.shields===1?'':'s'} left</p>
+ else{if(!S.bossWins)cut='end';S.bossWins++;S.bossBest=Math.max(S.bossBest,M.score);h=`${art('ach-guardian','👑')}<h3>Lord Entropy is defeated!</h3>${storyHTML('end')}<p>Order is restored to the Mole-ky Way. ${M.first} first-try hits · Score ${M.score} · ${M.shields} shield${M.shields===1?'':'s'} left</p>
   <div class="row"><button class="btn dd-btn" data-go="map">Back to the map →</button></div><div class="tally"><button class="dd-btn-quiet" data-go="boss">Battle again ↻</button></div>`}
  save();checkBadges();$('qPrompt').innerHTML='';lbDone();$('qArea').innerHTML=`<div class="debrief">${h}${missionReport()}${M.kind==='school'?'':pfLine()}</div>`;$('qArea').querySelectorAll('[data-vid]').forEach(b=>b.onclick=()=>{const v=window.BANK_SNAPSHOT&&BANK_SNAPSHOT.videos&&BANK_SNAPSHOT.videos[+b.dataset.vid];if(v){$('player').dataset.want='https://www.youtube.com/embed/'+v[0]+'?rel=0';$('vidCard').innerHTML='<small>🎯 Chapter '+(+b.dataset.vid)+' lesson</small><b>'+esc(v[1])+'</b>'}openVideo()});$('btnRow').classList.add('hidden');$('nextBottom').classList.add('hidden');$('hintBox').className='hintbox';fb('','');stats();
  $('qArea').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='map'){showView('map');goTop()}else if(g==='drill')startDrill(b.dataset.k);else startMission(g,+b.dataset.ch||0)});$('qArea').querySelectorAll('[data-drill]').forEach(b=>b.onclick=()=>startDrill(b.dataset.drill));
- if(window.ddParty&&!RM&&(isBoss()||M.first>=7))try{ddParty.big()}catch(e){}confetti();goTop();const f=$('qArea').querySelector('.dd-btn');if(f)f.focus({preventScroll:true})}
+ const k=M.kind,boss=isBoss(),top=M.first>=7,fin=()=>{if(window.ddParty&&!RM&&(boss||top))try{ddParty.big()}catch(e){}confetti();goTop();const f=$('qArea').querySelector('.dd-btn');if(f)f.focus({preventScroll:true})};
+ /* 🎬 results screen first (not for Flight School, drills or the rogue hunt): the tally, a rank letter, then the report below */
+ if(k==='school'||k==='drill'||k==='rogue')return fin();const pct=n?M.first/n:0;
+ CINE.results({title:k==='boss'?'Victory!':k==='exam'?'Battle won!':k==='daily'?'Daily complete!':k==='ace'?'Ace run':k==='defend'?'Planet defended!':'Planet freed!',sub:M.p&&(k==='planet'||k==='defend'||k==='ace')?'Chapter '+M.p.ch+' · '+M.p.name:k==='boss'?'Lord Entropy is defeated':k==='exam'?'General Disorder retreats':'',
+  rows:[['First-try hits',M.first,boss?'':' / '+n],['Score',M.score,'']].concat(safe()?[]:[['Shields left',Math.max(0,M.shields),'']]),rank:boss?(M.shields>=5?'S':M.shields>=3?'A':M.shields>=2?'B':'C'):pct>=1?'S':pct>=.85?'A':pct>=.6?'B':'C',stars:stN,story:cut}).then(fin)}
 function onNext(){if(!M)return;if(M.phase==='over'){if(!M.pool){showView('map');return goTop()}return startMission(M.kind,M.ch)}
  if(isBoss()?M.hp<=0:M.i>=M.qs.length-1)return debrief();M.i++;nextQ();goTop();setTimeout(()=>{const e=$('ansIn');if(e&&!matchMedia('(max-width:700px)').matches)e.focus({preventScroll:true})},300)}
 function hint(){if(state.done||!state.q)return;state.hold=Math.max(state.hold,6);$('hintBox').innerHTML='💡 <span class="bank">'+(state.q.hint||'Cross out the choices you know are wrong, then compare what is left.')+'</span> <button class="linkbtn" onclick="openVideo()">🎥 Watch Dr. Dan</button>'+methodCard(state.q);$('hintBox').className='hintbox on'}
@@ -935,8 +992,8 @@ function revealFb(){if(!window.ddView||!$('fb').innerHTML)return;const nb=$('nex
 $('checkBtn').onclick=fire;$('hintBtn').onclick=hint;$('showBtn').onclick=()=>{if(!state.done&&state.q&&M.phase==='play')finish(true)};$('nextBottom').onclick=onNext;
 {let armed=0;$('mapBtn').onclick=()=>{const mid=M&&M.phase==='play'&&M.i>0;if(mid&&!armed){$('mapBtn').textContent='Tap again to leave';armed=setTimeout(()=>{armed=0;$('mapBtn').textContent='↩ Map'},3500);return}clearTimeout(armed);armed=0;$('mapBtn').textContent='↩ Map';token++;if(M)M.phase='done';showView('map');goTop()}}
 {let armed=0;$('resetBtn').onclick=()=>{if(!armed){$('resetBtn').textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;$('resetBtn').textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;J=jBlank();const keep={sound:S.sound,calm:S.calm,music:S.music,easy:S.easy,lb:S.lb,wk:S.wk,goal:S.goal,pn:S.pn,team:S.team};S=Object.assign(sBlank(),keep);save();try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}$('resetBtn').textContent='Reset progress';renderJ();if(view==='map')buildMap()}}
-function toggles(){$('soundBtn').textContent=S.sound?'🔊 Sound on':'🔇 Sound off';$('soundBtn').setAttribute('aria-pressed',!!S.sound);$('calmBtn').textContent=S.calm?'🐢 Timer off':'⏱ Timer on';$('calmBtn').setAttribute('aria-pressed',!!S.calm);$('musicBtn').textContent=S.music?'🎵 Music on':'🎵 Music off';$('musicBtn').setAttribute('aria-pressed',!!S.music);$('easyBtn').textContent=S.easy?'♿ Support on':'♿ Support off';$('easyBtn').setAttribute('aria-pressed',!!S.easy)}
-$('musicBtn').onclick=()=>{S.music=!S.music;save();toggles();MUSIC.sync();if(S.music&&!S.sound)toast('Turn the sound on to hear the music.')};$('fzBtn').onclick=useFreeze;$('scBtn').onclick=useScan;$('journey').addEventListener('toggle',()=>{if($('journey').open)loadSkills()});
+function toggles(){$('soundBtn').textContent=S.sound?'🔊 Sound on':'🔇 Sound off';$('soundBtn').setAttribute('aria-pressed',!!S.sound);$('calmBtn').textContent=S.calm?'🐢 Timer off':'⏱ Timer on';$('calmBtn').setAttribute('aria-pressed',!!S.calm);$('musicBtn').textContent=S.music==='calm'?'🎵 Music: calm':S.music?'🎵 Music: retro':'🎵 Music off';$('cineBtn').textContent=S.cine!==false?'🎬 Scenes on':'🎬 Scenes off';$('cineBtn').setAttribute('aria-pressed',S.cine!==false);$('musicBtn').setAttribute('aria-pressed',!!S.music);$('easyBtn').textContent=S.easy?'♿ Support on':'♿ Support off';$('easyBtn').setAttribute('aria-pressed',!!S.easy)}
+$('musicBtn').onclick=()=>{S.music=S.music==='calm'?false:S.music?'calm':true;save();toggles();MUSIC.sync();if(S.music&&!S.sound)toast('Turn the sound on to hear the music.');else toast(S.music==='calm'?'Calm music: soft and slow.':S.music?'Retro music: chiptune.':'Music off.')};$('cineBtn').onclick=()=>{S.cine=S.cine===false;save();toggles();toast(S.cine?'Scenes on: title screen, travel and results screens.':'Scenes off: straight to the questions.')};$('fzBtn').onclick=useFreeze;$('scBtn').onclick=useScan;$('journey').addEventListener('toggle',()=>{if($('journey').open)loadSkills()});
 $('boardPanel').addEventListener('toggle',()=>{if($('boardPanel').open){renderBoard();lbSync(false)}});renderBoard();if(S.lb&&S.lb.c&&S.lb.sent!==S.lb.xp)lbSync(false);
 if(LB.teach){$('boardPanel').open=true;const show=()=>{if(window.ddView)ddView.reveal($('boardPanel'),{block:'start'})};teachLoad().then(()=>{if(document.readyState==='complete')show();else addEventListener('load',show)})}
 if(params.get('dsps')==='1'&&!S.easy){S.easy=true;S.calm=true;save()}easyApply();
@@ -953,7 +1010,8 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||view!
 
 /* ============================ THE SKY (canvas) ============================ */
 const ACOL=['#e0675a','#3f94c9','#2f9c8b','#d79a1c','#8a63c9'];
-const sky=$('sky'),cx=sky.getContext('2d');let raf=0;
+const sky=$('sky');let cx=sky.getContext('2d'),raf=0;   /* cx is swapped for a moment when the cutscene screen draws a sprite */
+const TAUNTS=['You will never sort these out!','Order is overrated!','Let’s see you balance this!','My Scramblers never lose!','Nothing adds up anymore!'];
 const G={w:300,h:200,dpr:1,t:0,last:0,stars:[],al:[],parts:[],pops:[],beam:null,ship:{x:.5,tx:.5},warp:0,flash:0,shake:0,bossHit:0,bossDead:0,rings:[],shoot:null,bg:null,bgKey:'',hz:null};
 for(let i=0;i<70;i++)G.stars.push({x:Math.random(),y:Math.random(),z:.3+Math.random()*.7,ph:Math.random()*6});
 function size(){const r=sky.getBoundingClientRect();if(!r.width)return;G.dpr=Math.min(2,window.devicePixelRatio||1);G.w=r.width;G.h=r.height;sky.width=Math.round(r.width*G.dpr);sky.height=Math.round(r.height*G.dpr)}
@@ -961,14 +1019,14 @@ addEventListener('resize',()=>{if(view==='mission')size()});
 const shade=(hex,a)=>{const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,v+a));return 'rgb('+f(n>>16)+','+f(n>>8&255)+','+f(n&255)+')'};
 const shipY=()=>G.h-34,topY=()=>isBoss()?G.h*.5:Math.max(G.h*.2,46),alY=()=>topY()+(shipY()-52-topY())*(state.done?Math.min(state.p,1):state.p),alS=n=>Math.max(13,Math.min(22,G.w/n*.2,G.h*.1));
 function boom(x,y,col,n){if(!RM)G.rings.push({x,y,t:0,col:'#fff7c2',r:(n||18)*4},{x,y,t:-.08,col,r:(n||18)*2.6});for(let i=0;i<(RM?0:n||18);i++){const a=Math.random()*6.28,v=40+Math.random()*140;G.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,life:.5+Math.random()*.5,col:i%3?col:'#fff7c2',r:2+Math.random()*3})}}
-function step(dt){G.t+=dt;G.ship.x+=(G.ship.tx-G.ship.x)*Math.min(1,dt*12);G.flash=Math.max(0,G.flash-dt*2.2);G.shake=Math.max(0,G.shake-dt*1.6);G.bossHit=Math.max(0,G.bossHit-dt*2);
+function step(dt){G.t+=dt;G.ship.x+=(G.ship.tx-G.ship.x)*Math.min(1,dt*12);G.flash=Math.max(0,G.flash-dt*2.2);G.shake=Math.max(0,G.shake-dt*1.6);G.bossHit=Math.max(0,G.bossHit-dt*2);G.recoil=Math.max(0,(G.recoil||0)-dt*6);G.warn=Math.max(0,(G.warn||0)-dt);if(G.combo){G.combo.t+=dt;if(G.combo.t>1.3)G.combo=null}
  if(G.bossDead){G.bossDead+=dt;if(G.bossDead<1.6&&Math.random()<.35)boom(G.w*(.3+Math.random()*.4),G.h*(.08+Math.random()*.3),pick(['#c98cf0','#ffe36b','#ff8a7a']),10)}
- if(M&&M.phase==='play'&&state.q&&!state.done){if(state.hold>0)state.hold-=dt;else if(!S.calm&&!RM&&!safe()&&!state.frozen&&!document.hidden){state.p+=dt/state.dur;if(state.p>=1)landed()}}
+ if(M&&M.phase==='play'&&state.q&&!state.done){if(state.hold>0)state.hold-=dt;else if(!S.calm&&!RM&&!safe()&&!state.frozen&&!document.hidden&&!(CINE&&CINE.on)){state.p+=dt/state.dur;if(state.p>=1)landed()}}
  const b=G.beam;if(b){b.t+=dt;const a=G.al[b.i];if(!b.hit&&b.t>.12&&a){b.hit=true;const x=a.x*G.w,y=alY();
    if(b.ok){boom(x,y,a.col,a.big?34:20);SFX.boom();a.st='dead';G.al.forEach(o=>{if(o!==a&&o.st!=='dead')o.st='flee'});G.pops.push({x:a.x,y:y/G.h,t:0,txt:'💥',col:'#fff'})}
-   else{a.st='wrong';a.t=0}}
+   else{a.st='wrong';a.t=0;G.shake=Math.max(G.shake,.3)}}
   if(b.t>.3)G.beam=null}
- G.al.forEach(a=>{a.t+=dt;if(a.st==='flee')a.dy-=dt*(180+a.i*30);if(a.big&&a.st==='wrong'&&a.t>.9&&!state.done)a.st='live'});   /* a typed-answer Scrambler shakes off a miss so you can try again */
+ G.al.forEach(a=>{a.t+=dt;a.e=(a.e||0)+dt;if(a.st==='flee')a.dy-=dt*(180+a.i*30);if(a.big&&a.st==='wrong'&&a.t>.9&&!state.done)a.st='live'});   /* a typed-answer Scrambler shakes off a miss so you can try again */
  G.rings=G.rings.filter(q=>{q.t+=dt;return q.t<.45});
  if(!RM){if(G.shoot){G.shoot.t+=dt;if(G.shoot.t>.7)G.shoot=null}else if(Math.random()<dt*.1)G.shoot={x:Math.random()*.6,y:Math.random()*.25,t:0};
   /* engine sparks */if(G.parts.length<140&&Math.random()<.5)G.parts.push({x:G.ship.x*G.w+(Math.random()-.5)*7,y:shipY()+14,vx:(Math.random()-.5)*16,vy:50+Math.random()*50,t:0,life:.3+Math.random()*.2,col:Math.random()<.5?'#ffd27a':'#ff9c5a',r:1.8,trail:1})}
@@ -1076,26 +1134,123 @@ function draw(){const w=G.w,h=G.h,boss=isBoss();cx.setTransform(G.dpr,0,0,G.dpr,
  if(boss)drawBoss();
  if(G.warp){const im=M&&(boss||M.p)?pimg(boss?'mode-boss':'planet-'+M.p.ch):null,has=im&&im.complete&&im.naturalWidth>0;if(has){const sz=Math.min(h*.46,120),py=h*.44+(RM?0:Math.sin(G.t*2)*3);cx.drawImage(im,w/2-sz/2,py-sz/2,sz,sz)}cx.fillStyle='#ffffffd9';cx.font='800 16px system-ui,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('Scanning for Scramblers…',w/2,has?h*.1:h*.36)}
  /* danger line */if(M&&M.phase==='play'&&state.q&&!state.done&&!S.calm&&!safe()&&!state.frozen&&!RM){cx.strokeStyle=state.p>.75?'#ff6b5e':'#ffffff40';cx.lineWidth=1.5;cx.setLineDash([4,6]);cx.beginPath();cx.moveTo(8,shipY()-40);cx.lineTo(w-8,shipY()-40);cx.stroke();cx.setLineDash([])}
- const n=G.al.length,s=alS(n),ay=alY();G.al.forEach(a=>drawAlien(a,a.x*w,ay,(a.big?s*1.5:s)*(a.cap?1.12:1),state.sel===a.i&&!state.done));
+ const n=G.al.length,s=alS(n),ay=alY();G.al.forEach(a=>{const e=RM?1:Math.min(1,Math.max(0,((a.e||0)-a.i*.07)/.38));   /* each Scrambler drops in from the top, one after the other */
+  drawAlien(a,a.x*w,ay-(1-e)*(1-e)*(ay+50),(a.big?s*1.5:s)*(a.cap?1.12:1),state.sel===a.i&&!state.done)});
  const sx=G.ship.x*w,sy=shipY(),u=Math.min(15,h*.075);
  if(G.beam&&G.al[G.beam.i]){const a=G.al[G.beam.i],k=Math.min(1,G.beam.t/.12),col=G.beam.ok?gear(LASERS,'laser')[3]:'#ffe36b',y0=sy-u*1.6,bx=sx+(a.x*w-sx)*k,by=y0+(ay-y0)*k;cx.lineCap='round';
   [[11,hexA(col,.28),0],[4.5,col,12],[1.6,'#ffffff',0]].forEach(([lw,c,blur])=>{cx.strokeStyle=c;cx.lineWidth=lw;cx.shadowColor=col;cx.shadowBlur=blur;cx.beginPath();cx.moveTo(sx,y0);cx.lineTo(bx,by);cx.stroke()});cx.shadowBlur=0;
   /* muzzle flash */cx.globalAlpha=Math.max(0,1-G.beam.t/.3);cx.fillStyle='#fff';cx.beginPath();cx.arc(sx,y0,4+6*(1-G.beam.t/.3),0,7);cx.fill();cx.globalAlpha=1}
  G.rings.forEach(q=>{if(q.t<0)return;const k=q.t/.45;cx.globalAlpha=Math.max(0,1-k);cx.strokeStyle=q.col;cx.lineWidth=3.5*(1-k)+.5;cx.beginPath();cx.arc(q.x,q.y,8+k*q.r,0,7);cx.stroke()});
  G.parts.forEach(q=>{cx.globalAlpha=Math.max(0,1-q.t/q.life);cx.fillStyle=q.col;cx.beginPath();cx.arc(q.x,q.y,q.r*(q.trail?1-q.t/q.life*.6:1),0,7);cx.fill()});cx.globalAlpha=1;
- drawShip(sx,sy,u);
+ drawShip(sx,sy+(RM?0:(G.recoil||0)*5),u);
  G.pops.forEach(q=>{cx.globalAlpha=Math.max(0,1-q.t/1.1);cx.fillStyle=q.col;cx.font='900 18px system-ui,sans-serif';cx.textAlign='center';cx.fillText(q.txt,q.x*w,q.y*h-q.t*34)});cx.globalAlpha=1;
+ if(G.combo&&!RM){const c=G.combo,k=Math.min(1,c.t/.18),sc=1.7-.7*k,t=c.n+' HIT COMBO!';cx.save();cx.globalAlpha=c.t>1?Math.max(0,1-(c.t-1)/.3):1;cx.translate(w/2,h*.17);cx.scale(sc,sc);cx.rotate(-.05);cx.font='900 '+Math.min(30,w*.074)+'px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';cx.lineWidth=6;cx.strokeStyle='#1b2a8a';cx.fillStyle=['#ffe36b','#8ff5e2','#ffb0cf'][Math.floor(G.t*10)%3];cx.strokeText(t,0,0);cx.fillText(t,0,0);cx.restore()}
+ if(G.warn>0){const k=Math.min(1,G.warn*3,(2.4-G.warn)*5),bh=Math.max(54,h*.27),by=h*.3,mono='ui-monospace,Menlo,Consolas,monospace';cx.save();cx.globalAlpha=k;cx.fillStyle='rgba(150,12,34,.9)';cx.fillRect(0,by,w,bh);
+  for(let x=-40+(RM?0:(G.t*60)%40);x<w+40;x+=40){cx.fillStyle='#ffd21f';[by,by+bh-6].forEach(y=>{cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+20,y);cx.lineTo(x+10,y+6);cx.lineTo(x-10,y+6);cx.closePath();cx.fill()})}
+  cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle=RM||Math.floor(G.t*5)%2?'#fff':'#ffd21f';cx.font='900 '+Math.min(26,w*.065)+'px '+mono;cx.fillText('⚠ WARNING ⚠',w/2,by+bh*.34);cx.fillStyle='#fff';cx.font='800 '+Math.min(15,w*.04)+'px '+mono;cx.fillText(String(G.warnTxt||'').toUpperCase()+' APPROACHING',w/2,by+bh*.62);
+  if(G.taunt){cx.font='italic 700 '+Math.min(13,w*.035)+'px system-ui,sans-serif';cx.fillStyle='#ffe9a8';cx.fillText('“'+G.taunt+'”',w/2,by+bh*.84)}cx.restore()}
  cx.restore();if(G.flash>0){cx.fillStyle='rgba(255,90,80,'+(G.flash*.22)+')';cx.fillRect(0,0,w,h)}}
 function frame(ts){if(view!=='mission'){raf=0;return}const dt=Math.min(.05,((ts-G.last)/1000)||0);G.last=ts;try{step(dt);draw()}catch(e){console.error(e)}raf=requestAnimationFrame(frame)}
 /* tap a Scrambler in the sky to aim at it */
 sky.addEventListener('click',e=>{if(!state.q||state.done||state.q.type!=='mc')return;const r=sky.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;let best=-1,d=9;G.al.forEach(a=>{const k=Math.abs(a.x-x);if(k<d&&a.st==='live'){d=k;best=a.i}});if(best>=0&&d<.5/G.al.length+.02)aim(best,true)});
+
+/* ============================ THE SCREEN (title, cutscenes, travel, results) ============================
+   🎬 Pass one of the retro look. One dark "screen" sits where the map and the mission go, and plays:
+   the title screen (once per page load), the opening cutscene (once ever), a planet-travel card before a mission,
+   and a tallying results screen after one. Every scene ends on a tap, and 🎬 Scenes off (or Support mode,
+   reduced motion, a deep link's first load) skips them all. Nothing here changes scoring. */
+CINE=(()=>{const sec=$('cine'),scr=$('cScreen'),lay=$('cLayer'),box=$('cBox'),sk=$('cSky'),k2=sk.getContext('2d'),skipB=$('cSkip'),SKIP={},api={on:false,music:''};
+ let on=false,rafc=0,res=null,typing=null,skipped=false,auto=false,warp=0,last=0,W=300,H=200,idleT=0;const st=[],spr={};for(let i=0;i<90;i++)st.push({x:Math.random(),y:Math.random(),z:.25+Math.random()*.75});
+ const can=api.can=()=>S.cine!==false&&!S.easy&&!RM&&!LB.teach&&!params.has('present')&&params.get('cine')!=='0';
+ function fit(){const r=scr.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;const d=Math.min(2,window.devicePixelRatio||1);sk.width=Math.round(W*d);sk.height=Math.round(H*d);k2.setTransform(d,0,0,d,0,0);scr.style.setProperty('--u',(W/100)+'px')}
+ function loop(ts){if(!on){rafc=0;return}const dt=Math.min(.05,(ts-last)/1000||0);last=ts;k2.fillStyle='#070a24';k2.fillRect(0,0,W,H);
+  st.forEach(s=>{s.x-=dt*(.012+warp*.9)*s.z;if(s.x<0){s.x+=1;s.y=Math.random()}const x=s.x*W,y=s.y*H;k2.globalAlpha=.45+s.z*.55;k2.fillStyle=s.z>.85?'#ffe9a8':'#fff';if(warp>.05)k2.fillRect(x,y,8+warp*60*s.z,1.6);else k2.fillRect(x,y,s.z*2.2,s.z*2.2)});k2.globalAlpha=1;rafc=requestAnimationFrame(loop)}
+ function show(v){on=api.on=v;sec.classList.toggle('hidden',!v);sec.parentElement.classList.toggle('cine-on',v);if(v){fit();if(!rafc){last=0;rafc=requestAnimationFrame(loop)}}else{lay.innerHTML='';box.classList.add('hidden');api.music='';warp=0;if(view==='mission'){size();if(!raf)raf=requestAnimationFrame(frame)}}MUSIC.sync()}
+ const put=(cls,css,html)=>{const e=document.createElement('div');e.className=cls||'';e.style.cssText=css||'';e.innerHTML=html||'';lay.appendChild(e);return e},clear=()=>{lay.innerHTML='';box.classList.add('hidden')};
+ const tune=k=>{api.music=k;MUSIC.sync()};
+ /* a beat: ends after ms or on a tap (resolves true when tapped) */
+ function wait(ms){if(skipped)return Promise.reject(SKIP);return new Promise((ok,no)=>{const t=setTimeout(()=>done(false),ms);function done(tapped){clearTimeout(t);res=null;skipped?no(SKIP):ok(tapped)}res=()=>done(true)})}
+ /* a line of dialogue, typed out letter by letter. A tap finishes the line; the next tap goes on. */
+ function say(who,por,text){if(skipped)return Promise.reject(SKIP);box.classList.remove('hidden','more');$('cWho').textContent=who;const im=$('cPor');im.classList.toggle('hidden',!por);if(por)im.src='assets/'+por+'.webp';
+  const p=$('cTxt');p.innerHTML='<span></span><span style="visibility:hidden"></span>';const a=p.firstChild,b=p.lastChild,ch=Array.from(text);let n=0;b.textContent=text;
+  return new Promise((ok,no)=>{let iv=0,at=0;const end=()=>{clearInterval(iv);clearTimeout(at);typing=null;res=null;skipped?no(SKIP):ok()},
+    full=()=>{clearInterval(iv);a.textContent=text;b.textContent='';typing=null;box.classList.add('more');res=end;if(auto)at=setTimeout(end,1500+text.length*40)};
+   typing=full;res=null;iv=setInterval(()=>{if(skipped)return end();n=Math.min(ch.length,n+1);a.textContent=ch.slice(0,n).join('');b.textContent=ch.slice(n).join('');if(n%2===0&&ch[n-1]!==' ')SFX.blip();if(n>=ch.length)full()},30)})}
+ function skip(){if(!on)return;skipped=true;if(res){const r=res;res=null;r()}}
+ function tap(){idleT=Date.now();if(!on)return;if(auto)return skip();if(typing)return typing();if(res){const r=res;res=null;r()}}
+ scr.addEventListener('click',e=>{if(e.target===skipB){SFX.pick();return skip()}tap()});
+ document.addEventListener('keydown',e=>{if(!on||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape'&&!skipB.classList.contains('hidden')){e.preventDefault();skip()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}},true);
+ addEventListener('resize',()=>{if(on)fit()});
+ async function run(music,canSkip,top,fn){if(on)return;skipped=false;auto=false;clear();api.music=music;skipB.classList.toggle('hidden',!canSkip);show(true);if(top)goTop();try{await fn()}catch(e){if(e!==SKIP)console.error(e)}auto=false;clear();show(false);goTop()}
+ /* the game's own ship and Scramblers, drawn once into small pictures */
+ function sprite(key,w,h,fn){if(spr[key])return spr[key];const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const old=cx;cx=c.getContext('2d');cx.scale(2,2);try{fn()}catch(e){console.error(e)}cx=old;return spr[key]=c.toDataURL()}
+ const alienSpr=i=>sprite('a'+i,64,64,()=>drawAlien({i,ph:i*1.3,col:ACOL[i%5],big:false,cap:0,st:'live',t:9,dy:0,e:9},32,34,15,false)),shipSpr=()=>sprite('s'+S.ship+S.flame,64,84,()=>drawShip(32,40,15));
+ const pic=(src,css)=>`<img src="${src}" alt="" style="${css||''}" onerror="this.remove()">`;
+
+ function titleScreen(){clear();warp=0;const n=freed();
+  [[3,4,9,21,7],[9,76,14,16,9],[12,83,33,11,8]].forEach(([c,l,t,w,d])=>put('',`left:${l}%;top:${t}%;width:${w}%;opacity:.92;animation:cbob ${d}s ease-in-out infinite`,pic('assets/planet-'+c+'.webp')));
+  put('',`left:44%;top:34%;width:11%;animation:cfly 11s linear infinite`,pic(shipSpr(),'transform:rotate(-90deg)'));
+  put('',`left:39%;top:5%;width:22%;animation:cdrop .9s both`,pic('assets/logo.webp','animation:cbob 3s ease-in-out infinite'));
+  put('cmid cpix',`top:46%;font-size:calc(var(--u)*8.2);color:#ffe36b;animation:cpop .6s .7s both`,'Mole-ky Way!');
+  put('cmid cmono',`top:61%;font-size:max(10px,calc(var(--u)*2.3));color:#9fd4ff;animation:cfade .6s 1.2s both`,'A CHEM 3A space adventure');
+  put('cmid',`top:69%;animation:cfade .4s 1.6s both`,`<button type="button" class="cstart" id="cStart">▶ ${J.xp||n?'Continue':'Press Start'}</button>`);
+  put('cmid cmono',`bottom:4%;font-size:max(10px,calc(var(--u)*1.9));letter-spacing:.08em;color:#ffffffb0`,`${esc(rankOf())} · ${n} of 14 planets free · ${J.xp} XP<br>ItsDrDan · CHEM 3A`);
+  return new Promise(ok=>{let over=false;const iv=setInterval(()=>{if(Date.now()-idleT>18000)fin('idle')},1000);function fin(r){if(over)return;over=true;clearInterval(iv);res=null;if(r==='start')SFX.start();ok(r)}idleT=Date.now();res=()=>fin('start')})}
+ /* the opening story (also the demo that plays when the title screen is left alone) */
+ async function intro(){clear();warp=.02;tune('story');
+  const pl=[1,4,7,10,13].map((c,i)=>put('',`left:${5+i*18.5}%;top:${[26,10,22,8,25][i]}%;width:15%;animation:cfade .8s ${i*.15}s both;transition:filter 1.2s`,pic('assets/planet-'+c+'.webp',`animation:cbob ${6+i}s ease-in-out infinite`)));
+  await say('The Mole-ky Way','','Fourteen planets. Each one runs on a rule of chemistry.');
+  const boss=put('',`left:36%;top:3%;width:28%;animation:cint .7s both`,pic('assets/mode-boss.webp','animation:cbob 2.4s ease-in-out infinite'));
+  tune('boss');SFX.alarm();scr.classList.add('shake');setTimeout(()=>scr.classList.remove('shake'),520);
+  await say('Lord Entropy','mode-boss','Rules? Order? How dull. Scramblers… mix up everything!');
+  pl.forEach(e=>e.style.filter='grayscale(1) brightness(.55)');
+  const sw=[];for(let i=0;i<7;i++)sw.push(put('',`left:45%;top:${6+i*8}%;width:${8+i%3*2}%;animation:cfly ${2.8+i*.4}s ${i*.25}s linear infinite both`,pic(alienSpr(i),'animation:cbob .7s ease-in-out infinite')));
+  await say('The Mole-ky Way','','The Scramblers mixed up the units, the atoms and the formulas. Nothing works the way it should.');
+  sw.forEach(e=>e.remove());boss.remove();tune('story');
+  const ship=put('',`left:42%;top:36%;width:15%;animation:cinb .9s both`,pic(shipSpr(),'animation:cbob 1.6s ease-in-out infinite'));
+  await say('Mission Control','logo','Pilot, you still know the chemistry. Find the Scrambler carrying the right answer, then fire!');
+  box.classList.add('hidden');warp=1;SFX.warp();ship.style.animation='cup .9s ease-in both';
+  put('cmid cpix',`top:36%;font-size:calc(var(--u)*6.6);color:#ffe36b;animation:cpop .5s .5s both`,'Free the 14 planets!');await wait(2300)}
+ /* page load: title screen, then the opening story the first time */
+ api.boot=async()=>{if(!can())return;const app=document.querySelector('.app');app.classList.add('boot');await run('title',false,false,async()=>{for(;;){const r=await titleScreen();if(r==='start')break;auto=true;skipped=false;try{await intro()}catch(e){if(e!==SKIP)throw e}auto=false;skipped=false}
+   if(!(S.cut||{}).intro){skipB.classList.remove('hidden');await intro()}});S.cut=S.cut||{};if(!S.cut.intro){S.cut.intro=1;save()}app.classList.remove('boot');goTop();const m=$('mapCard');m.classList.remove('cin');void m.offsetWidth;m.classList.add('cin')};
+ api.replay=()=>run('story',true,true,intro);
+ /* planet travel: the ship warps in, the planet slides up and a title card names the chapter. Covers the question download. */
+ api.travel=(kind,ch)=>{const p=planet(ch),quick=()=>new Promise(r=>setTimeout(r,RM?0:1200));if(!can()||on)return quick();
+  const T={planet:p&&['Chapter '+p.ch,p.name,p.title],defend:p&&['Red alert · Chapter '+p.ch,p.name,'The Scramblers are back'],ace:p&&['Ace run · Chapter '+p.ch,p.name,'The hardest questions'],boss:['Final battle','Lord Entropy','All 14 chapters'],
+   exam:['Exam battle','General Disorder',examFinal()?'All 14 chapters':'Chapters '+chList(S.exam)],daily:['Daily Mission','Patrol',DAILY_N+' Scramblers from your planets'],school:['Flight School','Training run','No timer, no damage']}[kind];if(!T)return quick();
+  const boss=kind==='boss'||kind==='exam',dest=kind==='boss'?'mode-boss':p?'planet-'+p.ch:kind==='school'?'mode-school':'';
+  return run(boss?'boss':'fly',false,false,async()=>{warp=1;SFX.warp();
+   put('',`left:9%;top:50%;width:13%;animation:cinl .5s ease-out both`,pic(shipSpr(),'transform:rotate(90deg)'));
+   if(dest)put('',`right:7%;top:36%;width:28%;animation:cinr 1.5s cubic-bezier(.2,.8,.3,1) both`,pic('assets/'+dest+'.webp','animation:cbob 3s ease-in-out infinite'));
+   put('cmid cmono',`top:7%;font-size:max(11px,calc(var(--u)*2.6));color:#9fd4ff;animation:cinl .4s .25s both`,esc(T[0]));
+   put('cmid cpix',`top:14%;font-size:calc(var(--u)*${T[1].length>11?6.2:8});color:${boss?'#ff8a7a':'#ffe36b'};animation:cpop .45s .6s both`,esc(T[1]));
+   put('cmid',`bottom:6%;font-weight:800;font-size:max(13px,calc(var(--u)*2.8));animation:cfade .5s 1s both`,esc(T[2]));
+   if(boss){SFX.alarm();scr.classList.add('shake');setTimeout(()=>scr.classList.remove('shake'),520)}
+   if(await wait(1500))return;warp=.15;await wait(1200);
+   if(kind==='boss'&&!(S.cut||{}).boss){S.cut=S.cut||{};S.cut.boss=1;save();await say('Lord Entropy','mode-boss','So the little pilot made it this far. Every chapter at once, then. Try to keep order now!')}})};
+ /* results: the numbers count up, a rank letter stamps in, then (first time) the planet's story scene */
+ api.results=d=>{if(!can()||on)return Promise.resolve();return run('title',false,true,async()=>{warp=.04;let fast=false;
+   put('cmid cpix',`top:6%;font-size:calc(var(--u)*6.2);color:#ffe36b;animation:cdrop .6s both`,esc(d.title));if(d.sub)put('cmid cmono',`top:17%;font-size:max(11px,calc(var(--u)*2.4));color:#9fd4ff;animation:cfade .5s .4s both`,esc(d.sub));
+   if(await wait(650))fast=true;
+   for(let i=0;i<d.rows.length;i++){const [label,v,suf]=d.rows[i],e=put('crow',`top:${29+i*11}%;animation:cinl .25s both`,`<span>${label}</span><b>0${suf||''}</b>`),b=e.lastChild,steps=Math.min(22,Math.max(1,v));
+    for(let s=1;s<=steps&&!fast;s++){b.textContent=Math.round(v*s/steps).toLocaleString()+(suf||'');SFX.tick();if(await wait(42))fast=true}b.textContent=Number(v).toLocaleString()+(suf||'');if(!fast&&await wait(220))fast=true}
+   put('crank',`animation:cpop .5s both`,`<small>Rank</small><b class="cpix" style="color:${{S:'#ffe36b',A:'#8ff5e2',B:'#9fd4ff',C:'#ffb0cf'}[d.rank]}">${d.rank}</b>`);SFX.stamp();scr.classList.add('shake');setTimeout(()=>scr.classList.remove('shake'),520);
+   if(d.stars){if(!fast&&await wait(500))fast=true;for(let i=0;i<3;i++){put('cstar'+(i<d.stars?'':' off'),`left:${7+i*13}%;top:66%;animation:cpop .4s both`,'★');if(i<d.stars)SFX.stamp();if(!fast&&await wait(330))fast=true}}
+   put('cmid cmono',`bottom:4%;font-size:max(11px,calc(var(--u)*2.3));animation:cblink 1.1s steps(2) infinite`,'▼ Tap to continue');await wait(300);await wait(120000);
+   if(d.story&&STORY[d.story]){clear();warp=0;tune('story');const p=planet(+d.story);
+    if(STORY_ART.indexOf(String(d.story))>=0)put('',`left:0;top:0;width:100%;height:100%;overflow:hidden`,pic('assets/story-'+d.story+'.webp','width:100%;height:100%;object-fit:cover;animation:cken 16s ease-out both'));
+    await say(p?'Chapter '+p.ch+' · '+p.name:'The Mole-ky Way','',STORY[d.story]);await wait(150)}})};
+ return api})();
 
 /* ---------- start ---------- */
 toggles();renderJ();buildMap();video();
 {const ex=[];String(params.get('exam')||'').split(',').forEach(t=>{const m=t.match(/^(\d+)(?:-(\d+))?$/);if(m)for(let c=+m[1];c<=+(m[2]||m[1])&&c<=99;c++)if(planet(c)&&ex.indexOf(c)<0)ex.push(c)});
  const dp=+params.get('planet')||+params.get('ch'),da=+params.get('ace'),dk=/^[\w.\-]{2,60}$/.test(params.get('drill')||'')?params.get('drill'):'',go=()=>{if(dk)startDrill(dk);else if(da&&planet(da))startMission('ace',da);else if(dp&&planet(dp))startMission('planet',dp);else if(params.get('boss')==='1')startMission('boss',0);else if(params.get('school')==='1')startMission('school',0);else if(params.get('daily')==='1')startMission('daily',0);else if(ex.length){S.exam=ex;save();startMission('exam',0)}};if(dp||da||dk||params.get('boss')||params.get('school')||params.get('daily')||ex.length)addEventListener('load',go)}
 /* First-time tour (tour.v2.js): runs once for a new student, never in a small frame; 🧭 Tour replays it. */
-if(window.ddTour)ddTour.init({id:'molekyway',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.xp&&!J.correct&&!S.school&&!params.get('planet')&&!params.get('ch')&&!params.get('boss')&&!params.get('school')&&!params.get('daily')&&!params.get('exam')&&!params.get('ace')&&!params.get('teach')&&!params.get('drill')});   /* never over a deep link: the mission is already running */
+const tourInit=()=>{if(window.ddTour)ddTour.init({id:'molekyway',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.xp&&!J.correct&&!S.school&&!params.get('planet')&&!params.get('ch')&&!params.get('boss')&&!params.get('school')&&!params.get('daily')&&!params.get('exam')&&!params.get('ace')&&!params.get('teach')&&!params.get('drill')})};
+/* 🎬 a plain visit opens on the title screen (and the opening story the first time); a deep link goes straight to its mission. The tour waits for the map. */
+if(['planet','ch','ace','drill','boss','school','daily','exam','teach'].some(k=>params.get(k))||!CINE.can())tourInit();else CINE.boot().then(tourInit,tourInit);   /* never over a deep link: the mission is already running */
 /* 📺 Present to class (present.js): ?present or Shift+P sends multiple-choice questions to the Final Boss Class Game (c[0] is the right answer, x[i] says why c[i] is wrong). */
 function cgpMake(n){const all=[].concat.apply([],Object.keys(POOLS).map(k=>POOLS[k])).concat((window.BANK_SNAPSHOT&&BANK_SNAPSHOT.items)||[]),seen=new Set(),out=[];
  for(const q of shuf(all)){if(out.length>=n)break;if(q.type!=='mc'||q.choices.length<4||seen.has(q.id))continue;seen.add(q.id);const H=q.html||{},ix=q.choices.map((c,i)=>i).filter(i=>q.choices[i]!==q.answer),w3=shuf(ix).slice(0,3),k=q.choices.indexOf(q.answer),C=i=>(H.choices&&H.choices[i])||q.choices[i],W=i=>(H.why&&H.why[i])||(q.why&&q.why[i])||'';
