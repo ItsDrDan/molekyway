@@ -154,6 +154,16 @@ Full character, **transparent background**, at least **1024 × 1024**, drawn fro
 65. **Entropy's storm:** the same view with a purple storm cloud swirling in from one corner and small bits of scrambled shapes caught in it. File: `bg-storm.png`
 66. **Home base:** the inside of a round space-station window looking out at a few pastel planets, a control desk edge along the bottom. File: `bg-base.png`
 
+## Images 67–71 (optional): five more map tiles (added for v1.21)
+
+**Status (v1.21): none painted yet.** These five map buttons still show an emoji (Daily Mission borrows a badge). Same **badge style** as images 2–3: round, soft gold ring, navy night sky inside, transparent outside, **no words, letters or numbers**, square PNG at least 1024 × 1024, readable at about 100 px.
+
+67. **Blitz:** the flask rocket streaking left to right at full speed with long speed lines and a stretched flame, and one bright **yellow lightning bolt** behind it. A row of three tiny Scramblers blurs past in the background. File: `mode-blitz.png`
+68. **Daily Mission:** the flask rocket lifting off from a small pastel planet at sunrise: a warm peach and gold glow along the planet's edge, navy sky above, one small flame-shaped spark trailing the rocket. File: `mode-daily.png`
+69. **Rogue Scramblers:** one coral-red Scrambler sneaking away on tiptoe and looking back over its shoulder, caught inside a pale **target ring** (two thin circles and four short tick marks, no cross through the alien). File: `mode-rogue.png`
+70. **Ace Run:** the flask rocket flying through the middle of a large **gold ring** hanging in space, with a small gold star medal on a red, white and blue ribbon in the lower corner. File: `mode-ace.png`
+71. **Exam Prep Battle:** **General Disorder** (image 55: the smaller steel-blue spiky cloud with two yellow eyes and a dented round helmet) glaring from behind a floating blank clipboard with a pencil beside it. The clipboard page has only plain gray lines, no writing. File: `mode-exam.png`
+
 ## When you're done
 
 Put the PNG files in a folder (for example `Desktop/Mole-ky Way art/`) and tell Claude where they are. Claude will crop them, convert them to small `.webp` files, add them to the game and the Study Hub, and check how they look on a phone. A partial set is fine: the game keeps its drawn icons for any picture that is missing.

@@ -13,7 +13,7 @@
     "question bank",
     "boss battle"
   ],
-  "version": "1.21",
+  "version": "1.22",
   "status": "working",
   "provides": [
     {
@@ -27,12 +27,7 @@
       "use": "node tools/build-snapshot.js [questionbank clone] [games clone]; rerun when the Final Boss 3A bank changes"
     },
     {
-      "what": "Rich answer box: a contenteditable box that turns ^ into a live superscript and _ into a live subscript as the student types (10^23, PO4^3-, H_2O), with the caret kept in place; box.value returns plain text for a checker",
-      "where": "index.html (richBox, richFormat, richRead, richHTML, .ansin.rich CSS)",
-      "use": "Make a <div contenteditable> and call richBox(el); read el.value (^ kept, _ dropped) and set el.disabled like an input. Follows the formula editor in Reaction Lab (reactions/index.html formatEditor)."
-    },
-    {
-      "what": "Blitz: a 60-second quick-recall round of one-tap multiple choice with a combo score, and a list of misses with reasons at the end (20 untimed questions when the timer is off)",
+      "what": "Blitz: a 60-second quick-recall round of one-tap multiple choice with a combo score, and a list of misses with reasons at the end (1.5× and 2× extended time; 20 untimed questions when the timer is off)",
       "where": "index.html (startBlitz, bzShow, bzPick, bzEnd, #blitz)",
       "use": "Copy the BZ block; feed it prepared multiple-choice items filtered by bzOK (no calculator, short choices, no figure)."
     }
