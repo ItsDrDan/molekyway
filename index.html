@@ -263,6 +263,8 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 .vwrap{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#222}.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-30px);opacity:0;background:#fff8e6;border:3px solid #f0cf86;border-radius:16px;padding:12px 18px;font-weight:800;pointer-events:none;transition:.3s;z-index:50;max-width:92vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 3s linear forwards;z-index:40;pointer-events:none}@keyframes fall{to{transform:translateY(calc(var(--ddVh,1vh)*105)) rotate(720deg)}}
+/* desktop: a taller play field and slightly larger question text */
+@media(min-width:1001px){#sky{height:clamp(250px,38vh,380px)}.space.tall #sky{height:clamp(290px,44vh,430px)}.prompt{font-size:22px}.opt{font-size:18px;min-height:60px}.options.setup .opt{font-size:17px}.fb,.hintbox{font-size:17px}}
 @media(max-width:1000px){.main{grid-template-columns:1fr;grid-template-areas:"card" "ref" "jour" "board" "vid";grid-template-rows:none}}
 @media(max-width:700px){.app{padding:10px}.hero{padding:12px 14px}.subtitle{display:none}.logo{width:64px;flex-basis:64px}.options{grid-template-columns:1fr}.stats{width:100%}.stat{flex:1;min-width:0}
  .btnrow{grid-template-columns:1fr 1fr}.btnrow .dd-btn{grid-column:1/-1}.toprow h2{font-size:21px}.prompt{font-size:17.5px}#sky{height:176px}.space.tall #sky{height:214px}.card{padding:14px}
@@ -1440,7 +1442,9 @@ function buildMap(){const nb=newbie();document.body.classList.toggle('newbie',nb
   if(k==='boss'&&!bossOpen())return toast('Free all 14 planets first (or tap Open all planets).');
   if(k==='exam'){examOpen=!examOpen;$('examPick').classList.toggle('hidden',!examOpen);b.setAttribute('aria-expanded',examOpen);if(examOpen&&window.ddView)ddView.reveal($('examPick'));return}
   startMission(k==='planet'&&b.dataset.inv?'defend':k,ch||0)})}
-function showView(v){view=v;hush();if(v!=='blitz')bzStop();$('blitz').classList.toggle('hidden',v!=='blitz');$('mapCard').classList.toggle('hidden',v!=='map');$('practice').classList.toggle('hidden',v!=='mission');if(v==='blitz')return;if(v==='mission'){size();if(!raf)raf=requestAnimationFrame(frame)}else{buildMap();video()}}
+/* desktop: the Flight Log is open beside the map and folds away during a mission or Blitz, unless the student opened or closed it themself */
+let jMine=false;function jAuto(v){if(jMine||LB.teach||matchMedia('(max-width:1000px)').matches)return;$('journey').open=v==='map'}
+function showView(v){view=v;hush();if(v!=='blitz')bzStop();$('blitz').classList.toggle('hidden',v!=='blitz');$('mapCard').classList.toggle('hidden',v!=='map');$('practice').classList.toggle('hidden',v!=='mission');jAuto(v);if(v==='blitz')return;if(v==='mission'){size();if(!raf)raf=requestAnimationFrame(frame)}else{buildMap();video()}}
 function goTop(){if(window.ddView){const el=CINE&&CINE.on?$('cine'):view==='map'?$('mapCard'):view==='blitz'?$('blitz'):$('practice');ddView.toQuestion(el,{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion(el,{behavior:'auto'}),250)}}
 function stats(){[['nShield',safe()?'∞':M.shields],['nStreak',M.streak],['nScore',M.score]].forEach(([id,v])=>{const e=$(id);if(e.textContent!==String(v)){e.textContent=v;const p=e.parentElement;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}});
  if(isBoss())$('waves').innerHTML=`<span>👾 ${bossName()}${M.kind==='boss'&&M.ph>1?' · '+(M.ph===2?'Phase 2':'Final phase'):''}</span><div class="hp"><u style="width:${Math.max(0,M.hp)/M.maxHp*100}%"></u></div><span>${Math.max(0,M.hp)} / ${M.maxHp}</span>`;
@@ -1679,7 +1683,7 @@ if(params.get('dsps')==='1'&&!S.easy){S.easy=true;S.calm=true;save()}easyApply()
 $('easyBtn').onclick=()=>{S.easy=!S.easy;if(S.easy)S.calm=true;else hush();save();easyApply();toggles();toast(S.easy?'Support on: larger text, timer off, and a Read aloud button on each question.':'Support off. The timer stays off until you turn it back on.');puShow();if(state.q&&!state.done&&M&&M.phase==='play'){const sb=$('sayBtn');if(S.easy&&!sb&&canSay()){$('qPrompt').insertAdjacentHTML('afterbegin','<button type="button" class="saybtn" id="sayBtn">🔊 Read aloud</button> ');$('sayBtn').onclick=sayQ}else if(!S.easy&&sb)sb.remove()}};
 $('soundBtn').onclick=()=>{S.sound=!S.sound;save();toggles();if(S.sound)SFX.pick();MUSIC.sync()};$('calmBtn').onclick=()=>{S.calm=!S.calm;save();toggles();toast(S.calm?'Timer off: Scramblers wait for you.':'Timer on: Scramblers fly toward your ship.');puShow()};
 $('openAll').onclick=()=>{S.open=!S.open;save();buildMap()};
-if(!LB.teach&&!matchMedia('(max-width:1000px)').matches)$('journey').open=true;
+if(!LB.teach&&!matchMedia('(max-width:1000px)').matches)$('journey').open=view==='map';$('journey').querySelector('summary').addEventListener('click',()=>{jMine=true});
 /* keyboard: 1–5 aims, Enter fires (or goes on once answered) */
 document.addEventListener('keydown',e=>{if(view==='blitz'&&BZ&&!BZ.lock&&/^[1-4]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){bzPick(e.key-1);return}if(e.ctrlKey||e.metaKey||e.altKey||view!=='mission'||!M)return;const t=e.target.tagName;
  if(e.target.id==='ansIn'){if(e.key==='Enter'){e.preventDefault();state.done?onNext():fire()}return}
@@ -1694,7 +1698,7 @@ const sky=$('sky');let cx=sky.getContext('2d'),raf=0;   /* cx is swapped for a m
 const TAUNTS=['You will never sort these out!','Order is overrated!','Let’s see you balance this!','My Scramblers never lose!','Nothing adds up anymore!'];
 const G={w:300,h:200,dpr:1,t:0,last:0,stars:[],al:[],parts:[],pops:[],beam:null,ship:{x:.5,tx:.5},warp:0,flash:0,shake:0,bossHit:0,bossDead:0,rings:[],shoot:null,bg:null,bgKey:'',hz:null};
 for(let i=0;i<70;i++)G.stars.push({x:Math.random(),y:Math.random(),z:.3+Math.random()*.7,ph:Math.random()*6});
-function size(){const r=sky.getBoundingClientRect();if(!r.width)return;G.dpr=Math.min(2,window.devicePixelRatio||1);G.w=r.width;G.h=r.height;sky.width=Math.round(r.width*G.dpr);sky.height=Math.round(r.height*G.dpr)}
+function size(){const r=sky.getBoundingClientRect();if(!r.width)return;/* wide screens: the canvas is taller (CSS), so the whole scene is drawn larger by the same factor. Ship, Scramblers and labels then look the same size they do on a phone, not small in a wide field. */const z=r.width>=620?Math.max(1,Math.min(1.75,r.height/235)):1;G.dpr=Math.min(2,window.devicePixelRatio||1)*z;G.w=r.width/z;G.h=r.height/z;sky.width=Math.round(G.w*G.dpr);sky.height=Math.round(G.h*G.dpr)}
 addEventListener('resize',()=>{if(view==='mission')size()});
 const shade=(hex,a)=>{const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,v+a));return 'rgb('+f(n>>16)+','+f(n>>8&255)+','+f(n&255)+')'};
 const shipY=()=>G.h-34,topY=()=>isBoss()?G.h*.5:Math.max(G.h*.2,46),alY=()=>topY()+(shipY()-52-topY())*(state.done?Math.min(state.p,1):state.p),alS=n=>Math.max(13,Math.min(22,G.w/n*.2,G.h*.1));
