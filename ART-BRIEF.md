@@ -118,6 +118,42 @@ These are **not badges**: no gold ring and no transparency. Each is a wide **120
 50. **Isotopia (lime ringed planet):** a field of softly glowing green crystals, half of them bright and half dim, under an hourglass shape in the sky. File: `story-14.png`
 51. **The ending:** all 14 pastel planets in a tidy curve across the sky, the flask rocket flying past in front, and Lord Entropy as a small, grumpy purple cloud drifting away in the far corner. File: `story-end.png`
 
+## Images 52–66 (optional): portraits, key poses and backdrops for the cutscenes (added for v1.13)
+
+**Status (v1.13): none painted yet.** The cutscenes work without them: the game draws the ship, the Scramblers and Lord Entropy itself, and they blink and move. These pictures would make the scenes look hand-painted. Any part of the set is fine.
+
+Rules for the whole set: same flat cartoon style, clean dark outlines, soft pastel colors, **no words, letters or numbers**. These are **not badges**, so no gold ring. Make one image per request and say "same character as before" each time, because the hardest part is keeping a character looking the same from picture to picture.
+
+### Portraits for the dialogue box (images 52–57)
+
+Square, **1024 × 1024**, the face fills the picture, on a plain deep navy background (no transparency needed). They are shown small (about 64 px), so keep the expression big and simple.
+
+52. **Lord Entropy, smug:** the purple spiky cloud, three yellow eyes half closed, zigzag mouth in a crooked grin. File: `por-entropy.png`
+53. **Lord Entropy, furious:** the same face, eyebrows slammed down, mouth wide open, a few small sparks around him. File: `por-entropy-mad.png`
+54. **Lord Entropy, beaten:** the same face gone pale lilac, eyes wide and wobbly, mouth a small wavy line, a crack or two in his edge. File: `por-entropy-lost.png`
+55. **General Disorder (the exam boss):** Lord Entropy's second in command. A smaller, **steel-blue** spiky cloud with **two** yellow eyes, a dented round helmet and a stern flat mouth. Grumpy, not frightening. File: `por-disorder.png`
+56. **Mission Control:** a new friendly character who talks to the pilot. My suggestion is a **small brown mole wearing a headset and round glasses** at a control desk (a mole for the Mole-ky Way). Say if you would rather have a person, a robot or keep the ship. File: `por-control.png`
+57. **A Scrambler, startled:** one coral-red Scrambler, its single eye huge, antennae straight up. File: `por-scrambler.png`
+
+### Key poses (images 58–63)
+
+Full character, **transparent background**, at least **1024 × 1024**, drawn from the same angle each time so the game can swap one pose for the next.
+
+58. **Lord Entropy, floating:** his normal pose, arms of cloud tucked in. File: `pose-entropy-1.png`
+59. **Lord Entropy, laughing:** head tipped back, mouth open, edge spikes flared out. File: `pose-entropy-2.png`
+60. **Lord Entropy, hit:** squashed a little, eyes shut tight, small stars around him. File: `pose-entropy-3.png`
+61. **S.S. Avogadro, cruising:** the flask rocket seen from the side, pointing right, small flame. File: `pose-ship-1.png`
+62. **S.S. Avogadro, full boost:** the same view, long bright flame, the liquid inside pushed toward the back. File: `pose-ship-2.png`
+63. **Scrambler pair:** one sky-blue Scrambler twice in one picture, side by side: left one calm, right one with legs kicked out mid-wiggle. File: `pose-scrambler.png`
+
+### Wide backdrops (images 64–66)
+
+**1600 × 1000**, no characters in them (the game puts the characters on top), darker and calmer along the bottom third where the dialogue box sits.
+
+64. **The quiet galaxy:** deep navy space with a soft pastel band of stars curving across it like a milky river. File: `bg-galaxy.png`
+65. **Entropy's storm:** the same view with a purple storm cloud swirling in from one corner and small bits of scrambled shapes caught in it. File: `bg-storm.png`
+66. **Home base:** the inside of a round space-station window looking out at a few pastel planets, a control desk edge along the bottom. File: `bg-base.png`
+
 ## When you're done
 
 Put the PNG files in a folder (for example `Desktop/Mole-ky Way art/`) and tell Claude where they are. Claude will crop them, convert them to small `.webp` files, add them to the game and the Study Hub, and check how they look on a phone. A partial set is fine: the game keeps its drawn icons for any picture that is missing.
