@@ -96,6 +96,26 @@ A wide **1200 × 630** picture (not a badge, no gold ring, no transparency): the
 
 File name: `share.png`
 
+## Images 37–51 (optional): story panels (added for v1.9)
+
+These are **not badges**: no gold ring and no transparency. Each is a wide **1200 × 675** scene in the same flat cartoon style, with the navy night sky, clean dark outlines and soft pastel colors. The game shows one the first time a planet is freed, with a line of story text under it, so **leave out all words, letters and numbers**. The flask rocket can appear small in each scene. Everything looks calm and put back in order; no Scramblers, or one or two flying away in the distance.
+
+37. **Metrica (blue planet):** tiny builders on a blue world holding a long ruler and a balance scale that sits level. File: `story-1.png`
+38. **Nucleon (coral planet):** a large friendly atom in the sky: a cluster of red and grey balls in the middle with three small dots circling it on neat rings. File: `story-2.png`
+39. **Photonia (golden ringed planet):** a row of street lamps, each glowing a different clear color (red, yellow, green, blue, violet) over a golden town. File: `story-3.png`
+40. **Ionia (purple planet):** pairs of round characters holding hands, one of each pair with a small plus badge shape and one with a minus badge shape (shapes only, no symbols if they read as text), on a purple hillside. File: `story-4.png`
+41. **Avogadro Prime (teal planet):** a cheerful counting house with huge jars filled with countless tiny teal dots. File: `story-5.png`
+42. **Vespera (pink ringed planet):** pink leaves with round water drops beading on them, and a few simple ball-and-stick molecules floating above. File: `story-6.png`
+43. **Glacia (ice-blue planet):** an ice shelf with one side melting into a pool and steam rising from a warm spring beside it. File: `story-7.png`
+44. **Nimbus (grey cloud planet):** soft clouds and three balloons of different sizes rising in a gentle wind. File: `story-8.png`
+45. **Aquaria (ocean planet):** a clear sea with two happy divers and a row of beakers of blue liquid, light to dark, on a dock. File: `story-9.png`
+46. **Combustia (orange planet):** a balance scale that sits level, with the same number of colored balls on each pan, and a small tidy campfire. File: `story-10.png`
+47. **Stoichion (green planet):** a kitchen where a cook measures scoops into two bowls, with finished round cakes lined up on a shelf. File: `story-11.png`
+48. **Acidia (rose ringed planet):** hot springs in a row colored from red through green to purple, like an indicator strip. File: `story-12.png`
+49. **Equilibra (indigo planet):** a giant seesaw perfectly level, with small characters crossing calmly in both directions. File: `story-13.png`
+50. **Isotopia (lime ringed planet):** a field of softly glowing green crystals, half of them bright and half dim, under an hourglass shape in the sky. File: `story-14.png`
+51. **The ending:** all 14 pastel planets in a tidy curve across the sky, the flask rocket flying past in front, and Lord Entropy as a small, grumpy purple cloud drifting away in the far corner. File: `story-end.png`
+
 ## When you're done
 
 Put the PNG files in a folder (for example `Desktop/Mole-ky Way art/`) and tell Claude where they are. Claude will crop them, convert them to small `.webp` files, add them to the game and the Study Hub, and check how they look on a phone. A partial set is fine: the game keeps its drawn icons for any picture that is missing.
