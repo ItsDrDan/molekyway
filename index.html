@@ -21,6 +21,7 @@
 <script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script>
+<script src="https://itsdrdan.github.io/finalexam/assets/namefilter.js" defer></script><!-- shared nickname filter (cgBadName), used by the class board -->
 <style>
 :root{--ink:#22313b;--muted:#5c6a75;--line:#e4dfd3;--card:#fffefa;--blue:#4a9fd6}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -32,7 +33,10 @@ button,input,select{font:inherit;color:inherit}.hidden{display:none!important}
 .waves i.cap{box-shadow:0 0 0 2px #e0a21c}
 #p-exam{grid-column:1/-1}.exampick{grid-column:1/-1;background:#fff;border:2px solid #d9c9f0;border-radius:16px;padding:12px;font-weight:700}.exampick .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
 .exampick .chip{min-width:58px;min-height:44px;border-radius:12px;border:2px solid #cfd6e4;background:#fff;font:inherit;font-weight:800;cursor:pointer;color:#26304f}.exampick .chip[aria-pressed="true"]{background:#4750c9;border-color:#4750c9;color:#fff}
-.side h4{margin:16px 0 6px;font-size:15px}.hangar{display:flex;flex-wrap:wrap;gap:8px}
+.side h4{margin:16px 0 6px;font-size:15px}
+.lb p{margin:0 0 8px;font-size:13.5px;font-weight:600}.lb label{display:block;font-size:13px;font-weight:800;margin:8px 0 3px}.lb input{width:100%;box-sizing:border-box;min-height:44px;font:inherit;font-size:16px;font-weight:700;padding:8px 10px;border:2px solid #d5dce2;border-radius:10px;background:#fff;color:inherit}
+.lb .lbrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.lb .lbrow .btn{min-height:44px;font-size:14px}.lb .lbq{background:#fff;border:2px solid #d5dce2}.lb .lbname{display:flex;gap:8px}.lb .lbname input{flex:1;min-width:0}
+.lb ol{list-style:none;margin:6px 0 0;padding:0}.lb li{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:7px 8px;border-radius:10px;font-weight:700;font-size:14.5px}.lb li:nth-child(odd){background:#f3f6f8}.lb li.me{background:#fff3cf;outline:2px solid #f2b632}.lb li .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb li .xp{font-variant-numeric:tabular-nums;font-weight:800}.lb .gap{text-align:center;font-weight:800;color:#6b7a86;padding:2px}.lb .warn{color:#a3341d}.hangar{display:flex;flex-wrap:wrap;gap:8px}
 .paint{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border-radius:12px;border:2px solid #d5dce2;background:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer;color:#26304f}.paint i{width:22px;height:22px;border-radius:50%;background:linear-gradient(160deg,var(--c1),var(--c2));border:2px solid #7fb9de;flex:none}
 .paint[aria-pressed="true"]{border-color:#4750c9;box-shadow:0 0 0 3px #4750c933}.paint:disabled{opacity:.55;cursor:default}
 .rep{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(60px,1fr) auto;gap:4px 8px;align-items:center;font-size:13px;font-weight:700}.rep .bar{height:10px;border-radius:99px;background:#e6e1d5;overflow:hidden}.rep .bar u{display:block;height:100%;border-radius:99px}
@@ -194,6 +198,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 <details class="card side" id="journey"><summary>🧭 Flight Log <span class="badge" id="jChip" style="margin-left:auto;margin-right:6px">Cadet</span></summary><div class="body">
  <div class="xprow"><span id="lvl">Level 1</span><div class="track"><div class="fill" id="xpFill"></div></div><span id="xpTxt">0 / 100 XP</span></div>
  <h4>🚀 Hangar: ship paint</h4><div class="hangar" id="hangar"></div><h4>📊 Skill report</h4><div id="report"></div><h4>🏅 Badges</h4><div class="badges" id="badges"></div><button class="btn" id="resetBtn" style="margin-top:10px;font-size:14px;min-height:44px;background:#fff;border:2px solid #d5dce2">Reset progress</button></div></details>
+<details class="card side" id="boardPanel"><summary>🏆 Class board <span class="badge" id="lbChip" style="margin-left:auto;margin-right:6px">Join</span></summary><div class="body lb" id="lbBody"></div></details>
 <details class="card side" id="videoPanel"><summary>🎥 Learn with Dr. Dan</summary><div class="body"><div class="vidcard" id="vidCard"></div><div class="vwrap"><iframe id="player" title="Dr. Dan video" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div></details>
 </div></div>
 <script>
@@ -243,7 +248,8 @@ const TOUR_STEPS=[
  ['#calmBtn','Want more time to think? Turn the timer off. Scramblers then wait for you.'],
  ['#soundBtn','Turn the sound effects on or off.'],
  ['#musicBtn','Turn the music on or off.'],
- ['#journey','Your Flight Log: rank, XP, ship paint you have unlocked, a skill report for each chapter, and badges.']];
+ ['#journey','Your Flight Log: rank, XP, ship paint you have unlocked, a skill report for each chapter, and badges.'],
+['#boardPanel','Class board: type your class code and a nickname to see this week’s top 10 in your class. It starts over every Monday.']];
 
 /* ============================ ENGINE ============================ */
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -253,7 +259,7 @@ const CP=window.ChemParse||null;
 const fmt=(x,s=3)=>CP&&Number.isFinite(x)?CP.fmt(x,s):String(Number(Number(x).toPrecision(s)));
 const strip=h=>String(h==null?'':h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 /* saved game */
-const SK=GAME_KEY+'-save',sBlank=()=>({stars:{},best:{},school:0,bossWins:0,bossBest:0,open:false,sound:true,calm:false,seen:{},miss:{},last:{},caught:0,daily:{last:'',streak:0,best:0},music:true,pu:{fz:0,sc:0},ship:'teal',sk:{},cs:{},exam:[],examWins:0,caps:0});
+const SK=GAME_KEY+'-save',sBlank=()=>({stars:{},best:{},school:0,bossWins:0,bossBest:0,open:false,sound:true,calm:false,seen:{},miss:{},last:{},caught:0,daily:{last:'',streak:0,best:0},music:true,pu:{fz:0,sc:0},ship:'teal',sk:{},cs:{},exam:[],examWins:0,caps:0,lb:{c:'',n:'',wk:'',xp:0,sent:-1}});
 let S=sBlank();try{S=Object.assign(sBlank(),JSON.parse(localStorage.getItem(SK)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
 const freed=()=>PLANETS.filter(p=>S.stars[p.ch]>0).length;
@@ -312,6 +318,65 @@ const paint=()=>PAINTS.find(p=>p[0]===S.ship&&J.xp>=p[2])||PAINTS[0];
 /* skill names and the game that practices each one come from the shared skill map, loaded when the Flight Log opens */
 let SKMAP=null,skAsked=false;
 function loadSkills(){if(skAsked)return;skAsked=true;fetch('https://itsdrdan.github.io/questionbank/skills.json').then(x=>x.json()).then(d=>{const m={};(d.skills||[]).forEach(e=>{if(e.game==='molekyway'||e.game==='finalexam'||!e.url)return;(e.bankSkills||[]).forEach(k=>{if(!m[k]||((e.courses||[]).indexOf(COURSE)>=0&&(m[k].courses||[]).indexOf(COURSE)<0))m[k]=e})});SKMAP=m;renderJ()}).catch(()=>{})}
+/* ---------- class board (v1.5) ----------
+   Opt-in weekly XP board for one class code. Sent: class code, nickname, this week's XP. Nothing else.
+   Stored in the Class Game's Firebase project under mwboards/<class>/<week>/<uid> (rules: finalexam/tools/firebase-rules.json).
+   Uses the REST API with an anonymous sign-in, so the page holds no open connection (the free plan allows 100 at once).
+   ?net=local keeps the board in this browser only, for tests. */
+const LB={KEY:'AIzaSyDoNEPFex_--k2gaL8WxsvdU0NWl-T8yHI',DB:'https://finalboss-classgame-default-rtdb.firebaseio.com',AK:'itsdrdan-molekyway-lbauth',LK:'itsdrdan-molekyway-lblocal',local:params.get('net')==='local',rows:null,at:0,busy:false,err:'',edit:false,me:'',MAX:20000};
+const LB_A=['Cobalt','Neon','Argon','Quantum','Ionic','Molar','Noble','Radiant','Cosmic','Lunar','Solar','Turbo','Copper','Crystal','Plasma','Stellar'],LB_B=['Comet','Falcon','Otter','Fox','Rocket','Panda','Nova','Pilot','Gecko','Orbit','Photon','Badger','Heron','Lynx','Meteor','Koala'];
+const lbEsc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function weekId(){const p=today().split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]);d.setDate(d.getDate()-((d.getDay()+6)%7));return dstr(d)}
+function lbRoll(){if(!S.lb||typeof S.lb!=='object')S.lb={c:'',n:'',wk:'',xp:0,sent:-1};const w=weekId();if(S.lb.wk!==w){S.lb.wk=w;S.lb.xp=0;S.lb.sent=-1;LB.rows=null}}
+function lbAdd(d){if(!(d>0))return;lbRoll();S.lb.xp=Math.min(LB.MAX,(+S.lb.xp||0)+d)}
+function lbDone(){lbRoll();save();if(S.lb.c)lbSync(false)}
+function lbPick(){return LB_A[Math.floor(Math.random()*LB_A.length)]+' '+LB_B[Math.floor(Math.random()*LB_B.length)]}
+function lbClassHint(){let c=(params.get('class')||'').toLowerCase();if(!c||c==='off'){try{c=localStorage.getItem('ddInst')||''}catch(e){c=''}}return /^[a-z0-9_-]{2,12}$/.test(c)?c:''}
+async function lbAuth(){if(LB.local)return{uid:'me',tok:''};
+ let a=null;try{a=JSON.parse(localStorage.getItem(LB.AK)||'null')}catch(e){}
+ if(a&&a.tok&&a.exp>Date.now()+60000)return a;
+ const keep=x=>{try{localStorage.setItem(LB.AK,JSON.stringify(x))}catch(e){}return x};
+ if(a&&a.ref){const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+LB.KEY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.ref)});
+  if(r.ok){const j=await r.json();return keep({uid:j.user_id,tok:j.id_token,ref:j.refresh_token,exp:Date.now()+(+j.expires_in||3600)*1000})}
+  if(r.status!==400)throw new Error('auth '+r.status)}
+ const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+LB.KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});
+ if(!r.ok)throw new Error('auth '+r.status);const j=await r.json();return keep({uid:j.localId,tok:j.idToken,ref:j.refreshToken,exp:Date.now()+(+j.expiresIn||3600)*1000})}
+const lbUrl=(a,c,uid)=>LB.DB+'/mwboards/'+c+'/'+S.lb.wk+(uid?'/'+uid:'')+'.json?auth='+encodeURIComponent(a.tok);
+const lbLoc=()=>{try{return JSON.parse(localStorage.getItem(LB.LK)||'{}')}catch(e){return{}}};
+async function lbPut(c,v){const a=await lbAuth();
+ if(LB.local){const t=lbLoc();t[c]=t[c]||{};t[c][S.lb.wk]=t[c][S.lb.wk]||{};if(v)t[c][S.lb.wk][a.uid]=Object.assign({},v,{t:Date.now()});else delete t[c][S.lb.wk][a.uid];localStorage.setItem(LB.LK,JSON.stringify(t));return}
+ const r=await fetch(lbUrl(a,c,a.uid),v?{method:'PUT',body:JSON.stringify(v)}:{method:'DELETE'});if(!r.ok)throw new Error('put '+r.status)}
+async function lbPost(){if(!S.lb.c||!S.lb.n)return false;lbRoll();const x=Math.max(0,Math.min(LB.MAX,Math.round(+S.lb.xp||0)));if(S.lb.sent===x)return false;
+ await lbPut(S.lb.c,{n:S.lb.n,x:x,t:{'.sv':'timestamp'}});S.lb.sent=x;save();return true}
+async function lbFetch(){const a=await lbAuth();let d;
+ if(LB.local)d=(lbLoc()[S.lb.c]||{})[S.lb.wk]||{};else{const r=await fetch(lbUrl(a,S.lb.c));if(!r.ok)throw new Error('get '+r.status);d=await r.json()}
+ LB.me=a.uid;LB.rows=Object.keys(d||{}).map(k=>({u:k,n:String((d[k]||{}).n||''),x:+(d[k]||{}).x||0,t:+(d[k]||{}).t||0})).sort((p,q)=>q.x-p.x||p.t-q.t);LB.at=Date.now()}
+async function lbSync(force){if(!S.lb.c||LB.busy)return;LB.busy=true;LB.err='';renderBoard();
+ try{const sent=await lbPost();if(force||sent||!LB.rows||Date.now()-LB.at>60000)await lbFetch()}catch(e){LB.err=navigator.onLine===false?'off':'err'}
+ LB.busy=false;renderBoard()}
+function lbShow(n){return (typeof cgBadName==='function'&&cgBadName(n))||!String(n).trim()?'Pilot':String(n).slice(0,16)}
+function lbWeekTxt(){const p=S.lb.wk.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]).toLocaleDateString(undefined,{month:'short',day:'numeric'})}
+function renderBoard(){const el=$('lbBody');if(!el)return;lbRoll();const joined=!!(S.lb.c&&S.lb.n);$('lbChip').textContent=joined?(S.lb.xp+' XP this week'):'Join';
+ if(!joined||LB.edit){const c=S.lb.c||lbClassHint(),n=S.lb.n||'';
+  el.innerHTML='<p>See how your XP this week compares with your class. Only your class code, nickname and weekly XP are sent.</p><label for="lbClass">Class code (from your instructor)</label><input id="lbClass" maxlength="12" autocapitalize="none" autocomplete="off" spellcheck="false" value="'+lbEsc(c)+'"><label for="lbName">Nickname (not your full name)</label><div class="lbname"><input id="lbName" maxlength="16" autocomplete="off" value="'+lbEsc(n)+'"><button class="btn lbq" id="lbDice" type="button" aria-label="Pick a nickname for me">🎲</button></div><p class="warn" id="lbMsg" role="alert" style="margin-top:8px"></p><div class="lbrow"><button class="btn dd-btn" id="lbJoin" type="button">'+(joined?'Save':'Join the board')+'</button>'+(joined?'<button class="btn lbq" id="lbCancel" type="button">Cancel</button>':'')+'</div>';
+  $('lbDice').onclick=()=>{$('lbName').value=lbPick()};$('lbJoin').onclick=lbJoin;if(joined)$('lbCancel').onclick=()=>{LB.edit=false;renderBoard()};return}
+ let h='<p>Class <b>'+lbEsc(S.lb.c.toUpperCase())+'</b> · week of '+lbWeekTxt()+' · starts over every Monday</p>';
+ if(LB.err)h+='<p class="warn">'+(LB.err==='off'?'You are offline. Your XP is saved and will post when you are back online.':'The board could not be reached. Your XP is saved; try Refresh in a minute.')+'</p>';
+ if(LB.rows){const rows=LB.rows,mi=rows.findIndex(x=>x.u===LB.me),li=(x,i)=>'<li'+(x.u===LB.me?' class="me"':'')+'><span>'+(i+1)+'.</span><span class="nm">'+lbEsc(lbShow(x.n))+(x.u===LB.me?' (you)':'')+'</span><span class="xp">'+x.x+' XP</span></li>';
+  if(!rows.length)h+='<p>No scores yet this week. Fly a mission to be first on the board.</p>';
+  else{h+='<ol>'+rows.slice(0,10).map(li).join('')+'</ol>';if(mi>=10)h+='<div class="gap">⋮</div><ol>'+li(rows[mi],mi)+'</ol>';h+='<p style="margin-top:8px">'+rows.length+(rows.length===1?' pilot':' pilots')+' on the board this week.</p>'}}
+ else if(LB.busy)h+='<p>Loading the board…</p>';
+ h+='<div class="lbrow"><button class="btn lbq" id="lbRef" type="button"'+(LB.busy?' disabled':'')+'>↻ Refresh</button><button class="btn lbq" id="lbEdit" type="button">Change name or class</button><button class="btn lbq" id="lbLeave" type="button">Leave the board</button></div>';
+ el.innerHTML=h;$('lbRef').onclick=()=>lbSync(true);$('lbEdit').onclick=()=>{LB.edit=true;renderBoard()};$('lbLeave').onclick=lbLeave}
+function lbJoin(){const c=$('lbClass').value.trim().toLowerCase(),n=$('lbName').value.replace(/\s+/g,' ').trim(),msg=t=>{$('lbMsg').textContent=t};
+ if(!/^[a-z0-9_-]{2,12}$/.test(c))return msg('Type the class code from your instructor: 2 to 12 letters or numbers, no spaces.');
+ if(n.length<2||n.length>16)return msg('Type a nickname with 2 to 16 characters.');
+ if(typeof cgBadName!=='function')return msg('The name check did not load. Check your internet and reload the page.');
+ if(cgBadName(n))return msg('Please pick a different nickname.');
+ const old=S.lb.c;lbRoll();if(old&&old!==c)lbPut(old,null).catch(()=>{});
+ S.lb.c=c;S.lb.n=n;S.lb.sent=-1;LB.edit=false;LB.rows=null;save();lbSync(true)}
+function lbLeave(){const b=$('lbLeave');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to leave';return}
+ const old=S.lb.c;lbPut(old,null).catch(()=>{});S.lb.c='';S.lb.n='';S.lb.sent=-1;LB.rows=null;LB.err='';save();renderBoard();toast('You left the class board.')}
 function renderReport(){const chs=PLANETS.filter(p=>S.cs[p.ch]&&S.cs[p.ch][0]);if(!chs.length)return '<p style="margin:0;font-size:13.5px;font-weight:600">Fly a mission to see your first-try score for each chapter.</p>';
  let h='<div class="rep">'+chs.map(p=>{const c=S.cs[p.ch],pc=Math.round(c[1]/c[0]*100);return `<span>Ch ${p.ch} · ${esc(p.name)}</span><span class="bar"><u style="width:${pc}%;background:${pc>=80?'#4fa36a':pc>=60?'#e0a21c':'#d9665c'}"></u></span><span>${c[1]} of ${c[0]} (${pc}%)</span>`}).join('')+'</div>';
  const weak=Object.keys(S.sk).map(k=>({k,n:S.sk[k][0],pc:S.sk[k][1]/S.sk[k][0]})).filter(x=>x.n>=3&&x.pc<.7).sort((a,b)=>a.pc-b.pc||b.n-a.n).slice(0,3);
@@ -323,7 +388,7 @@ function renderJ(){const l=Math.floor(J.xp/100)+1,i=J.xp%100;$('jChip').textCont
  $('hangar').querySelectorAll('.paint').forEach(b=>b.onclick=()=>{S.ship=b.dataset.id;save();renderJ()});$('report').innerHTML=renderReport();
  $('badges').innerHTML=BADGES.map(([id,t,d])=>{const e=t.split(' ')[0],n=t.slice(e.length+1);return BADGE_ART.indexOf(id)<0?`<div class="bdg ${J.badges[id]?'got':''}"><span class="e">${e}</span><span><b>${n}</b>${d}</span></div>`:`<div class="bdg ${J.badges[id]?'got':''}"><img src="assets/ach-${id}.webp" alt="" width="44" height="44" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'e',textContent:'${e}'}))"><span><b>${n}</b>${d}</span></div>`}).join('')}
 function checkBadges(){BADGES.forEach(([id,t,,ok])=>{if(!J.badges[id]&&ok(J)){J.badges[id]=1;toast('Badge earned: '+t)}});try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}renderJ()}
-function award(assisted){const before=rankOf(),xp0=J.xp;if(assisted)J.xp+=2;else{J.xp+=10+Math.min(M.streak,5)*2;J.correct++;J.best=Math.max(J.best,M.streak);J.modes[M.kind]=(J.modes[M.kind]||0)+1}
+function award(assisted){const before=rankOf(),xp0=J.xp;if(assisted)J.xp+=2;else{J.xp+=10+Math.min(M.streak,5)*2;J.correct++;J.best=Math.max(J.best,M.streak);J.modes[M.kind]=(J.modes[M.kind]||0)+1}lbAdd(J.xp-xp0);
  if(rankOf()!==before)toast('Promoted to '+rankOf()+'!');else PAINTS.forEach(p=>{if(p[2]>xp0&&p[2]<=J.xp)toast('New ship paint: '+p[1]+'. See the Flight Log.')});checkBadges()}
 
 /* ---------- questions from the shared bank ---------- */
@@ -492,11 +557,11 @@ function finish(revealed){const q=state.q,firstTry=!revealed&&!state.missed;stat
  $('nextBottom').textContent=last?(isBoss()?'👑 Victory! See your report →':'Mission report →'):isBoss()?'Next attack →':'Next wave →';$('nextBottom').classList.remove('hidden');
  const a=document.activeElement;if(!a||a===document.body||a.disabled)$('nextBottom').focus({preventScroll:true});revealFb()}
 function landed(){state.p=.12;state.hold=4;SFX.land();G.shake=.5;if(loseShield('landed'))return;fb('bad','⚠️ A Scrambler got through! <b>−1 shield.</b> Aim and fire, or turn the timer off above.')}
-function gameOver(why){const q=state.q;state.done=true;M.phase='over';noteMiss(q);noteSkill(q,false);puShow();['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=true);ddLog(false,'other');SFX.lose();
+function gameOver(why){lbDone();const q=state.q;state.done=true;M.phase='over';noteMiss(q);noteSkill(q,false);puShow();['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=true);ddLog(false,'other');SFX.lose();
  $('qArea').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(q.type==='mc'&&q.opts[+b.dataset.i].stored===q.key)b.classList.add('right')});
  fb('bad',`💥 <b>Shields down!</b> ${why==='landed'?'The Scramblers reached your ship.':'That shot missed.'} The answer was <b>${answerHTML(q)}</b>.<br>${q.explain}${whyList(q)}<br><b>You got ${M.first} first-try hit${M.first===1?'':'s'}.</b> Repair the ship and try again with new questions.`);
  $('btnRow').classList.add('hidden');$('nextBottom').textContent='🔧 Repair ship and try again';$('nextBottom').classList.remove('hidden');revealFb()}
-function debrief(){M.phase='done';state.q=null;G.al=[];SFX.win();let h='',n=M.qs.length;const nx=M.kind==='planet'?planet(M.ch+1):null;
+function debrief(){lbDone();M.phase='done';state.q=null;G.al=[];SFX.win();let h='',n=M.qs.length;const nx=M.kind==='planet'?planet(M.ch+1):null;
  if(M.kind==='school'){S.school=1;h=`${art('ach-school','🎓')}<h3>Flight School complete!</h3><p>${M.first} of ${n} first-try hits. You are cleared for launch, ${rankOf()}.</p><div class="row"><button class="btn dd-btn" data-go="planet" data-ch="1">Fly to Metrica →</button></div>`}
  else if(M.kind==='daily'){const was=dailyDone();let bonus=0;if(!was){S.daily.streak=daysSince(S.daily.last)===1?S.daily.streak+1:1;S.daily.best=Math.max(S.daily.best,S.daily.streak);S.daily.last=today();bonus=20+5*Math.min(S.daily.streak,7);J.xp+=bonus}
   h=`${art('ach-s5','🔥')}<h3>Daily mission complete!</h3><p>${M.first} of ${n} first-try hits${bonus?` · <b>+${bonus} XP</b>`:''}</p><p><b>🔥 ${S.daily.streak}-day streak.</b> ${was?'Today already counted. Extra runs are good practice.':'Come back tomorrow to keep it going.'}</p>
@@ -531,9 +596,10 @@ $('refBody').innerHTML=REFERENCE.map(([t,d])=>`<div class="refcard"><b>${esc(t)}
 function revealFb(){if(!window.ddView||!$('fb').innerHTML)return;const nb=$('nextBottom');ddView.reveal(nb.classList.contains('hidden')?$('fb'):nb,{keep:$('qPrompt').querySelector('.prompt')||$('practice')})}
 $('checkBtn').onclick=fire;$('hintBtn').onclick=hint;$('showBtn').onclick=()=>{if(!state.done&&state.q&&M.phase==='play')finish(true)};$('nextBottom').onclick=onNext;
 {let armed=0;$('mapBtn').onclick=()=>{const mid=M&&M.phase==='play'&&M.i>0;if(mid&&!armed){$('mapBtn').textContent='Tap again to leave';armed=setTimeout(()=>{armed=0;$('mapBtn').textContent='↩ Map'},3500);return}clearTimeout(armed);armed=0;$('mapBtn').textContent='↩ Map';token++;if(M)M.phase='done';showView('map');goTop()}}
-{let armed=0;$('resetBtn').onclick=()=>{if(!armed){$('resetBtn').textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;$('resetBtn').textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;J=jBlank();const keep={sound:S.sound,calm:S.calm,music:S.music};S=Object.assign(sBlank(),keep);save();try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}$('resetBtn').textContent='Reset progress';renderJ();if(view==='map')buildMap()}}
+{let armed=0;$('resetBtn').onclick=()=>{if(!armed){$('resetBtn').textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;$('resetBtn').textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;J=jBlank();const keep={sound:S.sound,calm:S.calm,music:S.music,lb:S.lb};S=Object.assign(sBlank(),keep);save();try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}$('resetBtn').textContent='Reset progress';renderJ();if(view==='map')buildMap()}}
 function toggles(){$('soundBtn').textContent=S.sound?'🔊 Sound on':'🔇 Sound off';$('soundBtn').setAttribute('aria-pressed',!!S.sound);$('calmBtn').textContent=S.calm?'🐢 Timer off':'⏱ Timer on';$('calmBtn').setAttribute('aria-pressed',!!S.calm);$('musicBtn').textContent=S.music?'🎵 Music on':'🎵 Music off';$('musicBtn').setAttribute('aria-pressed',!!S.music)}
 $('musicBtn').onclick=()=>{S.music=!S.music;save();toggles();MUSIC.sync();if(S.music&&!S.sound)toast('Turn the sound on to hear the music.')};$('fzBtn').onclick=useFreeze;$('scBtn').onclick=useScan;$('journey').addEventListener('toggle',()=>{if($('journey').open)loadSkills()});
+$('boardPanel').addEventListener('toggle',()=>{if($('boardPanel').open){renderBoard();lbSync(false)}});renderBoard();if(S.lb&&S.lb.c&&S.lb.sent!==S.lb.xp)lbSync(false);
 $('soundBtn').onclick=()=>{S.sound=!S.sound;save();toggles();if(S.sound)SFX.pick();MUSIC.sync()};$('calmBtn').onclick=()=>{S.calm=!S.calm;save();toggles();toast(S.calm?'Timer off: Scramblers wait for you.':'Timer on: Scramblers fly toward your ship.');puShow()};
 $('openAll').onclick=()=>{S.open=!S.open;save();buildMap()};
 if(!matchMedia('(max-width:1000px)').matches)$('journey').open=true;
