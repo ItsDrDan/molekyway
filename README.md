@@ -2,8 +2,12 @@
 
 Arcade review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/molekyway/
 
-Current version: 1.16
+Current version: 1.17
 
+- v1.17: **An action wave on every planet**, a short home for new students, and a calculator fix for Canvas.
+  - Nine new step waves (engine: `mkSeq`, `CHDRAW.seq`), each following the class method card: ⚛️ count protons, neutrons, electrons (Nucleon, Ch 2); 💡 fill the subshells in order (Photonia, Ch 3); 🔗 mole road map, grams → moles → molecules (Avogadro Prime, Ch 5); 🧮 valence electrons one element at a time (Vespera, Ch 6); 🔥 ΔT, then the q = m·c·ΔT set-up (Glacia, Ch 7); 🎈 kelvin, then V = nRT / P (Nimbus, Ch 8); 🔗 molarity chain, mL → L → mol → g (Aquaria, Ch 9); ⚖️ build the K expression, top then bottom (Equilibra, Ch 13); ☢️ halving arrows, one shot per half-life (Isotopia, Ch 14). Each planet mission has one. Test links: `?drill=gen.particles`, `orbitals`, `molechain`, `valtally`, `heatsteps`, `gaslaw`, `molarchain`, `kexpr`, `halving`.
+  - 🌱 Short home: a brand-new student sees only Flight School, the first planet and "Show the whole galaxy now". Everything else appears after Flight School, a first score, or that button (`newbie()`, `body.newbie`, saved as `S.full`). Instructor links (`?teach=`) always show everything.
+  - Fix: inside a Canvas frame the practice calculator was cut off by the mission card. It now sits at the page level. A skill drill on a balancing, ion or sweep wave now gets its worked example.
 - v1.16: **Chemistry-as-action waves on four more planets**, the practice calculator, and a sig fig fix.
   - 🔗 Stoichiometry chain (Stoichion, Ch 11): three factors, grams → moles → moles → grams. ⚖️ Balance it (Combustia, Ch 10): shoot one coefficient at a time, in the class order, with live atom counts for both sides. 🧲 Build the formula (Ionia, Ch 4): shoot ions one at a time until the total charge is zero. 🎯 Sweep (Acidia, Ch 12): shoot every strong (or weak) acid or base.
   - Code: `ACT.chain / gramchain / balshot / ionbuild / sweep` build the waves, `mkChain()` makes a factor chain, `CHDRAW` draws the box between the battle and the answers, `chainStep()` moves a step wave on, `multiFire()` handles waves where more than one shot is right. One wave is placed in every mission on those planets; `?drill=gen.gramchain`, `gen.balshot`, `gen.ionbuild`, `gen.sweep` open five of one kind.
