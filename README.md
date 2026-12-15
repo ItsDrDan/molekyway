@@ -2,8 +2,13 @@
 
 Arcade review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/molekyway/
 
-Current version: 1.15
+Current version: 1.16
 
+- v1.16: **Chemistry-as-action waves on four more planets**, the practice calculator, and a sig fig fix.
+  - 🔗 Stoichiometry chain (Stoichion, Ch 11): three factors, grams → moles → moles → grams. ⚖️ Balance it (Combustia, Ch 10): shoot one coefficient at a time, in the class order, with live atom counts for both sides. 🧲 Build the formula (Ionia, Ch 4): shoot ions one at a time until the total charge is zero. 🎯 Sweep (Acidia, Ch 12): shoot every strong (or weak) acid or base.
+  - Code: `ACT.chain / gramchain / balshot / ionbuild / sweep` build the waves, `mkChain()` makes a factor chain, `CHDRAW` draws the box between the battle and the answers, `chainStep()` moves a step wave on, `multiFire()` handles waves where more than one shot is right. One wave is placed in every mission on those planets; `?drill=gen.gramchain`, `gen.balshot`, `gen.ionbuild`, `gen.sweep` open five of one kind.
+  - 🧮 Practice calculator: the same calculator as Final Boss (the `Calc` module, styles and dock are copied from `finalexam/index.html`; fix both together). The button shows only on questions with arithmetic.
+  - Sig figs: a last significant zero now shows. 490 g is written 490. g, and 1200 g with three sig figs is written 1.20 × 10³ g (`g3` and `nd`).
 - v1.15: 🔗 **Conversion chain** (trial, Chapter 1 only): a wave where the play is the chemistry. Each Scrambler carries a conversion factor on a plate; the student shoots the one that cancels the unit they have, twice (prefix → base unit → prefix), and the factor drops into a chain where the units strike out. Follows the class method card `meas.chain`. `chainQ()`, `chainStep()`, `chainDraw()` in `index.html`; one chain is placed in every Metrica mission, and `?drill=gen.chain` opens five of them. It counts as one question for scoring, stars and stats.
 - v1.14.2: stacked fractions for question bank items too (`fracs()` now runs in `prep()`): conversion factors, set-ups, mole ratios and number-over-number lines. Word sentences ("grams ÷ molar mass"), acid/base pairs ("HNO₃ / HNO₂") and calculator keystrokes stay as typed. A compound unit inside a group (L·atm/mol·K, J/g·°C) is set as a small stacked unit and each (group) stays on one line, so the gas-law set-ups fit a phone. Read aloud says "over" for a fraction. Display only.
 - v1.14.1: the set-up answers and worked steps in the new-numbers questions show as stacked fractions (shared `mathfmt.v1.js` markup, `fracs()` in `index.html`). Display only: wording, answers and scoring are unchanged.
