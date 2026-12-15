@@ -120,7 +120,7 @@ These are **not badges**: no gold ring and no transparency. Each is a wide **120
 
 ## Images 52–66 (optional): portraits, key poses and backdrops for the cutscenes (added for v1.13)
 
-**Status (v1.13): none painted yet.** The cutscenes work without them: the game draws the ship, the Scramblers and Lord Entropy itself, and they blink and move. These pictures would make the scenes look hand-painted. Any part of the set is fine.
+**Status (v1.24): all 15 painted and in the game.** Before that: The cutscenes work without them: the game draws the ship, the Scramblers and Lord Entropy itself, and they blink and move. These pictures would make the scenes look hand-painted. Any part of the set is fine.
 
 Rules for the whole set: same flat cartoon style, clean dark outlines, soft pastel colors, **no words, letters or numbers**. These are **not badges**, so no gold ring. Make one image per request and say "same character as before" each time, because the hardest part is keeping a character looking the same from picture to picture.
 
@@ -155,6 +155,8 @@ Full character, **transparent background**, at least **1024 × 1024**, drawn fro
 66. **Home base:** the inside of a round space-station window looking out at a few pastel planets, a control desk edge along the bottom. File: `bg-base.png`
 
 ## Images 67–71 (optional): five more map tiles (added for v1.21)
+
+**Status (v1.24): all five painted and in the game.**
 
 **Status (v1.21): none painted yet.** These five map buttons still show an emoji (Daily Mission borrows a badge). Same **badge style** as images 2–3: round, soft gold ring, navy night sky inside, transparent outside, **no words, letters or numbers**, square PNG at least 1024 × 1024, readable at about 100 px.
 
