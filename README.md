@@ -2,8 +2,9 @@
 
 Arcade review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/molekyway/
 
-Current version: 1.18
+Current version: 1.18.1
 
+- v1.18.1: **Nuclide symbols are stacked.** The mass number now sits above the atomic number (³⁷ over ₁₇ before Cl) in every prompt, answer, hint and explanation: `nuc()` runs inside `fracs()`, on the game's own questions and on bank items (both the `<sup>A</sup><sub>Z</sub>` form and the plain ⁴₂He form). The bank already marks these with `.ss.pre`, which Final Boss and Trail Mixture! style; this game had no rule for it.
 - v1.18: **A cleaner top of the page**, and action waves in the Daily Mission, Exam Prep Battle and final boss.
   - The top is now the title and one row of three buttons: 🧭 Tour, ❓ How to play and ⚙️ Settings. The three direction chips and the tips moved into the How to play panel (`#howPanel`). The six switches (timer, Support mode, sound, music, story scenes, retro screen) moved into the Settings panel (`#setPanel`) as labelled rows; the button ids are unchanged (`calmBtn`, `easyBtn`, `soundBtn`, `musicBtn`, `cineBtn`, `crtBtn`). One panel opens at a time; ✕ Close or Escape closes it (`panel()`, `PAN`). This top is specific to this game: it does not use the shared `.dd-help` row.
   - 🔗 Action waves outside the planets: one in each Daily Mission and two in each Exam Prep Battle and final boss fight, taken from a chapter already in that mission. Review questions and Captain questions are never replaced.
