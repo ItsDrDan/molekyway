@@ -98,6 +98,8 @@ File name: `share.png`
 
 ## Images 37–51 (optional): story panels (added for v1.9)
 
+**Status (v1.10, 2026-12-14): all painted and in the game**, together with the six badges of images 31–36. Nothing in this brief is left to paint.
+
 These are **not badges**: no gold ring and no transparency. Each is a wide **1200 × 675** scene in the same flat cartoon style, with the navy night sky, clean dark outlines and soft pastel colors. The game shows one the first time a planet is freed, with a line of story text under it, so **leave out all words, letters and numbers**. The flask rocket can appear small in each scene. Everything looks calm and put back in order; no Scramblers, or one or two flying away in the distance.
 
 37. **Metrica (blue planet):** tiny builders on a blue world holding a long ruler and a balance scale that sits level. File: `story-1.png`

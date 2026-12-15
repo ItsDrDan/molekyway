@@ -38,9 +38,11 @@ ok(/TOUR_STEPS=\[[\s\S]*?'#p-daily'/.test(html), 'the tour covers the Daily Miss
 for (const t of ['#p-exam', '#musicBtn', '#boardPanel']) ok(new RegExp("TOUR_STEPS=\\[[\\s\\S]*?'" + t + "'").test(html), 'the tour covers ' + t);
 for (const id of ['musicBtn', 'fzBtn', 'scBtn', 'hangar', 'report', 'boardPanel', 'lbBody']) ok(html.includes('id="' + id + '"'), 'page has #' + id);
 const art = ['logo', 'mode-school', 'mode-boss'].concat(planets.map(p => 'planet-' + p.ch), ((html.match(/const BADGE_ART='([^']+)'/) || [])[1] || '').split(' ').map(b => 'ach-' + b), ['ach-guardian']);
-ok(art.length === 3 + 14 + 11 + 1, 'expected 29 pictures, found ' + art.length);
+for (const k of (((html.match(/const STORY_ART='([^']+)'/) || [])[1] || '').split(' '))) art.push('story-' + k);
+ok(art.length === 3 + 14 + 17 + 1 + 15, 'expected 50 pictures, found ' + art.length);
+ok(/drill:'[^']+'/.test((html.match(/const KIND=\{[^}]+\}/) || [''])[0]) && /drill:\d+/.test((html.match(/const SHIELDS=\{[^}]+\}/) || [''])[0]), 'the skill drill needs a stats name (KIND) and shields (SHIELDS)');
 for (const a of art) ok(fs.existsSync(path.join(ROOT, 'assets', a + '.webp')), 'missing picture assets/' + a + '.webp');
 ok(fs.existsSync(path.join(ROOT, 'assets', 'share.jpg')), 'missing assets/share.jpg');
-for (const w of ['const LASERS=', 'const FLAMES=', 'function missionReport', 'function examPick', 'id="examAll"', 'cap=2', 'const METHODS=', 'const GEN=', 'function genQ', 'function similar', 'brand/methods.v1.js', 'finalexam/assets/gen.js', 'function acePick', 'function renderProof', 'function pfRead', 'function teamHTML', 'id="proof"', 'function teachHTML', 'function storyHTML', 'const STORY=', 'function sayQ', 'id="easyBtn"', 'id="storyLog"']) ok(html.includes(w), 'v1.6 piece missing: ' + w);
+for (const w of ['const LASERS=', 'const FLAMES=', 'function missionReport', 'function examPick', 'id="examAll"', 'cap=2', 'const METHODS=', 'const GEN=', 'const MW=', 'const SLIPS=', 'function slipOf', 'function startDrill', 'data-drill', 'mw:halflife', 'function genQ', 'function similar', 'brand/methods.v1.js', 'finalexam/assets/gen.js', 'function acePick', 'function renderProof', 'function pfRead', 'function teamHTML', 'id="proof"', 'function teachHTML', 'function storyHTML', 'const STORY=', 'function sayQ', 'id="easyBtn"', 'id="storyLog"']) ok(html.includes(w), 'v1.6 piece missing: ' + w);
 console.log(bad ? `${bad} problem(s) in ${file}` : `OK · ${file}: 14 planets, ${snap.items.length} snapshot items, ${Object.keys(snap.videos).length} videos, tour wired`);
 process.exit(bad ? 1 : 0);
