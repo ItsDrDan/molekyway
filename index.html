@@ -95,7 +95,7 @@ html.dd-autosize .calc-dock{position:absolute;bottom:auto}
 .chainbox .dd-fr{margin:2px 4px;line-height:1.3;align-items:stretch}.chainbox .slot>span{color:#8a96d6;min-width:2.8em}.chainbox .slot.cur{background:#fff6cf;border-radius:8px;box-shadow:0 0 0 2px #f0c84b}.chainbox .slot.cur>span{color:#7a5a00}
 .baleq{text-align:center;font-size:1.08em;line-height:2.2}.baleq .sp{white-space:nowrap}.baleq .cf{color:#2b3aa8}.baleq span.cf{display:inline-block;min-width:1.5em;text-align:center;border:2px dashed #b3c2f2;border-radius:7px;line-height:1.4;color:#8a96d6;background:#fff}.baleq span.cf.cur{background:#fff6cf;border:2px solid #f0c84b;color:#7a5a00}
 .cts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;line-height:1.3;margin:2px 0 4px}.cth{font-size:.82em;font-weight:600;color:#5a628a}.ct{font-size:.9em;font-weight:600;padding:3px 9px;border-radius:999px;background:#fdeeed;color:#8f2f28;white-space:nowrap}.ct.ok{background:#e3f6e8;color:#1f6b3a}
-body.newbie #modes .mode:not(#p-school):not(#p-1),body.newbie #modes .dd-group,body.newbie #modes .exampick,body.newbie #openAll,body.newbie #gallery,body.newbie #journey,body.newbie #boardPanel,body.newbie #musicBtn,body.newbie #cineBtn,body.newbie #crtBtn{display:none}.nbnote{margin:12px 2px 8px;font-size:.95em;color:#5a628a}
+body.newbie #modes .mode:not(#p-school):not(#p-1),body.newbie #modes .dd-group,body.newbie #modes .exampick,body.newbie #openAll,body.newbie #gallery,body.newbie #journey,body.newbie #boardPanel{display:none}.nbnote{margin:12px 2px 0;font-size:.95em;color:#5a628a}.nbnote,#showAll{grid-column:1/-1}
 .ct.open{background:#eef1fb;color:#5a628a}.ct.cur{background:#fff6cf;color:#7a5a00;box-shadow:0 0 0 2px #f0c84b}
 .ionrow{display:flex;flex-wrap:wrap;gap:6px;line-height:1.3;margin:4px 0 6px}.ion{padding:4px 11px;border-radius:999px;font-weight:800;white-space:nowrap}.ion.pos{background:#dbe9ff;color:#173a82}.ion.neg{background:#ffe3ea;color:#8a1f3f}.ion.open{border:2px dashed #b3c2f2;color:#8a96d6;background:#fff}
 .chainbox .say{display:block;font-weight:600;font-size:.92em;line-height:1.4;color:#39406b;margin-top:2px}
@@ -129,7 +129,7 @@ body.newbie #modes .mode:not(#p-school):not(#p-1),body.newbie #modes .dd-group,b
 @keyframes cken{from{transform:scale(1.03)}to{transform:scale(1.18) translate(-3%,-2%)}}
 @keyframes hpfill{from{width:0}}.waves.fillin .hp u{animation:hpfill 1.2s ease-out}
 .card.cin{animation:cfade .5s ease-out}
-.app.boot>.hero,.app.boot>.dd-steps,.app.boot>.dd-help,.app.boot>.ctl{display:none}
+.app.boot>.hero,.app.boot>.topbar,.app.boot>.panel{display:none}
 .options.setup{grid-template-columns:1fr}.options.setup .opt{font-size:16px;font-weight:600;line-height:1.45}.hintbox .ddm-card,.fb .ddm-card{margin-top:10px;text-align:left}
 .capt{display:inline-block;background:#fff3d6;border:2px solid #e0a21c;color:#6b4a00;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;margin-bottom:6px}
 .waves i.cap{box-shadow:0 0 0 2px #e0a21c}
@@ -157,7 +157,11 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .subtitle{margin:0;color:var(--muted);font-size:15.5px}
 .logo{width:104px;flex:0 0 104px}.logo svg,.logo img{display:block;width:100%;height:auto}
 /* settings row */
-.ctl{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}.ctl button{min-height:44px}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}.topbar button{min-height:44px}.topbar [aria-expanded=true]{background:#e9ecff;border-color:#9aa5e8}@media(max-width:700px){.topbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.topbar #tourSlot{display:flex}.topbar #tourSlot>*{flex:1;margin:0}.topbar button{padding-left:6px;padding-right:6px;font-size:14.5px;white-space:nowrap}.hero .badge{font-size:11.5px;white-space:nowrap;padding:4px 10px}}@media(max-width:360px){.hero .badge{white-space:normal}}
+.panel{margin-top:10px}.panel[hidden]{display:none}.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.phead h2{margin:0;font-size:21px;font-weight:900}.phead button{min-height:44px}
+.panel .tips{margin:12px 0 0;padding-left:20px}.panel .tips li{margin:7px 0}.panel .dd-steps{margin-top:8px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #e8e6dc}.srow b{display:block;font-weight:800}.srow small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35;margin-top:2px}
+.sw{flex:0 0 auto;min-width:88px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #cfd3e6;background:#eef0f7;color:#4a5170;font:inherit;font-weight:800;cursor:pointer}.sw[aria-pressed=true]{background:#e3f5e7;border-color:#6fb07f;color:#1f6b35}.snote{margin:8px 0 0;color:var(--muted);font-size:13.5px}
 /* galaxy map */
 .modes>.dd-group{grid-column:1/-1;margin:6px 0 0}.toprow h2{flex:1 1 auto}
 .modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:10px 0}
@@ -271,12 +275,12 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 </div>
 <div class="logo" aria-hidden="true"><img src="assets/logo.webp" alt="" width="104" height="104"></div>
 </section>
-<ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Pick a planet</span></li><li><i>2</i><span>Tap an answer, then <b>Fire!</b></span></li><li><i>3</i><span>Stuck? <b>💡 Hint</b></span></li></ol>
-<div class="dd-help"><span id="tourSlot"></span><details class="dd-tips"><summary>More tips</summary><ul>
+<div class="topbar"><span id="tourSlot"></span><button type="button" class="dd-btn-quiet" id="howBtn" aria-expanded="false" aria-controls="howPanel">❓ How to play</button><button type="button" class="dd-btn-quiet" id="setBtn" aria-expanded="false" aria-controls="setPanel">⚙️ Settings</button></div>
+<section class="card panel" id="howPanel" hidden aria-label="How to play"><div class="phead"><h2>❓ How to play</h2><button type="button" class="dd-btn-quiet" data-close>✕ Close</button></div><ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Pick a planet</span></li><li><i>2</i><span>Tap an answer, then <b>Fire!</b></span></li><li><i>3</i><span>Stuck? <b>💡 Hint</b></span></li></ol><ul class="tips">
  <li>A wrong shot or a Scrambler that lands costs <b>1 shield</b>. Three right in a row recharges one.</li>
  <li>First-try hits earn the most points and stars. <b>👀 Show answer</b> earns none.</li>
  <li>Tap an answer to aim. Tap it again, or tap <b>🚀 Fire!</b>, to shoot. Keys: <b>1–5</b> aim, <b>Enter</b> fires.</li>
- <li>Need more time? Turn the <b>⏱ timer off</b>. Scramblers then wait for you.</li>
+ <li>Need more time? Turn the <b>⏱ timer off</b> in <b>⚙️ Settings</b>. Scramblers then wait for you.</li>
  <li>Free a planet to open the next one. Free all 14 to reach <b>Lord Entropy</b>.</li>
  <li>The <b>Daily Mission</b> is 5 questions from planets you have freed. Do it every day to build a 🔥 streak.</li>
  <li>Questions you miss go to <b>🎯 Rogue Scramblers</b>. Hit one on the first try to clear it.</li>
@@ -284,8 +288,8 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
  <li>A planet’s <b>👑 Captain</b> takes two hits: the last two questions. The first breaks its shield and the second is worth double points.</li>
  <li><b>Power-ups:</b> 3 hits in a row earns a ❄️ Freeze (stops the timer for one question). 6 in a row earns a 🔍 Scan (removes one wrong answer). You can hold 2 of each.</li>
  <li><b>📝 Exam Prep Battle:</b> pick the chapters on your next exam and battle General Disorder. No planets needed.</li>
- <li>The <b>🧭 Flight Log</b> has a skill report (your first-try score for each chapter, and what to practice next) and new ship paint as you earn XP.</li></ul></details></div>
-<div class="ctl"><button type="button" class="dd-btn-quiet" id="soundBtn" aria-pressed="true">🔊 Sound on</button><button type="button" class="dd-btn-quiet" id="musicBtn" aria-pressed="true">🎵 Music on</button><button type="button" class="dd-btn-quiet" id="cineBtn" aria-pressed="true">🎬 Scenes on</button><button type="button" class="dd-btn-quiet" id="crtBtn" aria-pressed="false">📺 Retro screen off</button><button type="button" class="dd-btn-quiet" id="calmBtn" aria-pressed="false">⏱ Timer on</button><button type="button" class="dd-btn-quiet" id="easyBtn" aria-pressed="false">♿ Support off</button></div>
+ <li>The <b>🧭 Flight Log</b> has a skill report (your first-try score for each chapter, and what to practice next) and new ship paint as you earn XP.</li></ul></section>
+<section class="card panel" id="setPanel" hidden aria-label="Settings"><div class="phead"><h2>⚙️ Settings</h2><button type="button" class="dd-btn-quiet" data-close>✕ Close</button></div><div class="srow"><div><b>⏱ Timer</b><small>Off gives you all the time you need. Scramblers wait for you.</small></div><button type="button" class="sw" id="calmBtn" aria-pressed="true">On</button></div><div class="srow"><div><b>♿ Support mode</b><small>Larger text, the timer off, and a Read aloud button on each question.</small></div><button type="button" class="sw" id="easyBtn" aria-pressed="false">Off</button></div><div class="srow"><div><b>🔊 Sound effects</b><small>Lasers, hits and menu sounds.</small></div><button type="button" class="sw" id="soundBtn" aria-pressed="true">On</button></div><div class="srow"><div><b>🎵 Music</b><small>Tap to change: retro, calm or off.</small></div><button type="button" class="sw" id="musicBtn" aria-pressed="true">Retro</button></div><div class="srow"><div><b>🎬 Story scenes</b><small>The title screen, the story, flights and results screens.</small></div><button type="button" class="sw" id="cineBtn" aria-pressed="true">On</button></div><div class="srow"><div><b>📺 Retro screen</b><small>Old-TV scan lines on the game screen. Only a look.</small></div><button type="button" class="sw" id="crtBtn" aria-pressed="false">Off</button></div><p class="snote">Your choices are saved on this device.</p></section>
 <div class="main">
 <div class="left">
 <section class="cine hidden" id="cine" aria-label="Game screen"><div class="cscreen" id="cScreen"><canvas id="cSky" aria-hidden="true"></canvas><div class="clayer" id="cLayer"></div><div class="cbox hidden" id="cBox"><img id="cPor" alt=""><div><b id="cWho"></b><p id="cTxt" aria-live="polite"></p></div><i class="cmore" aria-hidden="true">▼</i></div><button type="button" class="cskip hidden" id="cSkip">Skip ▸▸</button></div></section>
@@ -361,12 +365,8 @@ const TOUR_STEPS=[
  ['#p-boss','Free all 14 planets to battle Lord Entropy with questions from the whole course. He fights in three phases, and the last one uses the skills you miss most. After a mission you can put your initials on that planet’s 🏆 high-score table.'],
  ['#p-exam','Exam coming up? Tap here, pick the chapters on your exam (or all 14 for the final), and battle General Disorder. The game keeps your best score to beat. No planets needed.'],
  ['#openAll','Reviewing for an exam? Open every planet and the boss right away.'],
- ['#calmBtn','Want more time to think? Turn the timer off. Scramblers then wait for you.'],
- ['#easyBtn','♿ Support makes the text larger, turns the timer off, and adds a 🔊 Read aloud button to each question.'],
- ['#soundBtn','Turn the sound effects on or off.'],
- ['#musicBtn','Pick the music: retro (chiptune), calm or off.'],
- ['#cineBtn','🎬 Scenes are the title screen, the story, the flight to a planet and the results screen. A tap moves a scene along. Turn them off to go straight to the questions.'],
- ['#crtBtn','📺 Retro screen adds old-TV scan lines to the game screen and the battle. It is only a look, and it stays off until you turn it on.'],
+ ['#howBtn','❓ How to play has the three steps and every rule: shields, power-ups, Captains, the Daily Mission and more.'],
+ ['#setBtn','⚙️ Settings holds the switches: the ⏱ timer (turn it off for all the time you need), ♿ Support mode (larger text, timer off, and a 🔊 Read aloud button on each question), 🔊 sound effects, 🎵 music (retro, calm or off), 🎬 story scenes and the 📺 retro screen look.'],
  ['#gallery','🖼 Gallery and sound test: tap a story picture you have unlocked to see it large, watch the opening again (and the ending, after you beat Lord Entropy), play the music tracks, and see the Captains you have beaten and the high scores on this device.'],
  ['#journey','Your Flight Log: rank, XP, a Hangar with the ship paint, lasers and engine flames you have unlocked, a skill report for each chapter (with a 🎯 Drill it button on each skill: a drill opens with a 📝 worked example, then 5 questions; and your most common slips), badges, and a Proof of practice card: this week’s tally and a code you can send to your instructor.'],
 ['#boardPanel','Class board: type your class code and a nickname to see this week’s top 10 in your class. It starts over every Monday. Everyone’s XP also counts toward the team goal: clear the Chaos Cloud together.']];
@@ -708,7 +708,8 @@ function renderGallery(){const el=$('gallery');if(!el)return;const was=el.open,e
 const canSay=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance==='function';
 function hush(){try{if(canSay())speechSynthesis.cancel()}catch(e){}const b=$('sayBtn');if(b)b.textContent='🔊 Read aloud'}
 function sayQ(){const q=state.q,b=$('sayBtn');if(!q||!canSay())return;if(speechSynthesis.speaking){hush();return}
- const spk=h=>strip(String(h||'').replace(/<\/span><span>/g,' over ').replace(/<span class="dd-fr[^"]*"><span>/g,' '));let t=spk(q.prompt);t+=/[.?!:]$/.test(t)?' ':'. ';if(q.type==='mc')q.opts.forEach((o,i)=>{t+='Choice '+(i+1)+': '+spk(o.html)+'. '});else t+='Type your answer'+(q.unit?' in '+strip(q.unit):'')+'.';
+ const spk=h=>strip(String(h||'').replace(/<\/span><span>/g,' over ').replace(/<span class="dd-fr[^"]*"><span>/g,' '));let t=spk(q.prompt);t+=/[.?!:]$/.test(t)?' ':'. ';if(q.chain){const sy=$('chainBox')&&$('chainBox').querySelector('.say');if(sy)t+=spk(sy.innerHTML)+' '}   /* an action wave: also read what this step asks for */
+ if(q.type==='mc')q.opts.forEach((o,i)=>{t+='Choice '+(i+1)+': '+spk(o.html)+'. '});else t+='Type your answer'+(q.unit?' in '+strip(q.unit):'')+'.';
  try{const u=new SpeechSynthesisUtterance(t);u.rate=.92;u.lang='en-US';u.onend=u.onerror=()=>{const x=$('sayBtn');if(x)x.textContent='🔊 Read aloud'};speechSynthesis.cancel();speechSynthesis.speak(u);if(b)b.textContent='⏹ Stop reading'}catch(e){}}
 function easyApply(){document.body.classList.toggle('big',!!S.easy)}
 /* 📋 Instructor view of the class board: ?teach=<class code>. It reads the same board rows the students see (nicknames and weekly XP), for this week and the three before it, and writes nothing. */
@@ -1253,7 +1254,7 @@ ACT.heatsteps=()=>{const D=MW._,[nm,c]=pick(SPHT),m=D.r3(10,250),ms=D.p3(m),ti=N
   {say:'Now the set-up: <b>q = m·c·ΔT</b>.',pop:'set-up ✓',msg:'',hint:'q = m·c·ΔT. Put in the mass, the specific heat and the temperature CHANGE.',
    ch:[[su(mU,cU,dU),'','','m·c·ΔT'],[su(mU,cU,f1(tf)+' °C'),'That uses the final temperature. q needs the change, ΔT = '+f1(dT)+' °C.','dT','m·c·T final'],[dv(mU,dU,cU),'Multiply all three: q = m·c·ΔT. Dividing by c does not cancel the units to J.','operation','m·ΔT ÷ c'],[dv(cU,dU,mU),'Multiply all three: q = m·c·ΔT. Dividing by the mass does not cancel the grams.','operation','c·ΔT ÷ m']]}];
  return mkSeq({id:'mw-heatsteps',skill:'gen.heatsteps',ch:7,d:3,tag:'🔥 Heat in two shots · ΔT, then the set-up',steps,ans:res+' J',end:'The g and the °C cancel, leaving J.',
-  P:'How much heat does <b>'+ms+' g of '+nm+'</b> absorb when it warms from <b>'+f1(ti)+' °C to '+f1(tf)+' °C</b>? The specific heat of '+nm+' is '+c+' J/g·°C.',H:'Find ΔT first (final − initial). Then q = m·c·ΔT.',
+  P:'How much heat does <b>'+ms+' g of '+nm+'</b> absorb when it warms from <b>'+f1(ti)+'\u00a0°C to '+f1(tf)+'\u00a0°C</b>? The specific heat of '+nm+' is '+c+' J/g·°C.',H:'Find ΔT first (final − initial). Then q = m·c·ΔT.',
   W:'ΔT = '+f1(tf)+' − '+f1(ti)+' = '+f1(dT)+' °C. '+su(mU,cU,dU)+' = <b>'+res+' J</b>. The g and the °C cancel, leaving J.',
   box:n=>'<div class="cts">'+chip('ΔT =',n>0?f1(dT)+' °C':null,n===0)+chip('q =',n>1?res+' J':null,n===1)+'</div>'})};
 /* Chapter 8: ideal gas law for V: kelvin first, then the rearranged equation */
@@ -1282,7 +1283,7 @@ ACT.kexpr=X=>{X=X||pick(KRX);const D=MW._,[R,P]=X,t=(s,e)=>'['+D.sub(s[0])+']'+(
   box:n=>'<div class="baleq">K<sub>eq</sub> = '+fr(n>0?pr(P):slot(n===0),n>1?pr(R):slot(n===1))+'</div>'})};
 /* Chapter 14: halving arrows, one shot for each half-life */
 const HLS=[['Iodine-131',8,'days'],['Technetium-99m',6,'hours'],['Phosphorus-32',14,'days'],['Carbon-14',5730,'years'],['Sodium-24',15,'hours'],['Tritium (hydrogen-3)',12,'years']];
-ACT.halving=()=>{const D=MW._,[nm,hl,u]=pick(HLS),n=pick([2,3]),a0=pick([80,120,200,48,64,160,240]),tt=n*hl,tm=x=>x.toLocaleString('en-US')+' '+u,am=x=>D.p3(x)+' mg',A=[a0];for(let i=0;i<n;i++)A.push(A[i]/2);
+ACT.halving=()=>{const D=MW._,[nm,hl,u]=pick(HLS),n=pick([2,3]),a0=pick([80,120,200,48,64,160,240]),tt=n*hl,tm=x=>x.toLocaleString('en-US')+' '+u,am=x=>D.p3(x)+'\u00a0mg',A=[a0];for(let i=0;i<n;i++)A.push(A[i]/2);
   const o=(v,why,sl)=>[v+' half-lives',why,sl,v+' half-lives'],steps=[{say:'How many <b>half-lives</b> is '+tm(tt)+'?',pop:n+' half-lives',msg:'<b>'+tm(tt)+' ÷ '+tm(hl)+' = '+n+' half-lives.</b>',hint:'Number of half-lives = total time ÷ half-life.',
    ch:pick3(o(n,'',''),[o(n+1,'Divide the total time ('+tm(tt)+') by the half-life ('+tm(hl)+').','count'),o(n-1,'Divide the total time ('+tm(tt)+') by the half-life ('+tm(hl)+').','count'),o(n*2,'Divide the total time ('+tm(tt)+') by the half-life ('+tm(hl)+').','count'),o(n+2,'Divide the total time by the half-life.','count')])}];
  for(let i=0;i<n;i++)steps.push({say:'Halving arrow '+(i+1)+' of '+n+': what is left after '+tm((i+1)*hl)+'?',pop:'÷ 2',msg:i<n-1?'<b>'+am(A[i])+' → '+am(A[i+1])+'.</b>':'',hint:'Every arrow is one half-life: cut the amount in half.',
@@ -1394,6 +1395,8 @@ async function startMission(kind,ch){const my=++token,p=planet(ch);if(MUSIC.test
  if(kind==='ace'&&GEN[ch]){const i=M.qs.findIndex(q=>q.type==='mc'),g=i>=0?genQ(ch):null;if(g)M.qs[i]=g}
  if(kind==='exam'){shuf(S.exam.filter(c=>GEN[c])).slice(0,3).forEach(c=>{const i=M.qs.findIndex(q=>q.ch===c&&q.type==='mc'&&!q.gen),g=i>=0?genQ(c):null;if(g)M.qs[i]=g})}
    /* the Captain takes two hits: the mission's two toughest questions (typed answers first). cap 1 breaks the shield, cap 2 is the final hit */
+   /* 🔗 action waves outside the planets too: one in a Daily Mission, two in an exam battle or the final boss, each from a chapter already in that mission */
+ {const want=kind==='daily'?1:kind==='exam'||kind==='boss'?2:0;let have=M.qs.filter(q=>q.chain).length;if(want)shuf(M.qs.map((q,i)=>i)).forEach(i=>{const q=M.qs[i];if(have>=want||q.type!=='mc'||q.cap||q.gen||q.chain||q.rev)return;const ck=(GEN[q.ch]||[]).find(t=>t[0].indexOf('chain:')===0);let g=null;try{g=ck?genQ(q.ch,ck[0]):null}catch(e){}if(g&&!M.qs.some(x=>x.chain&&x.id===g.id)){M.qs[i]=g;have++}})}
  M.phase='play';G.warp=0;nextQ()}
 /* Daily Mission: up to 3 chapters you have freed (the longest-ignored first, plus one with a missed question); before you free a planet, your next stop */
 function dailyChs(){let c=PLANETS.filter(p=>S.stars[p.ch]>0).map(p=>p.ch);if(!c.length)c=[(PLANETS.find(p=>unlocked(p.ch))||PLANETS[0]).ch];
@@ -1571,7 +1574,12 @@ function revealFb(){if(!window.ddView||!$('fb').innerHTML)return;const nb=$('nex
 $('checkBtn').onclick=fire;$('hintBtn').onclick=hint;$('calcBtn').onclick=()=>{$('calcDock').hidden?openCalc():closeCalc()};$('calcClose').onclick=closeCalc;$('showBtn').onclick=()=>{if(!state.done&&state.q&&M.phase==='play')finish(true)};$('nextBottom').onclick=onNext;
 {let armed=0;$('mapBtn').onclick=()=>{const mid=M&&M.phase==='play'&&M.i>0;if(mid&&!armed){$('mapBtn').textContent='Tap again to leave';armed=setTimeout(()=>{armed=0;$('mapBtn').textContent='↩ Map'},3500);return}clearTimeout(armed);armed=0;$('mapBtn').textContent='↩ Map';token++;if(M)M.phase='done';showView('map');goTop()}}
 {let armed=0;$('resetBtn').onclick=()=>{if(!armed){$('resetBtn').textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;$('resetBtn').textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;J=jBlank();const keep={sound:S.sound,calm:S.calm,music:S.music,cine:S.cine,crt:S.crt,easy:S.easy,lb:S.lb,wk:S.wk,goal:S.goal,pn:S.pn,team:S.team};S=Object.assign(sBlank(),keep);save();try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}$('resetBtn').textContent='Reset progress';renderJ();if(view==='map')buildMap()}}
-function toggles(){$('soundBtn').textContent=S.sound?'🔊 Sound on':'🔇 Sound off';$('soundBtn').setAttribute('aria-pressed',!!S.sound);$('calmBtn').textContent=S.calm?'🐢 Timer off':'⏱ Timer on';$('calmBtn').setAttribute('aria-pressed',!!S.calm);$('musicBtn').textContent=S.music==='calm'?'🎵 Music: calm':S.music?'🎵 Music: retro':'🎵 Music off';$('cineBtn').textContent=S.cine!==false?'🎬 Scenes on':'🎬 Scenes off';$('crtBtn').textContent=S.crt?'📺 Retro screen on':'📺 Retro screen off';$('crtBtn').setAttribute('aria-pressed',!!S.crt);document.body.classList.toggle('crt',!!S.crt);$('cineBtn').setAttribute('aria-pressed',S.cine!==false);$('musicBtn').setAttribute('aria-pressed',!!S.music);$('easyBtn').textContent=S.easy?'♿ Support on':'♿ Support off';$('easyBtn').setAttribute('aria-pressed',!!S.easy)}
+/* ⚙️ Settings and ❓ How to play: two panels under the title. One open at a time; Escape or ✕ closes. */
+const PAN={howBtn:'howPanel',setBtn:'setPanel'};
+function panel(id){Object.keys(PAN).forEach(b=>{const p=$(PAN[b]),on=b===id&&p.hidden;p.hidden=!on;$(b).setAttribute('aria-expanded',on)})}
+Object.keys(PAN).forEach(b=>{$(b).onclick=()=>panel(b)});[].forEach.call(document.querySelectorAll('[data-close]'),b=>{b.onclick=()=>{const o=Object.keys(PAN).find(k=>!$(PAN[k]).hidden);panel('');if(o)$(o).focus()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&Object.keys(PAN).some(k=>!$(PAN[k]).hidden))panel('')});
+function toggles(){$('soundBtn').textContent=S.sound?'On':'Off';$('soundBtn').setAttribute('aria-label','Sound effects: '+(S.sound?'on':'off'));$('soundBtn').setAttribute('aria-pressed',!!S.sound);$('calmBtn').textContent=S.calm?'Off':'On';$('calmBtn').setAttribute('aria-pressed',!S.calm);$('calmBtn').setAttribute('aria-label','Timer: '+(S.calm?'off':'on'));$('musicBtn').textContent=S.music==='calm'?'Calm':S.music?'Retro':'Off';$('musicBtn').setAttribute('aria-label','Music: '+(S.music==='calm'?'calm':S.music?'retro':'off')+'. Tap to change.');$('cineBtn').textContent=S.cine!==false?'On':'Off';$('cineBtn').setAttribute('aria-label','Story scenes: '+(S.cine!==false?'on':'off'));$('crtBtn').textContent=S.crt?'On':'Off';$('crtBtn').setAttribute('aria-label','Retro screen: '+(S.crt?'on':'off'));$('crtBtn').setAttribute('aria-pressed',!!S.crt);document.body.classList.toggle('crt',!!S.crt);$('cineBtn').setAttribute('aria-pressed',S.cine!==false);$('musicBtn').setAttribute('aria-pressed',!!S.music);$('easyBtn').textContent=S.easy?'On':'Off';$('easyBtn').setAttribute('aria-label','Support mode: '+(S.easy?'on':'off'));$('easyBtn').setAttribute('aria-pressed',!!S.easy)}
 $('musicBtn').onclick=()=>{S.music=S.music==='calm'?false:S.music?'calm':true;save();toggles();MUSIC.sync();if(S.music&&!S.sound)toast('Turn the sound on to hear the music.');else toast(S.music==='calm'?'Calm music: soft and slow.':S.music?'Retro music: chiptune.':'Music off.')};$('crtBtn').onclick=()=>{S.crt=!S.crt;save();toggles();toast(S.crt?'Retro screen on: old-TV scan lines.':'Retro screen off.')};$('cineBtn').onclick=()=>{S.cine=S.cine===false;save();toggles();toast(S.cine?'Scenes on: title screen, travel and results screens.':'Scenes off: straight to the questions.')};$('fzBtn').onclick=useFreeze;$('scBtn').onclick=useScan;$('journey').addEventListener('toggle',()=>{if($('journey').open)loadSkills()});
 $('boardPanel').addEventListener('toggle',()=>{if($('boardPanel').open){renderBoard();lbSync(false)}});renderBoard();if(S.lb&&S.lb.c&&S.lb.sent!==S.lb.xp)lbSync(false);
 if(LB.teach){$('boardPanel').open=true;const show=()=>{if(window.ddView)ddView.reveal($('boardPanel'),{block:'start'})};teachLoad().then(()=>{if(document.readyState==='complete')show();else addEventListener('load',show)})}

@@ -2,8 +2,13 @@
 
 Arcade review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/molekyway/
 
-Current version: 1.17
+Current version: 1.18
 
+- v1.18: **A cleaner top of the page**, and action waves in the Daily Mission, Exam Prep Battle and final boss.
+  - The top is now the title and one row of three buttons: 🧭 Tour, ❓ How to play and ⚙️ Settings. The three direction chips and the tips moved into the How to play panel (`#howPanel`). The six switches (timer, Support mode, sound, music, story scenes, retro screen) moved into the Settings panel (`#setPanel`) as labelled rows; the button ids are unchanged (`calmBtn`, `easyBtn`, `soundBtn`, `musicBtn`, `cineBtn`, `crtBtn`). One panel opens at a time; ✕ Close or Escape closes it (`panel()`, `PAN`). This top is specific to this game: it does not use the shared `.dd-help` row.
+  - 🔗 Action waves outside the planets: one in each Daily Mission and two in each Exam Prep Battle and final boss fight, taken from a chapter already in that mission. Review questions and Captain questions are never replaced.
+  - ♿ Read aloud on an action wave now also reads what the current step asks for.
+  - Short home: the note and "Show the whole galaxy now" span the full width. Numbers and units stay on one line in the heat and half-life waves.
 - v1.17: **An action wave on every planet**, a short home for new students, and a calculator fix for Canvas.
   - Nine new step waves (engine: `mkSeq`, `CHDRAW.seq`), each following the class method card: ⚛️ count protons, neutrons, electrons (Nucleon, Ch 2); 💡 fill the subshells in order (Photonia, Ch 3); 🔗 mole road map, grams → moles → molecules (Avogadro Prime, Ch 5); 🧮 valence electrons one element at a time (Vespera, Ch 6); 🔥 ΔT, then the q = m·c·ΔT set-up (Glacia, Ch 7); 🎈 kelvin, then V = nRT / P (Nimbus, Ch 8); 🔗 molarity chain, mL → L → mol → g (Aquaria, Ch 9); ⚖️ build the K expression, top then bottom (Equilibra, Ch 13); ☢️ halving arrows, one shot per half-life (Isotopia, Ch 14). Each planet mission has one. Test links: `?drill=gen.particles`, `orbitals`, `molechain`, `valtally`, `heatsteps`, `gaslaw`, `molarchain`, `kexpr`, `halving`.
   - 🌱 Short home: a brand-new student sees only Flight School, the first planet and "Show the whole galaxy now". Everything else appears after Flight School, a first score, or that button (`newbie()`, `body.newbie`, saved as `S.full`). Instructor links (`?teach=`) always show everything.
