@@ -2,8 +2,9 @@
 
 Arcade review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/molekyway/
 
-Current version: 1.5
+Current version: 1.6
 
+- v1.6: finishes four ideas that v1.4 built only in part. The 👑 Captain now takes two hits (a planet's last two questions: the first breaks its shield, the second is worth double points). The Hangar adds lasers and engine flames in flame-test colors (sodium, copper, potassium, strontium), unlocked by XP like the paint. Every mission ends with a 📊 Mission report: skills that went well, skills to practice with a link to the matching study game, and the chapter video. The Exam Prep Battle has a 🎓 Final exam button (all 14 chapters, a longer fight), takes the same number of questions from each chosen chapter, and keeps a best score for each chapter set. Weekly XP on the class board now counts every XP source.
 - v1.5: 🏆 **Class board.** A student who chooses to join types a class code and a nickname and sees the class top 10 by XP earned this week (it starts over every Monday). Only the class code, nickname and weekly XP are sent, to the Class Game Firebase project (`mwboards/<class>/<week>/<uid>`; rules in `finalexam/tools/firebase-rules.json`). Nicknames go through the shared Class Game name filter. A class link fills in the code: `https://itsdrdan.github.io/molekyway/?class=drdan`. `?net=local` keeps the board in the browser for tests.
 - v1.4: six more reasons to keep playing. All of it is saved on the device; nothing new is sent anywhere.
   - 👑 **Captain Scrambler**: the last question of a planet mission is the Captain, a typed-answer question when the mission has one (else the hardest). Double points, +10 XP, a crown on the alien. Captain Catcher badge at 7 first-try wins.

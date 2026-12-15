@@ -41,5 +41,6 @@ const art = ['logo', 'mode-school', 'mode-boss'].concat(planets.map(p => 'planet
 ok(art.length === 3 + 14 + 11 + 1, 'expected 29 pictures, found ' + art.length);
 for (const a of art) ok(fs.existsSync(path.join(ROOT, 'assets', a + '.webp')), 'missing picture assets/' + a + '.webp');
 ok(fs.existsSync(path.join(ROOT, 'assets', 'share.jpg')), 'missing assets/share.jpg');
+for (const w of ['const LASERS=', 'const FLAMES=', 'function missionReport', 'function examPick', 'id="examAll"', 'cap=2']) ok(html.includes(w), 'v1.6 piece missing: ' + w);
 console.log(bad ? `${bad} problem(s) in ${file}` : `OK · ${file}: 14 planets, ${snap.items.length} snapshot items, ${Object.keys(snap.videos).length} videos, tour wired`);
 process.exit(bad ? 1 : 0);
