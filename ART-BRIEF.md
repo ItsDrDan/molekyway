@@ -166,6 +166,14 @@ Full character, **transparent background**, at least **1024 × 1024**, drawn fro
 70. **Ace Run:** the flask rocket flying through the middle of a large **gold ring** hanging in space, with a small gold star medal on a red, white and blue ribbon in the lower corner. File: `mode-ace.png`
 71. **Exam Prep Battle:** **General Disorder** (image 55: the smaller steel-blue spiky cloud with two yellow eyes and a dented round helmet) glaring from behind a floating blank clipboard with a pencil beside it. The clipboard page has only plain gray lines, no writing. File: `mode-exam.png`
 
+## Image 72 (optional): General Disorder, full body (added for v1.24)
+
+**Status: not painted yet.** The Exam Prep Battle travel scene shows Lord Entropy's shape under General Disorder's name until this exists.
+
+Same rules as the key poses (images 58–63): full character, **transparent background**, **1024 × 1024**, flat cartoon style with clean dark outlines, **no words, letters or numbers**, no gold ring. Attach `por-disorder.png` and say "same character as this portrait".
+
+72. **General Disorder, floating:** Lord Entropy's second in command, seen from the front. A **steel-blue** spiky cloud creature, a little smaller and rounder than Lord Entropy, with **two** yellow eyes, dark stern eyebrows, a flat straight mouth and a **dented round grey helmet**. Grumpy, not frightening. No weapons. File: `pose-disorder.png`
+
 ## When you're done
 
 Put the PNG files in a folder (for example `Desktop/Mole-ky Way art/`) and tell Claude where they are. Claude will crop them, convert them to small `.webp` files, add them to the game and the Study Hub, and check how they look on a phone. A partial set is fine: the game keeps its drawn icons for any picture that is missing.
