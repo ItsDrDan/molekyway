@@ -56,7 +56,7 @@ button,input,select{font:inherit;color:inherit}.hidden{display:none!important}
 .cscreen.shake{animation:cshake .5s}
 /* v1.14: worked example, high-score table, gallery */
 .wex{background:#fff;border:2px solid #cfe0ff;border-left:6px solid #4a63c9;border-radius:12px;padding:10px 12px;margin:10px 0;text-align:left}
-.opt .dd-fr,.wex .dd-fr,.fb .dd-fr,.hintbox .dd-fr{margin:3px 4px;line-height:1.3;align-items:stretch}.eqrow{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}.eqrow>span:first-child{flex:none;white-space:nowrap}.eqrow>.dd-fr{flex:0 1 auto;min-width:0}.options.setup .opt{padding-top:10px;padding-bottom:10px}.options.setup .opt .bank{line-height:2.1}
+.opt .dd-fr,.wex .dd-fr,.fb .dd-fr,.hintbox .dd-fr{margin:3px 4px;line-height:1.3;align-items:stretch}.dd-fr.cu{font-size:.66em;margin:0 1px 0 2px;line-height:1.15;vertical-align:middle}.dd-fr.cu>span{padding:0 1px}.dd-fr.cu>span:first-child{border-bottom-width:1px}.gp{display:inline-block}.eqrow{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}.eqrow>span:first-child{flex:none;white-space:nowrap}.eqrow>.dd-fr{flex:0 1 auto;min-width:0}.options.setup .opt{padding-top:10px;padding-bottom:10px}.options.setup .opt .bank{line-height:2.1}
 .wex>b{display:none}.wexd{margin:0 0 12px;background:#eef3ff;border:2px solid #cfe0ff;border-radius:14px;padding:4px 10px}.wexd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800;color:#2b3aa0}.wexd .wex{margin:0 0 8px}.wex p{margin:8px 0 6px}
 .hs{margin:12px auto;max-width:360px}.hsnew{margin:0 0 6px}.hsin{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:0 0 8px}.hsin label{font-weight:800;font-size:14px}
 .hsin .ansin{width:92px;min-width:0;flex:0 0 auto;text-align:center;text-transform:uppercase;letter-spacing:.2em;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800}
@@ -523,7 +523,7 @@ function renderGallery(){const el=$('gallery');if(!el)return;const was=el.open,e
 const canSay=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance==='function';
 function hush(){try{if(canSay())speechSynthesis.cancel()}catch(e){}const b=$('sayBtn');if(b)b.textContent='🔊 Read aloud'}
 function sayQ(){const q=state.q,b=$('sayBtn');if(!q||!canSay())return;if(speechSynthesis.speaking){hush();return}
- let t=strip(q.prompt);t+=/[.?!:]$/.test(t)?' ':'. ';if(q.type==='mc')q.opts.forEach((o,i)=>{t+='Choice '+(i+1)+': '+strip(o.html)+'. '});else t+='Type your answer'+(q.unit?' in '+strip(q.unit):'')+'.';
+ const spk=h=>strip(String(h||'').replace(/<\/span><span>/g,' over ').replace(/<span class="dd-fr[^"]*"><span>/g,' '));let t=spk(q.prompt);t+=/[.?!:]$/.test(t)?' ':'. ';if(q.type==='mc')q.opts.forEach((o,i)=>{t+='Choice '+(i+1)+': '+spk(o.html)+'. '});else t+='Type your answer'+(q.unit?' in '+strip(q.unit):'')+'.';
  try{const u=new SpeechSynthesisUtterance(t);u.rate=.92;u.lang='en-US';u.onend=u.onerror=()=>{const x=$('sayBtn');if(x)x.textContent='🔊 Read aloud'};speechSynthesis.cancel();speechSynthesis.speak(u);if(b)b.textContent='⏹ Stop reading'}catch(e){}}
 function easyApply(){document.body.classList.toggle('big',!!S.easy)}
 /* 📋 Instructor view of the class board: ?teach=<class code>. It reads the same board rows the students see (nicknames and weekly XP), for this week and the three before it, and writes nothing. */
@@ -800,23 +800,71 @@ const MW=(()=>{const T={},ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sub=s=>S
  return T})();
 const SETUP_P=.35;   /* share of new-numbers questions that ask for the set-up, not the number */
 const GEN={1:[['mw:density','meas.density']],2:[['mw:neutrons','atom.isotopes'],['mw:ionelectrons','atom.isotopes']],3:[['mw:valence','econf.valence'],['mw:config','econf.config']],4:[['mw:ionic','name.swapDrop']],6:[['mw:valtotal','lewis.draw']],10:[['mw:balance','rxn.balance']],12:[['mw:ph','acid.pH'],['mw:kw','acid.kw']],13:[['mw:keq','eq.calcK']],14:[['mw:halflife','nuc.halfLife'],['mw:halftime','nuc.halfLife']],5:[['mw:molecules','mole.roadMap']],7:[['mw:heat','heat.mcdt'],['mw:phase','heat.phaseChange']],8:[['mw:idealgas','gas.ideal'],['mw:combined','gas.combined']],9:[['mw:molarity','mole.molarity'],['mw:dilution','mole.dilution']],11:[['mw:stoich','stoich.mass'],['mw:limiting','stoich.limiting']]};
-/* ➗ Stacked fractions for the new-numbers questions (display only; nothing is graded from this text). Uses the shared ddMath fraction markup.
-   "(a)(b)(c) / (d)" and "(d) / [(a)(b)(c)]" become one tall fraction, a conversion factor "(1 mol / 58.44 g)" becomes a stacked factor, and "nRT / V" a small one.
+/* ➗ Stacked fractions (display only; nothing is graded from this text). Uses the shared ddMath fraction markup.
+   Runs on the new-numbers questions and on question bank items. A typed "a / b" or "a ÷ b" becomes a stacked fraction only when
+   both sides are clearly math: (groups), [concentrations], numbers with units, or short variables. Word sentences
+   ("grams ÷ molar mass") and calculator keystrokes are left as typed. A compound unit inside a group, such as
+   L·atm/mol·K, is set as a small stacked unit so the group stays short on a phone.
    If the shared file did not load, the text stays as typed. No lookbehind (old iPhones). */
-const FRX=(()=>{const g='\\((?:[^()<]|<[^>]+>)*\\)',sym='[A-Za-z]{1,4}(?:<sub>[^<]*</sub>)?';const G='(?:(?:'+g+'|\\[(?:[^\\]<]|<[^>]+>)*\\])(?:<sup>[^<]*</sup>)?)';return{big:new RegExp('((?:[A-Za-z]{1,3}(?:<sub>[^<]*</sub>)? = )?)('+G+'+) [/÷] ('+G+'+)','g'),wrap:new RegExp('^\\[(?:'+g+')+\\]$'),kw:/(1\.0 × 10<sup>[^<]*<\/sup>) ÷ \(([^()]*(?:<sup>[^<]*<\/sup>)?)\)/g,num:/(\d+\.\d+) ÷ (\d+\.\d+)(?![\d<])/g,div:/(\d[\d.,]* g(?: × <span class="dd-fr"><span>[^<]*<\/span><span>[^<]*<\/span><\/span>)?) ÷ (\d[\d.,]* m?L)/g,fac:/\(((?:[^()<]|<[^>]+>)+?) \/ ((?:[^()<]|<[^>]+>)+?)\)/g,sym:new RegExp('(^|[^A-Za-z>])('+sym+') / ('+sym+')(?![A-Za-z<])','g'),one:new RegExp('^'+g+'$'),qty:(()=>{const q='\\d[\\d.,]* (?:mol|g|L|mL|kJ|J|atm|K)(?: (?:[A-Z][A-Za-z0-9]*|<sub>[^<]*</sub>)+)?';return new RegExp('('+q+') / ('+q+')(?![A-Za-z<])','g')})()}})();
-function fracs(h){if(!h||!window.ddMath||!ddMath.fr||!/ [\/÷] /.test(h))return h;const bare=x=>FRX.one.test(x)||FRX.wrap.test(x)?x.slice(1,-1):x;
- const row=(p,f)=>p?'<span class="eqrow"><span>'+p.slice(0,-1)+'</span>'+f+'</span>':f;
- return String(h).replace(FRX.big,(m,p,a,b)=>row(p,ddMath.fr(bare(a),bare(b)))).replace(FRX.fac,(m,a,b)=>ddMath.fr(a,b)).replace(FRX.qty,(m,a,b)=>ddMath.fr(a,b)).replace(FRX.sym,(m,p,a,b)=>p+ddMath.fr(a,b)).replace('mol of solute / L of solution',()=>ddMath.fr('mol of solute','L of solution')).replace(FRX.div,(m,a,b)=>ddMath.fr(a,b)).replace(FRX.kw,(m,a,b)=>ddMath.fr(a,b)).replace(FRX.num,(m,a,b)=>ddMath.fr(a,b))}
+const FRX=(()=>{
+ const TAG='<[^<>]+>',SUPS='(?:<sup>[^<]*</sup>|[⁰¹²³⁴-⁹⁺⁻]+)',SUBS='(?:<sub>[^<]*</sub>|[₀-₉]+)',TOK='\u0001\\d+\u0002';
+ const P='\\((?:[^()<\u0001]|'+TAG+'|'+TOK+')*\\)',B='\\[(?:[^\\[\\]<\u0001]|'+TAG+'|'+TOK+')*\\]';
+ const G='(?:(?:'+P+'|'+B+')'+SUPS+'?)';
+ const V='(?:(?:<i class="dd-v">[^<]*</i>|[A-Za-zΔλν]{1,3})(?:'+SUBS+')?)';
+ const NUM='(?:[−-]?\\d[\\d,]*(?:\\.\\d+)?\\.?(?: ?(?:×|&times;) ?10'+SUPS+')?%?)';
+ const U='g mol⁻¹|g mL⁻¹|mcg/kg|μL|µL|drops|rad|rem|g/mol|lb/kg|mCi/mL|mg/mL|mg/kg|mL/h|mL/min|gtt/mL|gtt/min|g/mL|g/L|mol/L|kJ/mol|J/mol|kg·day|half-lives|formula units|molecules|particles|atoms|ions|mmol|mol|mL|dL|L|mcg|µg|&micro;g|mg|kg|g|lb|oz|atm|torr|mmHg|kPa|°C|°F|K|kJ|J|kcal|cal|Cal|hours|hour|hr|h|minutes|min|seconds|s|days|day|years|year|yr|doses|dose|tablets|tablet|capsules|gtt|MBq|mCi|µCi|Ci|Bq|cm|mm|km|nm|m|in|ft|M';
+ const F='(?: (?:[A-Z][a-z]?(?:\\d+|<sub>\\d+</sub>|[₀-₉]+)?)+(?:<sup>[^<]*</sup>|[⁺⁻])?(?![a-z]))';
+ const Q='(?:'+NUM+'(?: (?:'+U+')(?![A-Za-z])'+F+'?)?)';
+ const pre='((?:'+V+' = )?)';
+ return{
+  keep:/<div class="keys">[\s\S]*?<\/div>|<svg[\s\S]*?<\/svg>|<kbd>[\s\S]*?<\/kbd>|<code>[\s\S]*?<\/code>|<span class="dd-fr">(?:[^<]|<(?!span|\/span)[^>]*>)*<\/span><span>(?:[^<]|<(?!span|\/span)[^>]*>)*<\/span><\/span>/g,
+  unit:/(L·atm|L&middot;atm|kJ|J|cal)\/(?:\(((?:mol|g)(?:·|&middot;)(?:K|°C))\)|((?:mol|g)(?:·|&middot;)(?:K|°C)))/g,
+  fac:new RegExp('\\(((?:[^()<\u0001]|'+TAG+'|'+TOK+')+?) [/÷] ((?:[^()<\u0001]|'+TAG+'|'+TOK+')+?)\\)','g'),
+  big:new RegExp(pre+'('+G+'+|'+Q+') [/÷] ('+G+'+)|'+pre+'('+G+'+) [/÷] ('+Q+')(?![A-Za-z\\d]|<su[bp]>|[.,]\\d| [A-Za-zµμ&])','g'),
+  vg:new RegExp('(^|[^A-Za-z>₀-₉])('+V+') [/÷] ('+G+')|('+G+') [/÷] ('+V+')(?![A-Za-z₀-₉(]|<su[bp]>)','g'),
+  mol:new RegExp('('+NUM+' g × '+TOK+') ÷ ('+NUM+' m?L)(?![A-Za-z])','g'),
+  qq:new RegExp('(^|[^A-Za-z\\d.,/])('+Q+') [/÷] ('+Q+')(?![A-Za-z\\d]|<su[bp]>|[.,]\\d| [A-Za-zµμ&])','g'),
+  sym:new RegExp('(^|[^A-Za-z>₀-₉/])('+V+'{1,3}) / ('+V+'{1,3})(?![A-Za-z₀-₉(]|<su[bp]>)','g'),
+  one:new RegExp('^'+P+'$'),wrap:new RegExp('^\\[(?:'+P+')+\\]$'),tok:new RegExp(TOK,'g'),grp:new RegExp(P,'g'),run:new RegExp('(?:'+P+'){2,}','g'),
+  plain:/ (?:[+=]|−|×|÷|\/|&times;) /,vars:/^(?:[A-Za-zΔλν][0-9₀-₉a-z]?|nRT|PV|RT|MM|mΔT|cΔT)$/}})();
+function fracs(h){if(!h||!window.ddMath||!ddMath.fr)return h;h=String(h);if(!/ [\/÷] /.test(h)&&h.indexOf('/')<0)return h;
+ const st=[],put=x=>{st.push(x);return '\u0001'+(st.length-1)+'\u0002'},fr=(a,b)=>put(ddMath.fr(a,b));
+ const bare=x=>FRX.one.test(x)||FRX.wrap.test(x)?x.slice(1,-1):x;
+ const gp=x=>x.replace(FRX.grp,g=>put('<span class="gp">')+g+put('</span>'));
+ const row=(p,f)=>p?put('<span class="eqrow"><span>'+p.slice(0,-1)+'</span>')+f+put('</span>'):f;
+ const simple=x=>!FRX.plain.test(x.replace(/ ?(?:×|&times;) ?10(?=<sup>|[⁰-⁹⁺⁻])/g,''));
+ /* 1. leave keystrokes, pictures and fractions that are already stacked alone */
+ h=h.replace(FRX.keep,m=>put(m));
+ /* 2. a compound unit inside a (group) becomes a small stacked unit */
+ h=h.replace(FRX.grp,m=>m.replace(FRX.unit,(u,a,b,c)=>put('<span class="dd-fr cu"><span>'+a+'</span><span>'+(b||c)+'</span></span>')));
+ if(/ [\/÷] /.test(h)){
+  /* 3. a conversion factor or ratio in parentheses: (1 mol / 58.44 g) */
+  h=h.replace(FRX.fac,(m,a,b)=>simple(a)&&simple(b)?fr(a,b):m);
+  /* 4. groups over groups: (a)(b)(c) / (d), (d) / [(a)(b)], [A]²[B] / [C], 1.0 × 10⁻¹⁴ ÷ (x) */
+  h=h.replace(FRX.big,(m,p1,a1,b1,p2,a2,b2)=>a1!==undefined?row(p1,fr(gp(bare(a1)),gp(bare(b1)))):row(p2,fr(gp(bare(a2)),gp(bare(b2)))));
+  /* 5. a variable over a group, or a group over a variable: q ÷ (m × ΔT), (h · c) / λ */
+  h=h.replace(FRX.vg,(m,p,a,b,c,d)=>a!==undefined?p+fr(a,bare(b)):fr(bare(c),d));
+  /* 6. grams × (factor) ÷ liters */
+  h=h.replace(FRX.mol,(m,a,b)=>fr(a,b));
+  /* 7. number over number, with units: 4.78 g ÷ 0.100 L, 2 mol H₂O / 1 mol O₂, 60 ÷ 30 */
+  h=h.replace(FRX.qq,(m,p,a,b)=>p+fr(a,b));
+  /* 8. variable over variable: nRT / V, P₁ / P₂ */
+  h=h.replace(FRX.sym,(m,p,a,b)=>{const ok=x=>FRX.vars.test(x.replace(/<[^>]+>/g,''));return ok(a)&&ok(b)?p+fr(a,b):m});
+  h=h.replace('mol of solute / L of solution',()=>fr('mol of solute','L of solution'))}
+ /* 9. a product of groups that is not in a fraction: keep each (group) on one line */
+ h=h.replace(FRX.run,m=>gp(m));
+ let n=0;while(h.indexOf('\u0001')>=0&&n++<8)h=h.replace(FRX.tok,m=>st[+m.slice(1,-1)]);return h}
 function genQ(ch,key,mode){const L=GEN[ch];if(!L)return null;const t=key?L.find(x=>x[0]===key):L[Math.floor(Math.random()*L.length)];if(!t)return null;
  if(t[0].indexOf('mw:')===0){const nm=t[0].slice(3);let m=null;const su=MW[nm].s&&(mode==='s'||(mode!=='n'&&Math.random()<SETUP_P));try{m=MW[nm](su?'s':'')}catch(e){m=null}if(!m)return null;
-  const q=prep({id:'mw-'+nm,skill:'gen.'+nm,chapters:['3A-'+ch],type:'mc',difficulty:m.d||2,calc:m.calc,prompt:m.q,choices:m.c,answer:m.c[0],hint:m.h,explain:m.w,why:m.x,slips:m.s});q.gen=t[0];q.method=m.m||t[1];q.setup=!!m.setup;q.opts.forEach(o=>{o.html=fracs(o.html);o.why=fracs(o.why)});q.explain=fracs(q.explain);q.hint=fracs(q.hint);return q}return null}
+  const q=prep({id:'mw-'+nm,skill:'gen.'+nm,chapters:['3A-'+ch],type:'mc',difficulty:m.d||2,calc:m.calc,prompt:m.q,choices:m.c,answer:m.c[0],hint:m.h,explain:m.w,why:m.x,slips:m.s});q.gen=t[0];q.method=m.m||t[1];q.setup=!!m.setup;return q}return null}
 /* 🔁 Second chance: after a miss, a similar question on the same skill (a generated one gets new numbers) */
 function similar(q){if(!q)return null;if(q.gen)return genQ(q.ch,q.gen);const used={};M.qs.forEach(x=>used[x.id]=1);
  const c=(M.pool||[]).filter(x=>x.skill===q.skill&&!used[x.id]&&x.id!==q.id);if(!c.length)return null;
  const same=c.filter(x=>x.type===q.type),l=shuf(same.length?same:c),fresh=l.filter(x=>!S.miss[x.id]);return prep((fresh.length?fresh:l)[0])}
 function prep(q){const H=q.html||{},o={id:q.id,type:q.type,skill:q.skill,raw:q,prompt:H.prompt||q.prompt,hint:H.hint||q.hint||'',explain:H.explain||q.explain||'',unit:q.unit||'',calc:q.calc,
   ch:+(((q.chapters||[]).find(c=>/^3A-\d+$/.test(c))||'').split('-')[1]||0)};
- if(q.type==='mc'){o.key=q.choices.indexOf(q.answer);o.opts=shuf(q.choices.map((c,i)=>({stored:i,html:(H.choices&&H.choices[i])||c,why:(H.why&&H.why[i])||(q.why&&q.why[i])||'',slip:q.slips?q.slips[i]||'none':''})))}
+ if(q.type==='mc'){o.key=q.choices.indexOf(q.answer);o.opts=shuf(q.choices.map((c,i)=>({stored:i,html:fracs((H.choices&&H.choices[i])||c),why:fracs((H.why&&H.why[i])||(q.why&&q.why[i])||''),slip:q.slips?q.slips[i]||'none':''})))}
+ o.prompt=fracs(o.prompt);o.hint=fracs(o.hint);o.explain=fracs(o.explain);
  return o}
 function answerHTML(q){if(q.type==='mc')return q.opts.find(o=>o.stored===q.key).html;
  if(q.type==='number'){const a=Number(q.raw.answer);if(!Number.isFinite(a))return esc(q.raw.answer);const big=Math.abs(a)>=1e6||(Math.abs(a)<1e-3&&a!==0);
