@@ -2,8 +2,9 @@
 
 Arcade review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/molekyway/
 
-Current version: 1.25
+Current version: 1.25.1
 
+- v1.25.1: the 🧮 Calculator button now shows on every mission question (planets, Daily Mission, Ace Runs, Exam Prep Battle, boss). Before, it showed only on questions the bank flags as calculator questions and never on a conversion chain, so it looked missing.
 - v1.25: **New series name.** The game is now **CHEM Blast-Off: Mole-ky Way!** and its CHEM 3B sister is CHEM Blast-Off: Carbon Cosmos!. The series name shows on the title screen, in the page header, in the credits and on the Study Hub tile. The repo, the links and saved progress are unchanged.
 - v1.24.2: a scene picked in the Flight Log (the opening, the ending, a gallery picture) while the title screen or its idle demo is still up now plays; before, the tap did nothing until you pressed Start.
 - v1.24.1: a unit-conversion chain from the question bank keeps each bracketed factor and its power together, so a phone no longer breaks the line before )² (glue() in prep); taller brackets and a little space around × and = in those chains.

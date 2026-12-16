@@ -1519,7 +1519,7 @@ function openCalc(){const d=$('calcDock');if(d.parentNode!==document.body)docume
  if(document.documentElement.classList.contains('dd-autosize')){const h=document.body.getBoundingClientRect().height,bx=d.offsetHeight||560;d.style.top=Math.max(8,Math.min(tapY+120-bx/2,h-bx-8))+'px'}
  const b=d.querySelector('[data-k="7"]');if(b)b.focus({preventScroll:true})}
 function closeCalc(){$('calcDock').hidden=true;document.body.classList.remove('calc-open')}
-function calcShow(q){const on=!!(q&&q.calc&&!q.chain);$('calcBtn').classList.toggle('hidden',!on);if(!on&&!$('calcDock').hidden)closeCalc()}
+function calcShow(q){const on=!!q;/* v1.25.1: on every mission question. It used to show only on questions the bank flags as calculator questions, so it looked missing on the rest. */$('calcBtn').classList.toggle('hidden',!on);if(!on&&!$('calcDock').hidden)closeCalc()}
 function drawOpts(q){$('qArea').innerHTML=`${q.chain?'<div id="chainBox" class="chainbox bank" aria-live="polite"></div>':''}<div class="options${q.setup||(q.chain&&q.chain.kind==='conv')?' setup':''}">${q.opts.map((o,i)=>`<button type="button" class="opt" aria-pressed="false" data-i="${i}"><span class="L" style="background:${ACOL[i%5]}" aria-hidden="true">${i+1}</span><span class="bank">${o.html}</span></button>`).join('')}</div>`;
  $('qArea').querySelectorAll('.opt').forEach(b=>b.onclick=()=>aim(+b.dataset.i,true));if(q.chain)chainDraw()}
 function spawn(q){G.al=(q.type==='mc'?q.opts:[0]).map((o,i,a)=>({i,x:(i+.5)/a.length,st:'live',ph:Math.random()*6,col:q.cap&&q.type!=='mc'&&capOf()&&M.p?M.p.c2:ACOL[i%5],big:q.type!=='mc',cap:q.cap|0,t:0,dy:0,lab:o&&o.lab||null}));G.beam=null;G.ship.tx=.5}
