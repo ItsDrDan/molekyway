@@ -12,7 +12,7 @@
  SHARED PIECES (same lines as game-template.html): chemparse.v2, tour.v2, track.js, present.js, icons, embed.js, party.v1.
  Deep links: ?planet=6 (start that chapter's mission), ?boss=1, ?school=1.
 ============================================================================ -->
-<title>Mole-ky Way! • ItsDrDan • CHEM 3A</title>
+<title>CHEM Blast-Off: Mole-ky Way! • ItsDrDan • CHEM 3A</title>
 <script src="https://itsdrdan.github.io/games/brand/chemparse.v2.js"></script><!-- shared number reading (never edited; a change is a new version) -->
 <script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
 <script src="https://itsdrdan.github.io/questionbank/qb.js"></script><!-- shared question bank loader -->
@@ -276,7 +276,7 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 <link rel="stylesheet" href="https://itsdrdan.github.io/games/brand/itsdrdan.css">
 <link rel="stylesheet" href="fbx.css">
 <script src="fbx.js"></script><!-- Final Boss figure drawing (window.FBX.figBlock / structBlock): a copy of CHEM3Atextbook/js/fbx.js, listed in catalog/shared-files.json -->
-<meta property="og:title" content="Mole-ky Way! CHEM 3A space review game">
+<meta property="og:title" content="CHEM Blast-Off: Mole-ky Way! CHEM 3A space review game">
 <meta property="og:description" content="Fly planet to planet, blast the alien carrying the right answer, and beat Lord Entropy. Free study game for CHEM 3A.">
 <meta property="og:image" content="https://itsdrdan.github.io/molekyway/assets/share.jpg">
 <meta property="og:type" content="website">
@@ -285,7 +285,7 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 <div class="toast" id="toast" role="status"></div>
 <div class="app">
 <section class="hero"><div>
- <span class="badge">🚀 Space Review • ItsDrDan • CHEM 3A</span>
+ <span class="badge">🚀 CHEM Blast-Off • ItsDrDan • CHEM 3A</span>
  <h1><span class="a">Mole-ky</span> <span class="b">Way!</span></h1>
  <p class="subtitle">Fly from planet to planet, blast the Scrambler with the right answer, and beat Lord Entropy.</p>
 </div>
@@ -1914,7 +1914,7 @@ CINE=(()=>{const sec=$('cine'),scr=$('cScreen'),lay=$('cLayer'),box=$('cBox'),sk
  function titleScreen(){clear();setBg('galaxy');warp=0;const n=freed(),nx=PLANETS.find(p=>!S.stars[p.ch])||PLANETS[0];hz={c1:nx.c1,c2:nx.c2};
   [[3,.13,.22,.085],[9,.87,.3,.07],[12,.76,.6,.045]].forEach(([ch,x,y,s],i)=>act({k:'planet',ch,x,y,s,sc:0,t:-.2-i*.2}));
   act({k:'ship',x:.5,y:1.3,s:.085,sp:2.2,hover:{x:.5,y:.46,dx:.07,dy:.025,r:0,dr:.14}});swarm(3,true).forEach(a=>{a.fly.v*=.45;a.fly.y=.36+a.i*.08;a.t=-2-a.i*1.5});
-  put('cmid cpix',`top:8%;font-size:calc(var(--u)*8.2);color:#ffe36b;animation:cpop .6s .3s both`,'Mole-ky Way!');
+  /* the series name (CHEM Blast-Off: Mole-ky Way! for CHEM 3A, Carbon Cosmos! for CHEM 3B) sits above the game's own name */put('cmid cmono',`top:3%;font-size:max(11px,calc(var(--u)*3));letter-spacing:.22em;color:#8ff5e2;text-shadow:0 1px 3px #000;animation:cfade .6s .1s both`,'CHEM Blast-Off');put('cmid cpix',`top:9.5%;font-size:calc(var(--u)*8.2);color:#ffe36b;animation:cpop .6s .3s both`,'Mole-ky Way!');
   put('cmid cmono',`top:24%;font-size:max(10px,calc(var(--u)*2.3));color:#9fd4ff;animation:cfade .6s .9s both`,'A CHEM 3A space adventure');
   put('cmid',`top:72%;animation:cfade .4s 1.4s both`,`<button type="button" class="cstart" id="cStart">▶ ${J.xp||n?'Continue':'Press Start'}</button>`);
   put('cmid cmono',`bottom:3%;font-size:max(10px,calc(var(--u)*1.9));letter-spacing:.08em;color:#fff;text-shadow:0 1px 3px #000`,`${esc(rankOf())} · ${n} of 14 planets free · ${J.xp} XP<br>ItsDrDan · CHEM 3A`);
@@ -1945,7 +1945,7 @@ CINE=(()=>{const sec=$('cine'),scr=$('cScreen'),lay=$('cLayer'),box=$('cBox'),sk
  async function credits(){clear();setBg('galaxy');warp=.06;tune('title');
   act({k:'ship',x:-.2,y:.89,s:.05,rot:Math.PI/2,sp:1.2,hover:{x:.5,y:.89,dx:.1,dy:.012,r:Math.PI/2,dr:.04}});
   const stars=PLANETS.reduce((n,p)=>n+(S.stars[p.ch]||0),0),h=t=>`<p class="cmono" style="margin:1.5em 0 .35em;color:#9fd4ff;font-size:max(10px,calc(var(--u)*2.2))">${t}</p>`,b=t=>`<p style="margin:.15em 0;font-weight:800;font-size:max(13px,calc(var(--u)*3))">${t}</p>`;
-  const el=put('croll','',`<p class="cpix" style="margin:0;color:#ffe36b;font-size:calc(var(--u)*7.4)">Mole-ky Way!</p><p class="cmono" style="margin:.4em 0 0;color:#9fd4ff;font-size:max(10px,calc(var(--u)*2.2))">A CHEM 3A space adventure</p>
+  const el=put('croll','',`<p class="cmono" style="margin:0 0 .5em;color:#8ff5e2;letter-spacing:.22em;font-size:max(11px,calc(var(--u)*2.8))">CHEM Blast-Off</p><p class="cpix" style="margin:0;color:#ffe36b;font-size:calc(var(--u)*7.4)">Mole-ky Way!</p><p class="cmono" style="margin:.4em 0 0;color:#9fd4ff;font-size:max(10px,calc(var(--u)*2.2))">A CHEM 3A space adventure</p>
    ${h('Chemistry, questions and game design')}${b('Dr. Dan · ItsDrDan')}${h('Code, story and music')}${b('Built with Claude')}${h('Painted art')}${b('Made with ChatGPT')}
    ${h('Starring')}${b('You, as the Pilot')}${b('Lord Entropy')}${b('General Disorder')}${b('The Scramblers')}${b('Mission Control')}
    ${h('The fourteen planets')}${PLANETS.map(p=>b(esc(p.name)+' <span style="color:#ffe36b">'+'★'.repeat(S.stars[p.ch]||0)+'</span>')).join('')}
@@ -1958,11 +1958,11 @@ CINE=(()=>{const sec=$('cine'),scr=$('cScreen'),lay=$('cLayer'),box=$('cBox'),sk
   put('cmid cmono',`bottom:4%;font-size:max(11px,calc(var(--u)*2.3));animation:cblink 1.1s steps(2) infinite`,'▼ Tap to continue');await wait(500);await wait(120000)}
  api.ending=()=>run('story',true,true,async()=>{await ending();await credits()});
  api.picture=k=>run('story',true,true,async()=>{warp=0;const p=planet(+k);put('',`left:0;top:0;width:100%;height:100%;overflow:hidden;animation:cfade .6s both`,`<img src="assets/story-${k}.webp" alt="" style="width:100%;height:100%;object-fit:cover;animation:cken 16s ease-out both" onerror="this.remove()">`);await say(p?'Chapter '+p.ch+' · '+p.name:'The ending','',STORY[k]);await wait(150)});
- $('gallery').addEventListener('click',e=>{const t=e.target.closest('[data-trk]');if(t){if(!(S.sound&&S.music))return toast('Turn the sound and the music on first.');MUSIC.ok=true;MUSIC.test=MUSIC.test===t.dataset.trk?'':t.dataset.trk;MUSIC.sync();return renderGallery()}
-  const b=e.target.closest('[data-cine],[data-pic]');if(!b)return;if(RM||S.easy)return toast(S.easy?'Scenes are off in Support mode.':'Scenes are off because your device asks for less motion.');MUSIC.test='';b.dataset.pic?api.picture(b.dataset.pic):b.dataset.cine==='end'?api.ending():api.replay()});
+ let pend=null;$('gallery').addEventListener('click',e=>{const t=e.target.closest('[data-trk]');if(t){if(!(S.sound&&S.music))return toast('Turn the sound and the music on first.');MUSIC.ok=true;MUSIC.test=MUSIC.test===t.dataset.trk?'':t.dataset.trk;MUSIC.sync();return renderGallery()}
+  const b=e.target.closest('[data-cine],[data-pic]');if(!b)return;if(RM||S.easy)return toast(S.easy?'Scenes are off in Support mode.':'Scenes are off because your device asks for less motion.');MUSIC.test='';const go=()=>b.dataset.pic?api.picture(b.dataset.pic):b.dataset.cine==='end'?api.ending():api.replay();/* picked while the title screen (or its idle demo) is still up: start the game, then play the scene */if(on&&auto){pend=go;skip()}else if(on&&$('cStart')&&res){pend=go;res()}else go()});
  /* page load: title screen, then the opening story the first time. The header and buttons wait until the map shows. */
- api.boot=async()=>{if(!can())return;const app=document.querySelector('.app');app.classList.add('boot');await run('title',false,false,async()=>{for(;;){const r=await titleScreen();if(r==='start')break;auto=true;skipped=false;try{await intro()}catch(e){if(e!==SKIP)throw e}auto=false;skipped=false}
-   if(!(S.cut||{}).intro){skipB.classList.remove('hidden');await intro()}});S.cut=S.cut||{};if(!S.cut.intro){S.cut.intro=1;save()}app.classList.remove('boot');goTop();const m=$('mapCard');m.classList.remove('cin');void m.offsetWidth;m.classList.add('cin')};
+ api.boot=async()=>{if(!can())return;const app=document.querySelector('.app');app.classList.add('boot');await run('title',false,false,async()=>{for(;;){const r=await titleScreen();if(r==='start')break;auto=true;skipped=false;try{await intro()}catch(e){if(e!==SKIP)throw e}auto=false;skipped=false;if(pend)break}
+   if(!(S.cut||{}).intro){skipB.classList.remove('hidden');await intro()}});S.cut=S.cut||{};const first=!S.cut.intro;if(first){S.cut.intro=1;save()}app.classList.remove('boot');goTop();const m=$('mapCard');m.classList.remove('cin');void m.offsetWidth;m.classList.add('cin');if(pend){const p=pend;pend=null;if(!first)setTimeout(p,60)}};
  api.replay=()=>run('story',true,true,intro);
  /* planet travel: the ship warps in, the planet (or the boss) grows as you close in, and a title card names the chapter. Covers the question download. */
  api.travel=(kind,ch)=>{const p=planet(ch),quick=()=>new Promise(r=>setTimeout(r,RM?0:1200));if(!can()||on)return quick();
