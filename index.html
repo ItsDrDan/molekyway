@@ -176,6 +176,10 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .sw{flex:0 0 auto;min-width:88px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #cfd3e6;background:#eef0f7;color:#4a5170;font:inherit;font-weight:800;cursor:pointer}.sw[aria-pressed=true]{background:#e3f5e7;border-color:#6fb07f;color:#1f6b35}.snote{margin:8px 0 0;color:var(--muted);font-size:13.5px}
 /* galaxy map */
 .modes>.dd-group{grid-column:1/-1;margin:6px 0 0}.toprow h2{flex:1 1 auto}
+/* v1.25.2: the leave check keeps the Map button the same size, so the second tap lands on it. It used to change the label to the wider "Tap again to leave", which pushed the button away from the mouse when a long planet name filled the row. */
+#mapBtn{position:relative}#mapBtn.armed{background:#fff4d6;border-color:#e0a326;color:#7a4a00}
+#mapBtn.armed.tipR::after{left:auto;right:0}
+#mapBtn.armed::after{content:'Tap again to leave';position:absolute;top:calc(100% + 6px);left:0;z-index:6;white-space:nowrap;padding:6px 10px;border-radius:9px;background:#2a2340;color:#fff;font:800 13px/1.2 var(--font);box-shadow:0 4px 14px rgba(20,10,40,.25);pointer-events:none}
 .modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:10px 0}
 .mode{position:relative;cursor:pointer;text-align:left;border:2px solid var(--ma);border-bottom-width:5px;border-radius:16px;background:linear-gradient(145deg,#ffffffa6,var(--mb));padding:8px 10px;display:grid;grid-template-columns:52px 1fr;column-gap:10px;align-items:center;min-height:70px;box-shadow:0 4px 12px #2634400d;transition:transform .15s,box-shadow .15s}
 .mode:hover{transform:translateY(-3px);box-shadow:0 10px 20px #26344018}
@@ -1672,7 +1676,7 @@ $('refBody').innerHTML=REFERENCE.map(([t,d])=>`<div class="refcard"><b>${esc(t)}
 /* After Fire / Show answer: bring the feedback AND the Next button into view (keeping the prompt on screen) */
 function revealFb(){if(!window.ddView||!$('fb').innerHTML)return;const nb=$('nextBottom');ddView.reveal(nb.classList.contains('hidden')?$('fb'):nb,{keep:$('qPrompt').querySelector('.prompt')||$('practice')})}
 $('checkBtn').onclick=fire;$('hintBtn').onclick=hint;$('calcBtn').onclick=()=>{$('calcDock').hidden?openCalc():closeCalc()};$('calcClose').onclick=closeCalc;$('showBtn').onclick=()=>{if(!state.done&&state.q&&M.phase==='play')finish(true)};$('nextBottom').onclick=onNext;
-{let armed=0;$('mapBtn').onclick=()=>{const mid=M&&M.phase==='play'&&M.i>0;if(mid&&!armed){$('mapBtn').textContent='Tap again to leave';armed=setTimeout(()=>{armed=0;$('mapBtn').textContent='↩ Map'},3500);return}clearTimeout(armed);armed=0;$('mapBtn').textContent='↩ Map';token++;if(M)M.phase='done';showView('map');goTop()}}
+{let armed=0;const mb=$('mapBtn'),arm=on=>{mb.classList.toggle('tipR',on&&mb.getBoundingClientRect().left+190>innerWidth);mb.classList.toggle('armed',on);if(on)mb.setAttribute('aria-label','Tap again to leave this mission');else mb.removeAttribute('aria-label')};mb.onclick=()=>{const mid=M&&M.phase==='play'&&M.i>0;if(mid&&!armed){arm(true);armed=setTimeout(()=>{armed=0;arm(false)},3500);return}clearTimeout(armed);armed=0;arm(false);token++;if(M)M.phase='done';showView('map');goTop()}}
 {let armed=0;$('resetBtn').onclick=()=>{if(!armed){$('resetBtn').textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;$('resetBtn').textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;J=jBlank();const keep={sound:S.sound,calm:S.calm,music:S.music,cine:S.cine,crt:S.crt,easy:S.easy,lb:S.lb,wk:S.wk,goal:S.goal,pn:S.pn,team:S.team};S=Object.assign(sBlank(),keep);save();try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}$('resetBtn').textContent='Reset progress';renderJ();if(view==='map')buildMap()}}
 /* ⚙️ Settings and ❓ How to play: two panels under the title. One open at a time; Escape or ✕ closes. */
 const PAN={howBtn:'howPanel',setBtn:'setPanel'};
