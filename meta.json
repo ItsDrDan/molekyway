@@ -13,7 +13,7 @@
     "question bank",
     "boss battle"
   ],
-  "version": "1.25.2",
+  "version": "1.26",
   "status": "working",
   "provides": [
     {
@@ -30,6 +30,16 @@
       "what": "Blitz: a 60-second quick-recall round of one-tap multiple choice with a combo score, and a list of misses with reasons at the end (1.5× and 2× extended time; 20 untimed questions when the timer is off)",
       "where": "index.html (startBlitz, bzShow, bzPick, bzEnd, #blitz)",
       "use": "Copy the BZ block; feed it prepared multiple-choice items filtered by bzOK (no calculator, short choices, no figure)."
+    },
+    {
+      "what": "59 CHEM 3A new-numbers question templates (Ch 1–14: sig figs, prefixes, kelvin, isotopes, light, families, trends, naming, molar mass, VSEPR, IMF, heat, gas laws, solutions, reaction types, oxidation numbers, mole ratios, acids, Le Chatelier, decay), each with hint, worked answer and a reason + slip tag per wrong choice; plus fm() for the number-display rule",
+      "where": "index.html (MWX block between MWX-START and MWX-END; self-contained)",
+      "use": "Copy the block; MWX.T[name](mode) returns {q,h,w,c,x,s}; MWX.G lists templates by chapter with their methods.v1.js card. tools/check-bank.js shows how to load and test it in Node"
+    },
+    {
+      "what": "No-repeat memory across modes and visits: never-shown questions first, then the longest ago; template rotation and generated-wording memory",
+      "where": "index.html (rcAll, rcAge, rcMark, fresher, phash; used in choose, acePick, genQ, nextQ, startBlitz)",
+      "use": "Copy the five helpers, call rcMark(id) when a question is shown and pick with fresher(list)"
     }
   ]
 }
