@@ -75,11 +75,23 @@ runT('light', 400, (o, q, r) => { if (/frequency of light/.test(q)) { const l = 
 runT('photonE', 300, (o, q, r) => { const l = num(q.split('wavelength of ')[1]) * 1e-9; ok(close(num(r), 6.626e-34 * 2.998e8 / l), 'photon energy: ' + q + ' → ' + r); });
 runT('gas1', 600, (o, q, r) => { const ns = (q.match(/-?\d+\.?\d*/g) || []).map(Number);
   if (/new volume\?/.test(q) && /atm/.test(q) && /fills/.test(q)) ok(close(num(r), ns[0] * ns[1] / ns[2]), 'Boyle: ' + q + ' → ' + r);
-  else if (/balloon/.test(q)) { const T = strip(q).match(/(-?\d+) °C/g).map(t => parseFloat(t) + 273.15); ok(close(num(r), num(q.split('holds ')[1]) * T[1] / T[0]), 'Charles: ' + q + ' → ' + r); }
-  else if (/sealed can/.test(q)) { const T = strip(q).match(/(-?\d+) °C/g).map(t => parseFloat(t) + 273.15); ok(close(num(r), num(q.split('is at ')[1]) * T[1] / T[0]), 'Gay-Lussac: ' + q + ' → ' + r); } });
+  else if (/balloon/.test(q)) { const T = strip(q).replace(/−/g, '-').match(/(-?\d+) °C/g).map(t => parseFloat(t) + 273.15); ok(close(num(r), num(q.split('holds ')[1]) * T[1] / T[0]), 'Charles: ' + q + ' → ' + r); }
+  else if (/sealed can/.test(q)) { const T = strip(q).replace(/−/g, '-').match(/(-?\d+) °C/g).map(t => parseFloat(t) + 273.15); ok(close(num(r), num(q.split('is at ')[1]) * T[1] / T[0]), 'Gay-Lussac: ' + q + ' → ' + r); } });
 runT('sciform', 300, (o, q, r) => { const v = num(q.split('Write ')[1]); ok(close(num(r), v, 1e-9), 'sci notation: ' + q + ' → ' + r); const w = o.c.map(strip).find((c, i) => o.x[i] && /between 1 and 10/.test(o.x[i])); if (w) ok(close(num(w), v, 1e-9), 'sci notation, not-between-1-and-10 choice should equal the number: ' + q + ' → ' + w); });
 runT('massnum', 200, (o, q, r) => { const z = num(q.split('has ')[1]), n = num(q.split('and ')[1]); ok(num(r) === z + n, 'mass number: ' + q + ' → ' + r); });
-runT('phasen2', 300, (o, q, r) => { const g = num(q.split(' g of water')[0].split(' ').pop()), dH = /vap/.test(q) ? 40.7 : 6.02; ok(close(Math.abs(num(r)), g / 18.02 * dH), 'q = n·ΔH: ' + q + ' → ' + r); ok(/freeze|condense/.test(q) === /^−/.test(r), 'q sign: ' + q + ' → ' + r); });
+runT('phasen2', 300, (o, q, r) => { const g = num(q.split(/ g of (?:water|ice)/)[0].split(' ').pop()), dH = /vap/.test(q) ? 40.7 : 6.02; ok(close(Math.abs(num(r)), g / 18.02 * dH), 'q = n·ΔH: ' + q + ' → ' + r); ok(/freeze|condense/.test(q) === /^−/.test(r), 'q sign: ' + q + ' → ' + r); });
+/* v1.28 (Fable review 2026-12-18) */
+runT('phasen2', 300, (o, q) => { ok(!/melt [\d.]+ g of water/.test(q) && !/How much heat is released/.test(q), 'phasen2 wording: ' + q); });
+runT('tfinal', 300, (o, q) => { ok(!/ of ice /.test(q), 'tfinal uses ice above 0 °C: ' + q); });
+runT('kelvin', 600, (o, q, r) => { const t = num(q.replace(/<[^>]+>/g, '').match(/at (−?[\d.]+) /)[1].replace('−', '-')), toK = / K\b/.test(r) && /°C\?|°C</.test(q) || /in kelvin/.test(q);
+  const h = Math.round(t * 10) * 10 + (toK ? 27315 : -27315), want = (Math.sign(h) * Math.round(Math.abs(h) / 10) / 10).toFixed(1); ok(num(r.replace('−', '-')) === Number(want), 'kelvin rounding: ' + q + ' → ' + r + ' (want ' + want + ')'); });
+runT('addsub', 600, (o, q, r) => { const m = q.replace(/<[^>]+>/g, '').match(/([\d.]+) \S+ ([+−]) ([\d.]+)/), h = Math.round(num(m[1]) * 100) + (m[2] === '+' ? 1 : -1) * Math.round(num(m[3]) * 100), want = (Math.round(h / 10) / 10).toFixed(1); ok(r.split(' ')[0] === want, 'addsub rounding: ' + q + ' → ' + r + ' (want ' + want + ')'); });
+{ const ENV = { H: 2.1, Li: 1.0, Be: 1.5, B: 2.0, C: 2.5, N: 3.0, O: 3.5, F: 4.0, Na: 0.9, Mg: 1.2, Al: 1.5, Si: 1.8, P: 2.1, S: 2.5, Cl: 3.0, K: 0.8, Ca: 1.0, Ga: 1.6, Ge: 1.8, As: 2.0, Se: 2.4, Br: 2.8, Rb: 0.8, Sr: 1.0, Sn: 1.8, I: 2.5, Cs: 0.7, Ba: 0.9 };
+  runT('trend', 1500, (o, q, r) => { const s = [...q.matchAll(/\((\w+)\)/g)].map(m => m[1]), w = r.match(/\((\w+)\)/)[1], l = s.find(x => x !== w);
+    if (/electronegativity/.test(q)) ok(ENV[w] > ENV[l], 'trend EN vs his table: ' + q + ' → ' + r);
+    if (/ionization/.test(q)) ok(s.sort().join() !== 'Al,Ga', 'trend Al/Ga IE asked: ' + q); }); }
+runT('ioncharge', 400, (o, q, r) => { ok(!/\(B\)/.test(q), 'ioncharge asks boron: ' + q); });
+{ let an = 0; runT('ioncharge', 400, (o, q, r) => { if (/−/.test(r)) an++; }); ok(an > 0, 'ioncharge never asks an anion'); }
 runT('oxnum', 400, (o, q, r) => { /* own rules: O −2 (−1 in H2O2), H +1 (−1 in NaH), K/Na +1; the asked element balances the charge */
   const el = /oxidation number of (\w+)/.exec(strip(o.q))[1], fh = (o.q.match(/<\/b> in (.*?)\?/) || [])[1] || '', sup = (fh.match(/<sup>(.*?)<\/sup>/) || [])[1] || '';
   const formula = strip(fh.replace(/<sup>.*?<\/sup>/, '')), q2 = sup ? (/\+$/.test(sup) ? 1 : -1) * (+sup.slice(0, -1) || 1) : 0, c = parse(formula);
