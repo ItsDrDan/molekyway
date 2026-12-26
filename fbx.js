@@ -213,14 +213,17 @@ function fbA11yPair(c, up, down) { up = fbA11yTxt(up); down = fbA11yTxt(down);
 function fbA11yRingSubs(r) { /* returns {size, subs [[up,down]] from the anomeric carbon on, nums} for an FBX ring spec */
   if (r.sugar && FB_A11Y_HW[r.sugar]) { const h = FB_A11Y_HW[r.sugar], fr = r.sugar === 'fructose', an = r.anomer === 'a' ? (fr ? ['CH2OH', 'OH'] : ['H', 'OH']) : (fr ? ['OH', 'CH2OH'] : ['OH', 'H']); return { size: h[0], subs: [an].concat(h[1]), nums: h[2] }; }
   return { size: +r.size || (r.subs ? r.subs.length + 1 : 6), subs: r.subs || [], nums: Array.isArray(r.nums) ? r.nums : (r.subs || []).map((x, i) => i + 1) }; }
+const FB_A11Y_ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
+const fbA11yHides = r => !r.nums && Object.keys(r.tags || {}).length > 0; /* labeled carbons drawn without numbers: say the ring order, not C1, so the spoken label gives no more than the picture */
+const fbA11yC = (r, R, i) => fbA11yHides(r) ? FB_A11Y_ORD[i] + ' carbon' : 'C' + R.nums[i];
 const fbA11yRingSize = n => n === 6 ? 'six-membered (ring O and 5 carbons)' : n === 5 ? 'five-membered (ring O and 4 carbons)' : n + '-membered';
-function fbA11yRingText(r, link) { const R = fbA11yRingSubs(r); return fbA11yRingSize(R.size) + ': ' + R.subs.map((x, i) => { if (link && link[0] === i) { const up = link[1] === 'up', other = up ? x[1] : x[0]; return 'C' + R.nums[i] + ' bond to the bridging O ' + link[1] + (other && fbA11yTxt(other) !== 'H' ? ', ' + fbA11yTxt(other) + (up ? ' down' : ' up') : ''); } return fbA11yPair('C' + R.nums[i], x[0], x[1]); }).join('; '); } /* in a disaccharide the linked carbon shows the O bridge instead of its –OH */
+function fbA11yRingText(r, link) { const R = fbA11yRingSubs(r); return fbA11yRingSize(R.size) + (fbA11yHides(r) ? ', going clockwise from the ring O: ' : ': ') + R.subs.map((x, i) => { if (link && link[0] === i) { const up = link[1] === 'up', other = up ? x[1] : x[0]; return fbA11yC(r, R, i) + ' bond to the bridging O ' + link[1] + (other && fbA11yTxt(other) !== 'H' ? ', ' + fbA11yTxt(other) + (up ? ' down' : ' up') : ''); } return fbA11yPair(fbA11yC(r, R, i), x[0], x[1]); }).join('; '); } /* in a disaccharide the linked carbon shows the O bridge instead of its –OH */
 function fbA11yTagText(r, where) { const t = r.tags || {}, out = []; const R = fbA11yRingSubs(r);
-  Object.entries(t).forEach(([k, l]) => out.push(`label ${fbA11yTxt(l)} is on ${k === 'O' ? 'the ring O' : 'C' + R.nums[+k]}${where}`)); return out; }
+  Object.entries(t).forEach(([k, l]) => out.push(`label ${fbA11yTxt(l)} is on ${k === 'O' ? 'the ring O' : (fbA11yHides(r) ? 'the ' : '') + fbA11yC(r, R, +k)}${where}`)); return out; }
 function fbA11yHaworth(f) {
   const cap = f.cap ? ' Caption: ' + fbA11yTxt(f.cap) + '.' : '';
-  if (f.rings) { const L = f.rings[0], Rr = f.rings[1], lk = f.link || {}, nL = fbA11yRingSubs(L).nums, nR = fbA11yRingSubs(Rr).nums;
-    const join = lk.from && lk.to ? ` The bridging O joins C${nL[lk.from[0]]} of the left ring (bond pointing ${lk.from[1]}) to C${nR[lk.to[0]]} of the right ring.` : '';
+  if (f.rings) { const L = f.rings[0], Rr = f.rings[1], lk = f.link || {}, nL = i => (fbA11yHides(L) ? 'the ' : '') + fbA11yC(L, fbA11yRingSubs(L), i), nR = i => (fbA11yHides(Rr) ? 'the ' : '') + fbA11yC(Rr, fbA11yRingSubs(Rr), i);
+    const join = lk.from && lk.to ? ` The bridging O joins ${nL(lk.from[0])} of the left ring (bond pointing ${lk.from[1]}) to ${nR(lk.to[0])} of the right ring.` : '';
     const tags = [...fbA11yTagText(L, ' of the left ring'), ...fbA11yTagText(Rr, ' of the right ring')].concat(lk.tag ? ['label ' + fbA11yTxt(lk.tag) + ' is the bridging O'] : []);
     return `Two Haworth rings joined through an O. Left ring, ${fbA11yRingText(L, lk.from)}. Right ring, ${fbA11yRingText(Rr, lk.to)}.${join}${tags.length ? ' ' + tags.join('; ') + '.' : ''}${cap}`; }
   const tags = fbA11yTagText(f, '');
